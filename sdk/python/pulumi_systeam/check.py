@@ -35,8 +35,11 @@ class CheckArgs:
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
                  content_ignore_patterns: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
+                 content_match_attribute: Optional[pulumi.Input[str]] = None,
                  content_match_case_sensitive: Optional[pulumi.Input[bool]] = None,
                  content_match_enabled: Optional[pulumi.Input[bool]] = None,
+                 content_match_extract: Optional[pulumi.Input[str]] = None,
+                 content_match_selector: Optional[pulumi.Input[str]] = None,
                  content_match_text: Optional[pulumi.Input[str]] = None,
                  content_match_type: Optional[pulumi.Input[str]] = None,
                  cron_expression: Optional[pulumi.Input[str]] = None,
@@ -131,10 +134,13 @@ class CheckArgs:
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] content_ignore_patterns: Regex patterns to ignore when detecting content changes (e.g. timestamps).
+        :param pulumi.Input[str] content_match_attribute: Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
+        :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: contains, not_contains, regex.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
@@ -173,7 +179,7 @@ class CheckArgs:
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
@@ -239,10 +245,16 @@ class CheckArgs:
             pulumi.set(__self__, "content_change_severity", content_change_severity)
         if content_ignore_patterns is not None:
             pulumi.set(__self__, "content_ignore_patterns", content_ignore_patterns)
+        if content_match_attribute is not None:
+            pulumi.set(__self__, "content_match_attribute", content_match_attribute)
         if content_match_case_sensitive is not None:
             pulumi.set(__self__, "content_match_case_sensitive", content_match_case_sensitive)
         if content_match_enabled is not None:
             pulumi.set(__self__, "content_match_enabled", content_match_enabled)
+        if content_match_extract is not None:
+            pulumi.set(__self__, "content_match_extract", content_match_extract)
+        if content_match_selector is not None:
+            pulumi.set(__self__, "content_match_selector", content_match_selector)
         if content_match_text is not None:
             pulumi.set(__self__, "content_match_text", content_match_text)
         if content_match_type is not None:
@@ -589,6 +601,18 @@ class CheckArgs:
         pulumi.set(self, "content_ignore_patterns", value)
 
     @property
+    @pulumi.getter(name="contentMatchAttribute")
+    def content_match_attribute(self) -> Optional[pulumi.Input[str]]:
+        """
+        Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_attribute")
+
+    @content_match_attribute.setter
+    def content_match_attribute(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_attribute", value)
+
+    @property
     @pulumi.getter(name="contentMatchCaseSensitive")
     def content_match_case_sensitive(self) -> Optional[pulumi.Input[bool]]:
         """
@@ -613,6 +637,30 @@ class CheckArgs:
         pulumi.set(self, "content_match_enabled", value)
 
     @property
+    @pulumi.getter(name="contentMatchExtract")
+    def content_match_extract(self) -> Optional[pulumi.Input[str]]:
+        """
+        What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_extract")
+
+    @content_match_extract.setter
+    def content_match_extract(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_extract", value)
+
+    @property
+    @pulumi.getter(name="contentMatchSelector")
+    def content_match_selector(self) -> Optional[pulumi.Input[str]]:
+        """
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        """
+        return pulumi.get(self, "content_match_selector")
+
+    @content_match_selector.setter
+    def content_match_selector(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_selector", value)
+
+    @property
     @pulumi.getter(name="contentMatchText")
     def content_match_text(self) -> Optional[pulumi.Input[str]]:
         """
@@ -628,7 +676,7 @@ class CheckArgs:
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> Optional[pulumi.Input[str]]:
         """
-        contains, not_contains, regex.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -1096,7 +1144,7 @@ class CheckArgs:
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> Optional[pulumi.Input[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 
@@ -1541,8 +1589,11 @@ class _CheckState:
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
                  content_ignore_patterns: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
+                 content_match_attribute: Optional[pulumi.Input[str]] = None,
                  content_match_case_sensitive: Optional[pulumi.Input[bool]] = None,
                  content_match_enabled: Optional[pulumi.Input[bool]] = None,
+                 content_match_extract: Optional[pulumi.Input[str]] = None,
+                 content_match_selector: Optional[pulumi.Input[str]] = None,
                  content_match_text: Optional[pulumi.Input[str]] = None,
                  content_match_type: Optional[pulumi.Input[str]] = None,
                  cron_expression: Optional[pulumi.Input[str]] = None,
@@ -1637,10 +1688,13 @@ class _CheckState:
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] content_ignore_patterns: Regex patterns to ignore when detecting content changes (e.g. timestamps).
+        :param pulumi.Input[str] content_match_attribute: Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
+        :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: contains, not_contains, regex.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
@@ -1679,7 +1733,7 @@ class _CheckState:
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
@@ -1745,10 +1799,16 @@ class _CheckState:
             pulumi.set(__self__, "content_change_severity", content_change_severity)
         if content_ignore_patterns is not None:
             pulumi.set(__self__, "content_ignore_patterns", content_ignore_patterns)
+        if content_match_attribute is not None:
+            pulumi.set(__self__, "content_match_attribute", content_match_attribute)
         if content_match_case_sensitive is not None:
             pulumi.set(__self__, "content_match_case_sensitive", content_match_case_sensitive)
         if content_match_enabled is not None:
             pulumi.set(__self__, "content_match_enabled", content_match_enabled)
+        if content_match_extract is not None:
+            pulumi.set(__self__, "content_match_extract", content_match_extract)
+        if content_match_selector is not None:
+            pulumi.set(__self__, "content_match_selector", content_match_selector)
         if content_match_text is not None:
             pulumi.set(__self__, "content_match_text", content_match_text)
         if content_match_type is not None:
@@ -2065,6 +2125,18 @@ class _CheckState:
         pulumi.set(self, "content_ignore_patterns", value)
 
     @property
+    @pulumi.getter(name="contentMatchAttribute")
+    def content_match_attribute(self) -> Optional[pulumi.Input[str]]:
+        """
+        Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_attribute")
+
+    @content_match_attribute.setter
+    def content_match_attribute(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_attribute", value)
+
+    @property
     @pulumi.getter(name="contentMatchCaseSensitive")
     def content_match_case_sensitive(self) -> Optional[pulumi.Input[bool]]:
         """
@@ -2089,6 +2161,30 @@ class _CheckState:
         pulumi.set(self, "content_match_enabled", value)
 
     @property
+    @pulumi.getter(name="contentMatchExtract")
+    def content_match_extract(self) -> Optional[pulumi.Input[str]]:
+        """
+        What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_extract")
+
+    @content_match_extract.setter
+    def content_match_extract(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_extract", value)
+
+    @property
+    @pulumi.getter(name="contentMatchSelector")
+    def content_match_selector(self) -> Optional[pulumi.Input[str]]:
+        """
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        """
+        return pulumi.get(self, "content_match_selector")
+
+    @content_match_selector.setter
+    def content_match_selector(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "content_match_selector", value)
+
+    @property
     @pulumi.getter(name="contentMatchText")
     def content_match_text(self) -> Optional[pulumi.Input[str]]:
         """
@@ -2104,7 +2200,7 @@ class _CheckState:
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> Optional[pulumi.Input[str]]:
         """
-        contains, not_contains, regex.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -2572,7 +2668,7 @@ class _CheckState:
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> Optional[pulumi.Input[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 
@@ -3055,8 +3151,11 @@ class Check(pulumi.CustomResource):
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
                  content_ignore_patterns: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
+                 content_match_attribute: Optional[pulumi.Input[str]] = None,
                  content_match_case_sensitive: Optional[pulumi.Input[bool]] = None,
                  content_match_enabled: Optional[pulumi.Input[bool]] = None,
+                 content_match_extract: Optional[pulumi.Input[str]] = None,
+                 content_match_selector: Optional[pulumi.Input[str]] = None,
                  content_match_text: Optional[pulumi.Input[str]] = None,
                  content_match_type: Optional[pulumi.Input[str]] = None,
                  cron_expression: Optional[pulumi.Input[str]] = None,
@@ -3155,10 +3254,13 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] content_ignore_patterns: Regex patterns to ignore when detecting content changes (e.g. timestamps).
+        :param pulumi.Input[str] content_match_attribute: Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
+        :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: contains, not_contains, regex.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
@@ -3197,7 +3299,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
@@ -3274,8 +3376,11 @@ class Check(pulumi.CustomResource):
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
                  content_ignore_patterns: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
+                 content_match_attribute: Optional[pulumi.Input[str]] = None,
                  content_match_case_sensitive: Optional[pulumi.Input[bool]] = None,
                  content_match_enabled: Optional[pulumi.Input[bool]] = None,
+                 content_match_extract: Optional[pulumi.Input[str]] = None,
+                 content_match_selector: Optional[pulumi.Input[str]] = None,
                  content_match_text: Optional[pulumi.Input[str]] = None,
                  content_match_type: Optional[pulumi.Input[str]] = None,
                  cron_expression: Optional[pulumi.Input[str]] = None,
@@ -3377,8 +3482,11 @@ class Check(pulumi.CustomResource):
             __props__.__dict__["content_change_enabled"] = content_change_enabled
             __props__.__dict__["content_change_severity"] = content_change_severity
             __props__.__dict__["content_ignore_patterns"] = content_ignore_patterns
+            __props__.__dict__["content_match_attribute"] = content_match_attribute
             __props__.__dict__["content_match_case_sensitive"] = content_match_case_sensitive
             __props__.__dict__["content_match_enabled"] = content_match_enabled
+            __props__.__dict__["content_match_extract"] = content_match_extract
+            __props__.__dict__["content_match_selector"] = content_match_selector
             __props__.__dict__["content_match_text"] = content_match_text
             __props__.__dict__["content_match_type"] = content_match_type
             __props__.__dict__["cron_expression"] = cron_expression
@@ -3489,8 +3597,11 @@ class Check(pulumi.CustomResource):
             content_change_enabled: Optional[pulumi.Input[bool]] = None,
             content_change_severity: Optional[pulumi.Input[str]] = None,
             content_ignore_patterns: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
+            content_match_attribute: Optional[pulumi.Input[str]] = None,
             content_match_case_sensitive: Optional[pulumi.Input[bool]] = None,
             content_match_enabled: Optional[pulumi.Input[bool]] = None,
+            content_match_extract: Optional[pulumi.Input[str]] = None,
+            content_match_selector: Optional[pulumi.Input[str]] = None,
             content_match_text: Optional[pulumi.Input[str]] = None,
             content_match_type: Optional[pulumi.Input[str]] = None,
             cron_expression: Optional[pulumi.Input[str]] = None,
@@ -3590,10 +3701,13 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] content_ignore_patterns: Regex patterns to ignore when detecting content changes (e.g. timestamps).
+        :param pulumi.Input[str] content_match_attribute: Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
+        :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: contains, not_contains, regex.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
@@ -3632,7 +3746,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
@@ -3689,8 +3803,11 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["content_change_enabled"] = content_change_enabled
         __props__.__dict__["content_change_severity"] = content_change_severity
         __props__.__dict__["content_ignore_patterns"] = content_ignore_patterns
+        __props__.__dict__["content_match_attribute"] = content_match_attribute
         __props__.__dict__["content_match_case_sensitive"] = content_match_case_sensitive
         __props__.__dict__["content_match_enabled"] = content_match_enabled
+        __props__.__dict__["content_match_extract"] = content_match_extract
+        __props__.__dict__["content_match_selector"] = content_match_selector
         __props__.__dict__["content_match_text"] = content_match_text
         __props__.__dict__["content_match_type"] = content_match_type
         __props__.__dict__["cron_expression"] = cron_expression
@@ -3877,6 +3994,14 @@ class Check(pulumi.CustomResource):
         return pulumi.get(self, "content_ignore_patterns")
 
     @property
+    @pulumi.getter(name="contentMatchAttribute")
+    def content_match_attribute(self) -> pulumi.Output[str]:
+        """
+        Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_attribute")
+
+    @property
     @pulumi.getter(name="contentMatchCaseSensitive")
     def content_match_case_sensitive(self) -> pulumi.Output[bool]:
         """
@@ -3893,6 +4018,22 @@ class Check(pulumi.CustomResource):
         return pulumi.get(self, "content_match_enabled")
 
     @property
+    @pulumi.getter(name="contentMatchExtract")
+    def content_match_extract(self) -> pulumi.Output[str]:
+        """
+        What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
+        """
+        return pulumi.get(self, "content_match_extract")
+
+    @property
+    @pulumi.getter(name="contentMatchSelector")
+    def content_match_selector(self) -> pulumi.Output[str]:
+        """
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        """
+        return pulumi.get(self, "content_match_selector")
+
+    @property
     @pulumi.getter(name="contentMatchText")
     def content_match_text(self) -> pulumi.Output[str]:
         """
@@ -3904,7 +4045,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> pulumi.Output[str]:
         """
-        contains, not_contains, regex.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -4216,7 +4357,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> pulumi.Output[Optional[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}).
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 

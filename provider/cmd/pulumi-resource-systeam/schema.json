@@ -335,6 +335,10 @@
                     },
                     "description": "Regex patterns to ignore when detecting content changes (e.g. timestamps).\n"
                 },
+                "contentMatchAttribute": {
+                    "type": "string",
+                    "description": "Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.\n"
+                },
                 "contentMatchCaseSensitive": {
                     "type": "boolean",
                     "description": "Case-sensitive content match.\n"
@@ -343,13 +347,21 @@
                     "type": "boolean",
                     "description": "Enable response content matching.\n"
                 },
+                "contentMatchExtract": {
+                    "type": "string",
+                    "description": "What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.\n"
+                },
+                "contentMatchSelector": {
+                    "type": "string",
+                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                },
                 "contentMatchText": {
                     "type": "string",
                     "description": "Text or regex to match in the response.\n"
                 },
                 "contentMatchType": {
                     "type": "string",
-                    "description": "contains, not_contains, regex.\n"
+                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
                 },
                 "cronExpression": {
                     "type": "string",
@@ -513,7 +525,7 @@
                 },
                 "httpFormLoginData": {
                     "type": "string",
-                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}).\n",
+                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
                     "secret": true
                 },
                 "httpFormLoginEnabled": {
@@ -680,8 +692,11 @@
                 "contentChangeEnabled",
                 "contentChangeSeverity",
                 "contentIgnorePatterns",
+                "contentMatchAttribute",
                 "contentMatchCaseSensitive",
                 "contentMatchEnabled",
+                "contentMatchExtract",
+                "contentMatchSelector",
                 "contentMatchText",
                 "contentMatchType",
                 "cronExpression",
@@ -820,6 +835,10 @@
                     },
                     "description": "Regex patterns to ignore when detecting content changes (e.g. timestamps).\n"
                 },
+                "contentMatchAttribute": {
+                    "type": "string",
+                    "description": "Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.\n"
+                },
                 "contentMatchCaseSensitive": {
                     "type": "boolean",
                     "description": "Case-sensitive content match.\n"
@@ -828,13 +847,21 @@
                     "type": "boolean",
                     "description": "Enable response content matching.\n"
                 },
+                "contentMatchExtract": {
+                    "type": "string",
+                    "description": "What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.\n"
+                },
+                "contentMatchSelector": {
+                    "type": "string",
+                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                },
                 "contentMatchText": {
                     "type": "string",
                     "description": "Text or regex to match in the response.\n"
                 },
                 "contentMatchType": {
                     "type": "string",
-                    "description": "contains, not_contains, regex.\n"
+                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
                 },
                 "cronExpression": {
                     "type": "string",
@@ -998,7 +1025,7 @@
                 },
                 "httpFormLoginData": {
                     "type": "string",
-                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}).\n",
+                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
                     "secret": true
                 },
                 "httpFormLoginEnabled": {
@@ -1224,6 +1251,10 @@
                         },
                         "description": "Regex patterns to ignore when detecting content changes (e.g. timestamps).\n"
                     },
+                    "contentMatchAttribute": {
+                        "type": "string",
+                        "description": "Attribute to read when `content_match_extract` is `attribute` (e.g. href). Requires `content_match_selector`.\n"
+                    },
                     "contentMatchCaseSensitive": {
                         "type": "boolean",
                         "description": "Case-sensitive content match.\n"
@@ -1232,13 +1263,21 @@
                         "type": "boolean",
                         "description": "Enable response content matching.\n"
                     },
+                    "contentMatchExtract": {
+                        "type": "string",
+                        "description": "What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.\n"
+                    },
+                    "contentMatchSelector": {
+                        "type": "string",
+                        "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                    },
                     "contentMatchText": {
                         "type": "string",
                         "description": "Text or regex to match in the response.\n"
                     },
                     "contentMatchType": {
                         "type": "string",
-                        "description": "contains, not_contains, regex.\n"
+                        "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
                     },
                     "cronExpression": {
                         "type": "string",
@@ -1402,7 +1441,7 @@
                     },
                     "httpFormLoginData": {
                         "type": "string",
-                        "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}).\n",
+                        "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
                         "secret": true
                     },
                     "httpFormLoginEnabled": {
