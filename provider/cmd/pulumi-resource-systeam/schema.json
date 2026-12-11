@@ -2665,7 +2665,8 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n"
+                    "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n",
+                    "secret": true
                 },
                 "isActive": {
                     "type": "boolean",
@@ -2696,7 +2697,8 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n"
+                    "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n",
+                    "secret": true
                 },
                 "isActive": {
                     "type": "boolean",
@@ -2728,7 +2730,8 @@
                         "additionalProperties": {
                             "type": "string"
                         },
-                        "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n"
+                        "description": "Channel configuration as key-value pairs. Keys and values depend on the channel_type.\n",
+                        "secret": true
                     },
                     "isActive": {
                         "type": "boolean",

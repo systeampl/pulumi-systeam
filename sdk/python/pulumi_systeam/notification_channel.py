@@ -254,12 +254,14 @@ class NotificationChannel(pulumi.CustomResource):
             __props__.__dict__["channel_type"] = channel_type
             if config is None and not opts.urn:
                 raise TypeError("Missing required property 'config'")
-            __props__.__dict__["config"] = config
+            __props__.__dict__["config"] = None if config is None else pulumi.Output.secret(config)
             __props__.__dict__["is_active"] = is_active
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["organization_id"] = organization_id
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["config"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(NotificationChannel, __self__).__init__(
             'systeam:index/notificationChannel:NotificationChannel',
             resource_name,

@@ -61,10 +61,16 @@ func Provider() tfbridge.ProviderInfo {
 		PluginDownloadURL: "github://api.github.com/systeampl/pulumi-systeam",
 		Config:            map[string]*tfbridge.SchemaInfo{},
 		Resources: map[string]*tfbridge.ResourceInfo{
-			"systeam_project":                  {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Project"), ComputeID: idField},
-			"systeam_check":                    {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Check"), ComputeID: idField},
-			"systeam_check_slo":                {Tok: tfbridge.MakeResource(mainPkg, mainMod, "CheckSlo"), ComputeID: idField},
-			"systeam_notification_channel":     {Tok: tfbridge.MakeResource(mainPkg, mainMod, "NotificationChannel"), ComputeID: idField},
+			"systeam_project":   {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Project"), ComputeID: idField},
+			"systeam_check":     {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Check"), ComputeID: idField},
+			"systeam_check_slo": {Tok: tfbridge.MakeResource(mainPkg, mainMod, "CheckSlo"), ComputeID: idField},
+			"systeam_notification_channel": {
+				Tok:       tfbridge.MakeResource(mainPkg, mainMod, "NotificationChannel"),
+				ComputeID: idField,
+				Fields: map[string]*tfbridge.SchemaInfo{
+					"config": {Secret: tfbridge.True()},
+				},
+			},
 			"systeam_maintenance_window":       {Tok: tfbridge.MakeResource(mainPkg, mainMod, "MaintenanceWindow"), ComputeID: idField},
 			"systeam_escalation_policy":        {Tok: tfbridge.MakeResource(mainPkg, mainMod, "EscalationPolicy"), ComputeID: idField},
 			"systeam_oncall_schedule":          {Tok: tfbridge.MakeResource(mainPkg, mainMod, "OncallSchedule"), ComputeID: idField},

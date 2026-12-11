@@ -31,6 +31,7 @@ Rebuilt against published `github.com/systeampl/terraform-provider-systeam v0.5.
 - Fixed `examples/python/__main__.py` to match the generated `pulumi_systeam` Python SDK signatures.
 
 ### Fixed
+- Marked `NotificationChannel.config` as secret (`secret: true` for both inputs and outputs) so webhook URLs, bot tokens, and channel credentials are always encrypted in Pulumi stack state.
 - `StatusPage` now sends `organization_id` on create (in `v0.4.0` status pages were created without `organization_id`, leaving `organization_id = NULL` under personal scope).
 - Set `PluginDownloadURL` to `github://api.github.com/systeampl/pulumi-systeam` in `provider/resources.go` (emitted into `schema.json` and `sdk/python/pulumi_systeam/pulumi-plugin.json`) so `pip install pulumi_systeam && pulumi up` automatically downloads `pulumi-resource-systeam` from GitHub Releases instead of failing with HTTP 403 against `get.pulumi.com`.
 

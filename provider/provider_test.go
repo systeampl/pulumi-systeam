@@ -144,6 +144,17 @@ func TestPulumiSchemaSurfaceSecretsAndDefaults(t *testing.T) {
 	if !art.Properties["token"].Secret {
 		t.Errorf("AgentRegistrationToken.token output must be marked secret")
 	}
+
+	nc, ok := sc.Resources["systeam:index/notificationChannel:NotificationChannel"]
+	if !ok {
+		t.Fatalf("NotificationChannel resource missing from schema.json")
+	}
+	if !nc.InputProperties["config"].Secret {
+		t.Errorf("NotificationChannel.config input must be marked secret: true in schema.json")
+	}
+	if !nc.Properties["config"].Secret {
+		t.Errorf("NotificationChannel.config output must be marked secret: true in schema.json")
+	}
 }
 
 func TestPulumiSchemaParityAgainstPinnedContract(t *testing.T) {

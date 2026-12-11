@@ -73,7 +73,11 @@ playbook = systeam.Playbook(
             step_order=2,
             name="Send custom alert",
             action_type="send_custom_notification",
-            config=json.dumps({"channel_id": 1, "message": "Check still DOWN after 60s"}),
+            config=slack_channel.id.apply(
+                lambda cid: json.dumps(
+                    {"channel_id": int(cid), "message": "Check still DOWN after 2m"}
+                )
+            ),
         ),
     ],
 )
