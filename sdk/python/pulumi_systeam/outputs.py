@@ -129,7 +129,9 @@ class OncallScheduleParticipant(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "userId":
+        if key == "pendingMembershipId":
+            suggest = "pending_membership_id"
+        elif key == "userId":
             suggest = "user_id"
 
         if suggest:
@@ -144,23 +146,28 @@ class OncallScheduleParticipant(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 user_id: int,
-                 position: Optional[int] = None):
+                 pending_membership_id: Optional[int] = None,
+                 position: Optional[int] = None,
+                 user_id: Optional[int] = None):
         """
-        :param int user_id: ID of the participant user.
+        :param int pending_membership_id: ID of an invited pending org membership (when user_id is not yet created).
         :param int position: Position in the rotation order.
+        :param int user_id: ID of the participant user (omit when referencing pending*membership*id).
         """
-        pulumi.set(__self__, "user_id", user_id)
+        if pending_membership_id is not None:
+            pulumi.set(__self__, "pending_membership_id", pending_membership_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
 
     @property
-    @pulumi.getter(name="userId")
-    def user_id(self) -> int:
+    @pulumi.getter(name="pendingMembershipId")
+    def pending_membership_id(self) -> Optional[int]:
         """
-        ID of the participant user.
+        ID of an invited pending org membership (when user_id is not yet created).
         """
-        return pulumi.get(self, "user_id")
+        return pulumi.get(self, "pending_membership_id")
 
     @property
     @pulumi.getter
@@ -169,6 +176,14 @@ class OncallScheduleParticipant(dict):
         Position in the rotation order.
         """
         return pulumi.get(self, "position")
+
+    @property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> Optional[int]:
+        """
+        ID of the participant user (omit when referencing pending*membership*id).
+        """
+        return pulumi.get(self, "user_id")
 
 
 @pulumi.output_type
@@ -208,7 +223,7 @@ class PlaybookStep(dict):
                  parallel_group: Optional[str] = None,
                  timeout_seconds: Optional[int] = None):
         """
-        :param str action_type: The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.
+        :param str action_type: The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.
         :param str name: Human-readable step name.
         :param int step_order: Position of this step in the run (1-based).
         :param str conditions: Optional JSON array of conditions gating this step.
@@ -235,7 +250,7 @@ class PlaybookStep(dict):
     @pulumi.getter(name="actionType")
     def action_type(self) -> str:
         """
-        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.
+        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.
         """
         return pulumi.get(self, "action_type")
 

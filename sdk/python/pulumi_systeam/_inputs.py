@@ -157,13 +157,17 @@ class EscalationPolicyStepArgs:
 
 if not MYPY:
     class OncallScheduleParticipantArgsDict(TypedDict):
-        user_id: pulumi.Input[int]
+        pending_membership_id: NotRequired[pulumi.Input[int]]
         """
-        ID of the participant user.
+        ID of an invited pending org membership (when user_id is not yet created).
         """
         position: NotRequired[pulumi.Input[int]]
         """
         Position in the rotation order.
+        """
+        user_id: NotRequired[pulumi.Input[int]]
+        """
+        ID of the participant user (omit when referencing pending*membership*id).
         """
 elif False:
     OncallScheduleParticipantArgsDict: TypeAlias = Mapping[str, Any]
@@ -171,27 +175,32 @@ elif False:
 @pulumi.input_type
 class OncallScheduleParticipantArgs:
     def __init__(__self__, *,
-                 user_id: pulumi.Input[int],
-                 position: Optional[pulumi.Input[int]] = None):
+                 pending_membership_id: Optional[pulumi.Input[int]] = None,
+                 position: Optional[pulumi.Input[int]] = None,
+                 user_id: Optional[pulumi.Input[int]] = None):
         """
-        :param pulumi.Input[int] user_id: ID of the participant user.
+        :param pulumi.Input[int] pending_membership_id: ID of an invited pending org membership (when user_id is not yet created).
         :param pulumi.Input[int] position: Position in the rotation order.
+        :param pulumi.Input[int] user_id: ID of the participant user (omit when referencing pending*membership*id).
         """
-        pulumi.set(__self__, "user_id", user_id)
+        if pending_membership_id is not None:
+            pulumi.set(__self__, "pending_membership_id", pending_membership_id)
         if position is not None:
             pulumi.set(__self__, "position", position)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
 
     @property
-    @pulumi.getter(name="userId")
-    def user_id(self) -> pulumi.Input[int]:
+    @pulumi.getter(name="pendingMembershipId")
+    def pending_membership_id(self) -> Optional[pulumi.Input[int]]:
         """
-        ID of the participant user.
+        ID of an invited pending org membership (when user_id is not yet created).
         """
-        return pulumi.get(self, "user_id")
+        return pulumi.get(self, "pending_membership_id")
 
-    @user_id.setter
-    def user_id(self, value: pulumi.Input[int]):
-        pulumi.set(self, "user_id", value)
+    @pending_membership_id.setter
+    def pending_membership_id(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pending_membership_id", value)
 
     @property
     @pulumi.getter
@@ -205,12 +214,24 @@ class OncallScheduleParticipantArgs:
     def position(self, value: Optional[pulumi.Input[int]]):
         pulumi.set(self, "position", value)
 
+    @property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> Optional[pulumi.Input[int]]:
+        """
+        ID of the participant user (omit when referencing pending*membership*id).
+        """
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "user_id", value)
+
 
 if not MYPY:
     class PlaybookStepArgsDict(TypedDict):
         action_type: pulumi.Input[str]
         """
-        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.
+        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.
         """
         name: pulumi.Input[str]
         """
@@ -255,7 +276,7 @@ class PlaybookStepArgs:
                  parallel_group: Optional[pulumi.Input[str]] = None,
                  timeout_seconds: Optional[pulumi.Input[int]] = None):
         """
-        :param pulumi.Input[str] action_type: The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.
+        :param pulumi.Input[str] action_type: The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.
         :param pulumi.Input[str] name: Human-readable step name.
         :param pulumi.Input[int] step_order: Position of this step in the run (1-based).
         :param pulumi.Input[str] conditions: Optional JSON array of conditions gating this step.
@@ -282,7 +303,7 @@ class PlaybookStepArgs:
     @pulumi.getter(name="actionType")
     def action_type(self) -> pulumi.Input[str]:
         """
-        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.
+        The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.
         """
         return pulumi.get(self, "action_type")
 

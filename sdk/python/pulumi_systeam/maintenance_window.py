@@ -26,9 +26,11 @@ class MaintenanceWindowArgs:
                  description: Optional[pulumi.Input[str]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_recurring: Optional[pulumi.Input[bool]] = None,
+                 notify_before_minutes: Optional[pulumi.Input[int]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  project_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  recurrence_pattern: Optional[pulumi.Input[str]] = None,
+                 show_on_status_page: Optional[pulumi.Input[bool]] = None,
                  timezone: Optional[pulumi.Input[str]] = None):
         """
         The set of arguments for constructing a MaintenanceWindow resource.
@@ -39,9 +41,11 @@ class MaintenanceWindowArgs:
         :param pulumi.Input[str] description: A description of the maintenance window.
         :param pulumi.Input[bool] is_active: Whether the maintenance window is active.
         :param pulumi.Input[bool] is_recurring: Whether the maintenance window is recurring.
+        :param pulumi.Input[int] notify_before_minutes: Minutes before start_time to send an advance maintenance notification.
         :param pulumi.Input[int] organization_id: Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] project_ids: List of project IDs included in the maintenance window.
         :param pulumi.Input[str] recurrence_pattern: Recurrence as JSON when is*recurring=true, e.g. jsonencode({type="weekly",days=[0,3],time="02:00",duration*minutes=120}). days: Mon=0..Sun=6.
+        :param pulumi.Input[bool] show_on_status_page: Whether to display this maintenance window on public status pages.
         :param pulumi.Input[str] timezone: Timezone for the maintenance window.
         """
         pulumi.set(__self__, "end_time", end_time)
@@ -55,12 +59,16 @@ class MaintenanceWindowArgs:
             pulumi.set(__self__, "is_active", is_active)
         if is_recurring is not None:
             pulumi.set(__self__, "is_recurring", is_recurring)
+        if notify_before_minutes is not None:
+            pulumi.set(__self__, "notify_before_minutes", notify_before_minutes)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
         if project_ids is not None:
             pulumi.set(__self__, "project_ids", project_ids)
         if recurrence_pattern is not None:
             pulumi.set(__self__, "recurrence_pattern", recurrence_pattern)
+        if show_on_status_page is not None:
+            pulumi.set(__self__, "show_on_status_page", show_on_status_page)
         if timezone is not None:
             pulumi.set(__self__, "timezone", timezone)
 
@@ -149,6 +157,18 @@ class MaintenanceWindowArgs:
         pulumi.set(self, "is_recurring", value)
 
     @property
+    @pulumi.getter(name="notifyBeforeMinutes")
+    def notify_before_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minutes before start_time to send an advance maintenance notification.
+        """
+        return pulumi.get(self, "notify_before_minutes")
+
+    @notify_before_minutes.setter
+    def notify_before_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "notify_before_minutes", value)
+
+    @property
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> Optional[pulumi.Input[int]]:
         """
@@ -185,6 +205,18 @@ class MaintenanceWindowArgs:
         pulumi.set(self, "recurrence_pattern", value)
 
     @property
+    @pulumi.getter(name="showOnStatusPage")
+    def show_on_status_page(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Whether to display this maintenance window on public status pages.
+        """
+        return pulumi.get(self, "show_on_status_page")
+
+    @show_on_status_page.setter
+    def show_on_status_page(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "show_on_status_page", value)
+
+    @property
     @pulumi.getter
     def timezone(self) -> Optional[pulumi.Input[str]]:
         """
@@ -206,9 +238,11 @@ class _MaintenanceWindowState:
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_recurring: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
+                 notify_before_minutes: Optional[pulumi.Input[int]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  project_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  recurrence_pattern: Optional[pulumi.Input[str]] = None,
+                 show_on_status_page: Optional[pulumi.Input[bool]] = None,
                  start_time: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None):
         """
@@ -219,9 +253,11 @@ class _MaintenanceWindowState:
         :param pulumi.Input[bool] is_active: Whether the maintenance window is active.
         :param pulumi.Input[bool] is_recurring: Whether the maintenance window is recurring.
         :param pulumi.Input[str] name: The name of the maintenance window.
+        :param pulumi.Input[int] notify_before_minutes: Minutes before start_time to send an advance maintenance notification.
         :param pulumi.Input[int] organization_id: Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] project_ids: List of project IDs included in the maintenance window.
         :param pulumi.Input[str] recurrence_pattern: Recurrence as JSON when is*recurring=true, e.g. jsonencode({type="weekly",days=[0,3],time="02:00",duration*minutes=120}). days: Mon=0..Sun=6.
+        :param pulumi.Input[bool] show_on_status_page: Whether to display this maintenance window on public status pages.
         :param pulumi.Input[str] start_time: Start time in RFC3339 format.
         :param pulumi.Input[str] timezone: Timezone for the maintenance window.
         """
@@ -237,12 +273,16 @@ class _MaintenanceWindowState:
             pulumi.set(__self__, "is_recurring", is_recurring)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if notify_before_minutes is not None:
+            pulumi.set(__self__, "notify_before_minutes", notify_before_minutes)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
         if project_ids is not None:
             pulumi.set(__self__, "project_ids", project_ids)
         if recurrence_pattern is not None:
             pulumi.set(__self__, "recurrence_pattern", recurrence_pattern)
+        if show_on_status_page is not None:
+            pulumi.set(__self__, "show_on_status_page", show_on_status_page)
         if start_time is not None:
             pulumi.set(__self__, "start_time", start_time)
         if timezone is not None:
@@ -321,6 +361,18 @@ class _MaintenanceWindowState:
         pulumi.set(self, "name", value)
 
     @property
+    @pulumi.getter(name="notifyBeforeMinutes")
+    def notify_before_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minutes before start_time to send an advance maintenance notification.
+        """
+        return pulumi.get(self, "notify_before_minutes")
+
+    @notify_before_minutes.setter
+    def notify_before_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "notify_before_minutes", value)
+
+    @property
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> Optional[pulumi.Input[int]]:
         """
@@ -355,6 +407,18 @@ class _MaintenanceWindowState:
     @recurrence_pattern.setter
     def recurrence_pattern(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "recurrence_pattern", value)
+
+    @property
+    @pulumi.getter(name="showOnStatusPage")
+    def show_on_status_page(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Whether to display this maintenance window on public status pages.
+        """
+        return pulumi.get(self, "show_on_status_page")
+
+    @show_on_status_page.setter
+    def show_on_status_page(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "show_on_status_page", value)
 
     @property
     @pulumi.getter(name="startTime")
@@ -392,9 +456,11 @@ class MaintenanceWindow(pulumi.CustomResource):
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_recurring: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
+                 notify_before_minutes: Optional[pulumi.Input[int]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  project_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  recurrence_pattern: Optional[pulumi.Input[str]] = None,
+                 show_on_status_page: Optional[pulumi.Input[bool]] = None,
                  start_time: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None,
                  __props__=None):
@@ -409,9 +475,11 @@ class MaintenanceWindow(pulumi.CustomResource):
         :param pulumi.Input[bool] is_active: Whether the maintenance window is active.
         :param pulumi.Input[bool] is_recurring: Whether the maintenance window is recurring.
         :param pulumi.Input[str] name: The name of the maintenance window.
+        :param pulumi.Input[int] notify_before_minutes: Minutes before start_time to send an advance maintenance notification.
         :param pulumi.Input[int] organization_id: Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] project_ids: List of project IDs included in the maintenance window.
         :param pulumi.Input[str] recurrence_pattern: Recurrence as JSON when is*recurring=true, e.g. jsonencode({type="weekly",days=[0,3],time="02:00",duration*minutes=120}). days: Mon=0..Sun=6.
+        :param pulumi.Input[bool] show_on_status_page: Whether to display this maintenance window on public status pages.
         :param pulumi.Input[str] start_time: Start time in RFC3339 format.
         :param pulumi.Input[str] timezone: Timezone for the maintenance window.
         """
@@ -445,9 +513,11 @@ class MaintenanceWindow(pulumi.CustomResource):
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_recurring: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
+                 notify_before_minutes: Optional[pulumi.Input[int]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  project_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  recurrence_pattern: Optional[pulumi.Input[str]] = None,
+                 show_on_status_page: Optional[pulumi.Input[bool]] = None,
                  start_time: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None,
                  __props__=None):
@@ -469,9 +539,11 @@ class MaintenanceWindow(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
+            __props__.__dict__["notify_before_minutes"] = notify_before_minutes
             __props__.__dict__["organization_id"] = organization_id
             __props__.__dict__["project_ids"] = project_ids
             __props__.__dict__["recurrence_pattern"] = recurrence_pattern
+            __props__.__dict__["show_on_status_page"] = show_on_status_page
             if start_time is None and not opts.urn:
                 raise TypeError("Missing required property 'start_time'")
             __props__.__dict__["start_time"] = start_time
@@ -492,9 +564,11 @@ class MaintenanceWindow(pulumi.CustomResource):
             is_active: Optional[pulumi.Input[bool]] = None,
             is_recurring: Optional[pulumi.Input[bool]] = None,
             name: Optional[pulumi.Input[str]] = None,
+            notify_before_minutes: Optional[pulumi.Input[int]] = None,
             organization_id: Optional[pulumi.Input[int]] = None,
             project_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
             recurrence_pattern: Optional[pulumi.Input[str]] = None,
+            show_on_status_page: Optional[pulumi.Input[bool]] = None,
             start_time: Optional[pulumi.Input[str]] = None,
             timezone: Optional[pulumi.Input[str]] = None) -> 'MaintenanceWindow':
         """
@@ -510,9 +584,11 @@ class MaintenanceWindow(pulumi.CustomResource):
         :param pulumi.Input[bool] is_active: Whether the maintenance window is active.
         :param pulumi.Input[bool] is_recurring: Whether the maintenance window is recurring.
         :param pulumi.Input[str] name: The name of the maintenance window.
+        :param pulumi.Input[int] notify_before_minutes: Minutes before start_time to send an advance maintenance notification.
         :param pulumi.Input[int] organization_id: Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] project_ids: List of project IDs included in the maintenance window.
         :param pulumi.Input[str] recurrence_pattern: Recurrence as JSON when is*recurring=true, e.g. jsonencode({type="weekly",days=[0,3],time="02:00",duration*minutes=120}). days: Mon=0..Sun=6.
+        :param pulumi.Input[bool] show_on_status_page: Whether to display this maintenance window on public status pages.
         :param pulumi.Input[str] start_time: Start time in RFC3339 format.
         :param pulumi.Input[str] timezone: Timezone for the maintenance window.
         """
@@ -526,9 +602,11 @@ class MaintenanceWindow(pulumi.CustomResource):
         __props__.__dict__["is_active"] = is_active
         __props__.__dict__["is_recurring"] = is_recurring
         __props__.__dict__["name"] = name
+        __props__.__dict__["notify_before_minutes"] = notify_before_minutes
         __props__.__dict__["organization_id"] = organization_id
         __props__.__dict__["project_ids"] = project_ids
         __props__.__dict__["recurrence_pattern"] = recurrence_pattern
+        __props__.__dict__["show_on_status_page"] = show_on_status_page
         __props__.__dict__["start_time"] = start_time
         __props__.__dict__["timezone"] = timezone
         return MaintenanceWindow(resource_name, opts=opts, __props__=__props__)
@@ -582,6 +660,14 @@ class MaintenanceWindow(pulumi.CustomResource):
         return pulumi.get(self, "name")
 
     @property
+    @pulumi.getter(name="notifyBeforeMinutes")
+    def notify_before_minutes(self) -> pulumi.Output[Optional[int]]:
+        """
+        Minutes before start_time to send an advance maintenance notification.
+        """
+        return pulumi.get(self, "notify_before_minutes")
+
+    @property
     @pulumi.getter(name="organizationId")
     def organization_id(self) -> pulumi.Output[Optional[int]]:
         """
@@ -604,6 +690,14 @@ class MaintenanceWindow(pulumi.CustomResource):
         Recurrence as JSON when is*recurring=true, e.g. jsonencode({type="weekly",days=[0,3],time="02:00",duration*minutes=120}). days: Mon=0..Sun=6.
         """
         return pulumi.get(self, "recurrence_pattern")
+
+    @property
+    @pulumi.getter(name="showOnStatusPage")
+    def show_on_status_page(self) -> pulumi.Output[bool]:
+        """
+        Whether to display this maintenance window on public status pages.
+        """
+        return pulumi.get(self, "show_on_status_page")
 
     @property
     @pulumi.getter(name="startTime")

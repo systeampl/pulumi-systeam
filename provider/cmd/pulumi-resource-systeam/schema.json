@@ -11,6 +11,7 @@
     "homepage": "https://syschecks.com",
     "license": "Apache-2.0",
     "attribution": "This Pulumi package is based on the [`systeam` Terraform Provider](https://github.com/systeampl/terraform-provider-systeam).",
+    "pluginDownloadURL": "github://api.github.com/systeampl/pulumi-systeam",
     "publisher": "SysTeam",
     "meta": {
         "moduleFormat": "(.*)(?:/[^/]*)"
@@ -90,24 +91,24 @@
         },
         "systeam:index/OncallScheduleParticipant:OncallScheduleParticipant": {
             "properties": {
+                "pendingMembershipId": {
+                    "type": "integer",
+                    "description": "ID of an invited pending org membership (when user_id is not yet created).\n"
+                },
                 "position": {
                     "type": "integer",
                     "description": "Position in the rotation order.\n"
                 },
                 "userId": {
                     "type": "integer",
-                    "description": "ID of the participant user.\n"
+                    "description": "ID of the participant user (omit when referencing pending*membership*id).\n"
                 }
             },
             "type": "object",
-            "required": [
-                "userId"
-            ],
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
-                        "position",
-                        "userId"
+                        "position"
                     ]
                 }
             }
@@ -116,7 +117,7 @@
             "properties": {
                 "actionType": {
                     "type": "string",
-                    "description": "The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step.\n"
+                    "description": "The action to run. One of: add*responders, set*priority, set*severity, setup*war*room, create*jira*ticket, auto*ack, auto*resolve, update*status*page, notify*subscribers, run*escalation, outbound*webhook, create*slack*channel, add*links, title*enrichment, send*custom*notification, manual_step, wait.\n"
                 },
                 "conditions": {
                     "type": "string",
@@ -316,6 +317,14 @@
                     "type": "string",
                     "description": "HTTP basic-auth username.\n"
                 },
+                "botUaComparisonEnabled": {
+                    "type": "boolean",
+                    "description": "Compare HTTP response seen by browser vs bot user-agents.\n"
+                },
+                "botUaInterval": {
+                    "type": "integer",
+                    "description": "Interval in seconds between bot user-agent comparison probes (900-86400).\n"
+                },
                 "checkSourceCritical": {
                     "type": "string",
                     "description": "Per-source criticality config as JSON.\n"
@@ -412,9 +421,21 @@
                     "type": "string",
                     "description": "Check description.\n"
                 },
+                "dnsChangeAlertChannelIds": {
+                    "type": "string",
+                    "description": "Comma-separated channel IDs for DNS change alerts.\n"
+                },
+                "dnsChangeDetectionEnabled": {
+                    "type": "boolean",
+                    "description": "Alert when observed DNS records change from the approved snapshot.\n"
+                },
                 "dnsDkimSelector": {
                     "type": "string",
                     "description": "DKIM selector to check.\n"
+                },
+                "dnsDnssecEnabled": {
+                    "type": "boolean",
+                    "description": "Validate DNSSEC signatures for this DNS check.\n"
                 },
                 "dnsExpectedIps": {
                     "type": "array",
@@ -470,6 +491,18 @@
                     },
                     "description": "Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.\n"
                 },
+                "flapDetectionEnabled": {
+                    "type": "boolean",
+                    "description": "Enable flap detection to dampen rapid UP/DOWN oscillation alerts.\n"
+                },
+                "flapThreshold": {
+                    "type": "integer",
+                    "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                },
+                "flapWindowMinutes": {
+                    "type": "integer",
+                    "description": "Sliding window in minutes used for flap detection.\n"
+                },
                 "ftpPassive": {
                     "type": "boolean",
                     "description": "Use passive mode.\n"
@@ -495,9 +528,16 @@
                     "type": "boolean",
                     "description": "Alert when geo-distributed agents see inconsistent content.\n"
                 },
+                "geoExcludedLocations": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Geo location IDs to exclude from running this check.\n"
+                },
                 "geoMonitoringEnabled": {
                     "type": "boolean",
-                    "description": "Enable geo-distributed monitoring.\n"
+                    "description": "Run the check from geo agents. Defaults per check type when unset, like the web UI.\n"
                 },
                 "gracePeriod": {
                     "type": "integer",
@@ -637,6 +677,37 @@
                     "type": "string",
                     "description": "OIDC identity-provider check configuration as JSON (oidc checks).\n"
                 },
+                "ownerUserId": {
+                    "type": "integer",
+                    "description": "Optional user ID that owns this check (set at creation time).\n"
+                },
+                "pagespeedBudgetLoadMs": {
+                    "type": "integer",
+                    "description": "Maximum page load time in milliseconds before alerting.\n"
+                },
+                "pagespeedBudgetScore": {
+                    "type": "integer",
+                    "description": "Minimum Lighthouse performance score (0-100) before alerting.\n"
+                },
+                "pagespeedBudgetSizeKb": {
+                    "type": "integer",
+                    "description": "Maximum page transfer size in kilobytes before alerting.\n"
+                },
+                "pagespeedEnabled": {
+                    "type": "boolean",
+                    "description": "Enable PageSpeed/Lighthouse performance audits for this check.\n"
+                },
+                "pagespeedExcludedLocations": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Geo location IDs excluded from PageSpeed runs.\n"
+                },
+                "pagespeedInterval": {
+                    "type": "integer",
+                    "description": "Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.\n"
+                },
                 "pingCount": {
                     "type": "integer",
                     "description": "Number of ICMP pings to send.\n"
@@ -688,6 +759,8 @@
                 "assignedAgentIds",
                 "authMethod",
                 "authUsername",
+                "botUaComparisonEnabled",
+                "botUaInterval",
                 "checkSourceCritical",
                 "contentChangeEnabled",
                 "contentChangeSeverity",
@@ -710,7 +783,10 @@
                 "dbType",
                 "dbUsername",
                 "description",
+                "dnsChangeAlertChannelIds",
+                "dnsChangeDetectionEnabled",
                 "dnsDkimSelector",
+                "dnsDnssecEnabled",
                 "dnsExpectedIps",
                 "dnsExpectedValue",
                 "dnsHijackAlertChannelIds",
@@ -722,11 +798,15 @@
                 "dnsSoaAlertOnChange",
                 "dnsTxtMonitoringEnabled",
                 "expectedStatusCodes",
+                "flapDetectionEnabled",
+                "flapThreshold",
+                "flapWindowMinutes",
                 "ftpPassive",
                 "ftpPath",
                 "ftpProtocol",
                 "ftpUsername",
                 "geoContentConsistencyEnabled",
+                "geoExcludedLocations",
                 "geoMonitoringEnabled",
                 "gracePeriod",
                 "host",
@@ -761,6 +841,9 @@
                 "mailSmtpStarttls",
                 "name",
                 "oidcConfig",
+                "pagespeedEnabled",
+                "pagespeedExcludedLocations",
+                "pagespeedInterval",
                 "pingCount",
                 "port",
                 "projectId",
@@ -816,6 +899,14 @@
                     "type": "string",
                     "description": "HTTP basic-auth username.\n"
                 },
+                "botUaComparisonEnabled": {
+                    "type": "boolean",
+                    "description": "Compare HTTP response seen by browser vs bot user-agents.\n"
+                },
+                "botUaInterval": {
+                    "type": "integer",
+                    "description": "Interval in seconds between bot user-agent comparison probes (900-86400).\n"
+                },
                 "checkSourceCritical": {
                     "type": "string",
                     "description": "Per-source criticality config as JSON.\n"
@@ -912,9 +1003,21 @@
                     "type": "string",
                     "description": "Check description.\n"
                 },
+                "dnsChangeAlertChannelIds": {
+                    "type": "string",
+                    "description": "Comma-separated channel IDs for DNS change alerts.\n"
+                },
+                "dnsChangeDetectionEnabled": {
+                    "type": "boolean",
+                    "description": "Alert when observed DNS records change from the approved snapshot.\n"
+                },
                 "dnsDkimSelector": {
                     "type": "string",
                     "description": "DKIM selector to check.\n"
+                },
+                "dnsDnssecEnabled": {
+                    "type": "boolean",
+                    "description": "Validate DNSSEC signatures for this DNS check.\n"
                 },
                 "dnsExpectedIps": {
                     "type": "array",
@@ -970,6 +1073,18 @@
                     },
                     "description": "Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.\n"
                 },
+                "flapDetectionEnabled": {
+                    "type": "boolean",
+                    "description": "Enable flap detection to dampen rapid UP/DOWN oscillation alerts.\n"
+                },
+                "flapThreshold": {
+                    "type": "integer",
+                    "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                },
+                "flapWindowMinutes": {
+                    "type": "integer",
+                    "description": "Sliding window in minutes used for flap detection.\n"
+                },
                 "ftpPassive": {
                     "type": "boolean",
                     "description": "Use passive mode.\n"
@@ -995,9 +1110,16 @@
                     "type": "boolean",
                     "description": "Alert when geo-distributed agents see inconsistent content.\n"
                 },
+                "geoExcludedLocations": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Geo location IDs to exclude from running this check.\n"
+                },
                 "geoMonitoringEnabled": {
                     "type": "boolean",
-                    "description": "Enable geo-distributed monitoring.\n"
+                    "description": "Run the check from geo agents. Defaults per check type when unset, like the web UI.\n"
                 },
                 "gracePeriod": {
                     "type": "integer",
@@ -1136,6 +1258,37 @@
                 "oidcConfig": {
                     "type": "string",
                     "description": "OIDC identity-provider check configuration as JSON (oidc checks).\n"
+                },
+                "ownerUserId": {
+                    "type": "integer",
+                    "description": "Optional user ID that owns this check (set at creation time).\n"
+                },
+                "pagespeedBudgetLoadMs": {
+                    "type": "integer",
+                    "description": "Maximum page load time in milliseconds before alerting.\n"
+                },
+                "pagespeedBudgetScore": {
+                    "type": "integer",
+                    "description": "Minimum Lighthouse performance score (0-100) before alerting.\n"
+                },
+                "pagespeedBudgetSizeKb": {
+                    "type": "integer",
+                    "description": "Maximum page transfer size in kilobytes before alerting.\n"
+                },
+                "pagespeedEnabled": {
+                    "type": "boolean",
+                    "description": "Enable PageSpeed/Lighthouse performance audits for this check.\n"
+                },
+                "pagespeedExcludedLocations": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Geo location IDs excluded from PageSpeed runs.\n"
+                },
+                "pagespeedInterval": {
+                    "type": "integer",
+                    "description": "Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.\n"
                 },
                 "pingCount": {
                     "type": "integer",
@@ -1231,6 +1384,14 @@
                     "authUsername": {
                         "type": "string",
                         "description": "HTTP basic-auth username.\n"
+                    },
+                    "botUaComparisonEnabled": {
+                        "type": "boolean",
+                        "description": "Compare HTTP response seen by browser vs bot user-agents.\n"
+                    },
+                    "botUaInterval": {
+                        "type": "integer",
+                        "description": "Interval in seconds between bot user-agent comparison probes (900-86400).\n"
                     },
                     "checkSourceCritical": {
                         "type": "string",
@@ -1328,9 +1489,21 @@
                         "type": "string",
                         "description": "Check description.\n"
                     },
+                    "dnsChangeAlertChannelIds": {
+                        "type": "string",
+                        "description": "Comma-separated channel IDs for DNS change alerts.\n"
+                    },
+                    "dnsChangeDetectionEnabled": {
+                        "type": "boolean",
+                        "description": "Alert when observed DNS records change from the approved snapshot.\n"
+                    },
                     "dnsDkimSelector": {
                         "type": "string",
                         "description": "DKIM selector to check.\n"
+                    },
+                    "dnsDnssecEnabled": {
+                        "type": "boolean",
+                        "description": "Validate DNSSEC signatures for this DNS check.\n"
                     },
                     "dnsExpectedIps": {
                         "type": "array",
@@ -1386,6 +1559,18 @@
                         },
                         "description": "Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.\n"
                     },
+                    "flapDetectionEnabled": {
+                        "type": "boolean",
+                        "description": "Enable flap detection to dampen rapid UP/DOWN oscillation alerts.\n"
+                    },
+                    "flapThreshold": {
+                        "type": "integer",
+                        "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                    },
+                    "flapWindowMinutes": {
+                        "type": "integer",
+                        "description": "Sliding window in minutes used for flap detection.\n"
+                    },
                     "ftpPassive": {
                         "type": "boolean",
                         "description": "Use passive mode.\n"
@@ -1411,9 +1596,16 @@
                         "type": "boolean",
                         "description": "Alert when geo-distributed agents see inconsistent content.\n"
                     },
+                    "geoExcludedLocations": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Geo location IDs to exclude from running this check.\n"
+                    },
                     "geoMonitoringEnabled": {
                         "type": "boolean",
-                        "description": "Enable geo-distributed monitoring.\n"
+                        "description": "Run the check from geo agents. Defaults per check type when unset, like the web UI.\n"
                     },
                     "gracePeriod": {
                         "type": "integer",
@@ -1552,6 +1744,37 @@
                     "oidcConfig": {
                         "type": "string",
                         "description": "OIDC identity-provider check configuration as JSON (oidc checks).\n"
+                    },
+                    "ownerUserId": {
+                        "type": "integer",
+                        "description": "Optional user ID that owns this check (set at creation time).\n"
+                    },
+                    "pagespeedBudgetLoadMs": {
+                        "type": "integer",
+                        "description": "Maximum page load time in milliseconds before alerting.\n"
+                    },
+                    "pagespeedBudgetScore": {
+                        "type": "integer",
+                        "description": "Minimum Lighthouse performance score (0-100) before alerting.\n"
+                    },
+                    "pagespeedBudgetSizeKb": {
+                        "type": "integer",
+                        "description": "Maximum page transfer size in kilobytes before alerting.\n"
+                    },
+                    "pagespeedEnabled": {
+                        "type": "boolean",
+                        "description": "Enable PageSpeed/Lighthouse performance audits for this check.\n"
+                    },
+                    "pagespeedExcludedLocations": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Geo location IDs excluded from PageSpeed runs.\n"
+                    },
+                    "pagespeedInterval": {
+                        "type": "integer",
+                        "description": "Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.\n"
                     },
                     "pingCount": {
                         "type": "integer",
@@ -1867,6 +2090,10 @@
                     "type": "integer",
                     "description": "The ID of the organization this policy belongs to.\n"
                 },
+                "reminderIntervalMinutes": {
+                    "type": "integer",
+                    "description": "Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).\n"
+                },
                 "steps": {
                     "type": "array",
                     "items": {
@@ -1878,7 +2105,8 @@
             "required": [
                 "isActive",
                 "name",
-                "organizationId"
+                "organizationId",
+                "reminderIntervalMinutes"
             ],
             "inputProperties": {
                 "isActive": {
@@ -1892,6 +2120,10 @@
                 "organizationId": {
                     "type": "integer",
                     "description": "The ID of the organization this policy belongs to.\n"
+                },
+                "reminderIntervalMinutes": {
+                    "type": "integer",
+                    "description": "Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).\n"
                 },
                 "steps": {
                     "type": "array",
@@ -1920,6 +2152,10 @@
                         "type": "integer",
                         "description": "The ID of the organization this policy belongs to.\n"
                     },
+                    "reminderIntervalMinutes": {
+                        "type": "integer",
+                        "description": "Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).\n"
+                    },
                     "steps": {
                         "type": "array",
                         "items": {
@@ -1934,6 +2170,10 @@
         "systeam:index/integrationKey:IntegrationKey": {
             "description": "Manages an inbound-events integration key. External systems (Alertmanager, Grafana, Prometheus, PagerDuty-format senders) authenticate with this key to raise incidents that route to an escalation policy.\n",
             "properties": {
+                "alertTimeoutSeconds": {
+                    "type": "integer",
+                    "description": "Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).\n"
+                },
                 "escalationPolicyId": {
                     "type": "integer",
                     "description": "The escalation policy that inbound events on this key are routed to.\n"
@@ -1979,6 +2219,10 @@
                 "tokenPrefix"
             ],
             "inputProperties": {
+                "alertTimeoutSeconds": {
+                    "type": "integer",
+                    "description": "Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).\n"
+                },
                 "escalationPolicyId": {
                     "type": "integer",
                     "description": "The escalation policy that inbound events on this key are routed to.\n"
@@ -2008,6 +2252,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering IntegrationKey resources.\n",
                 "properties": {
+                    "alertTimeoutSeconds": {
+                        "type": "integer",
+                        "description": "Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).\n"
+                    },
                     "escalationPolicyId": {
                         "type": "integer",
                         "description": "The escalation policy that inbound events on this key are routed to.\n"
@@ -2230,6 +2478,10 @@
                     "type": "string",
                     "description": "The name of the maintenance window.\n"
                 },
+                "notifyBeforeMinutes": {
+                    "type": "integer",
+                    "description": "Minutes before start_time to send an advance maintenance notification.\n"
+                },
                 "organizationId": {
                     "type": "integer",
                     "description": "Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.\n"
@@ -2244,6 +2496,10 @@
                 "recurrencePattern": {
                     "type": "string",
                     "description": "Recurrence as JSON when is*recurring=true, e.g. jsonencode({type=\"weekly\",days=[0,3],time=\"02:00\",duration*minutes=120}). days: Mon=0..Sun=6.\n"
+                },
+                "showOnStatusPage": {
+                    "type": "boolean",
+                    "description": "Whether to display this maintenance window on public status pages.\n"
                 },
                 "startTime": {
                     "type": "string",
@@ -2263,6 +2519,7 @@
                 "name",
                 "projectIds",
                 "recurrencePattern",
+                "showOnStatusPage",
                 "startTime",
                 "timezone"
             ],
@@ -2294,6 +2551,10 @@
                     "type": "string",
                     "description": "The name of the maintenance window.\n"
                 },
+                "notifyBeforeMinutes": {
+                    "type": "integer",
+                    "description": "Minutes before start_time to send an advance maintenance notification.\n"
+                },
                 "organizationId": {
                     "type": "integer",
                     "description": "Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.\n"
@@ -2308,6 +2569,10 @@
                 "recurrencePattern": {
                     "type": "string",
                     "description": "Recurrence as JSON when is*recurring=true, e.g. jsonencode({type=\"weekly\",days=[0,3],time=\"02:00\",duration*minutes=120}). days: Mon=0..Sun=6.\n"
+                },
+                "showOnStatusPage": {
+                    "type": "boolean",
+                    "description": "Whether to display this maintenance window on public status pages.\n"
                 },
                 "startTime": {
                     "type": "string",
@@ -2353,6 +2618,10 @@
                         "type": "string",
                         "description": "The name of the maintenance window.\n"
                     },
+                    "notifyBeforeMinutes": {
+                        "type": "integer",
+                        "description": "Minutes before start_time to send an advance maintenance notification.\n"
+                    },
                     "organizationId": {
                         "type": "integer",
                         "description": "Organization that owns the window. REQUIRED for non-superadmin callers; omit only for a superadmin platform-global window.\n"
@@ -2367,6 +2636,10 @@
                     "recurrencePattern": {
                         "type": "string",
                         "description": "Recurrence as JSON when is*recurring=true, e.g. jsonencode({type=\"weekly\",days=[0,3],time=\"02:00\",duration*minutes=120}). days: Mon=0..Sun=6.\n"
+                    },
+                    "showOnStatusPage": {
+                        "type": "boolean",
+                        "description": "Whether to display this maintenance window on public status pages.\n"
                     },
                     "startTime": {
                         "type": "string",
@@ -2495,9 +2768,25 @@
                     },
                     "description": "Participants in the on-call rotation.\n"
                 },
+                "rotationEnd": {
+                    "type": "string",
+                    "description": "Optional rotation end timestamp (ISO-8601 / RFC3339).\n"
+                },
+                "rotationLength": {
+                    "type": "integer",
+                    "description": "Number of rotation_unit intervals each participant stays on call.\n"
+                },
+                "rotationStart": {
+                    "type": "string",
+                    "description": "Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.\n"
+                },
                 "rotationType": {
                     "type": "string",
                     "description": "Rotation type: DAILY or WEEKLY.\n"
+                },
+                "rotationUnit": {
+                    "type": "string",
+                    "description": "Rotation length unit: hour, day, or week.\n"
                 },
                 "timezone": {
                     "type": "string",
@@ -2508,7 +2797,11 @@
                 "isActive",
                 "name",
                 "organizationId",
+                "rotationEnd",
+                "rotationLength",
+                "rotationStart",
                 "rotationType",
+                "rotationUnit",
                 "timezone"
             ],
             "inputProperties": {
@@ -2531,9 +2824,25 @@
                     },
                     "description": "Participants in the on-call rotation.\n"
                 },
+                "rotationEnd": {
+                    "type": "string",
+                    "description": "Optional rotation end timestamp (ISO-8601 / RFC3339).\n"
+                },
+                "rotationLength": {
+                    "type": "integer",
+                    "description": "Number of rotation_unit intervals each participant stays on call.\n"
+                },
+                "rotationStart": {
+                    "type": "string",
+                    "description": "Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.\n"
+                },
                 "rotationType": {
                     "type": "string",
                     "description": "Rotation type: DAILY or WEEKLY.\n"
+                },
+                "rotationUnit": {
+                    "type": "string",
+                    "description": "Rotation length unit: hour, day, or week.\n"
                 },
                 "timezone": {
                     "type": "string",
@@ -2566,9 +2875,25 @@
                         },
                         "description": "Participants in the on-call rotation.\n"
                     },
+                    "rotationEnd": {
+                        "type": "string",
+                        "description": "Optional rotation end timestamp (ISO-8601 / RFC3339).\n"
+                    },
+                    "rotationLength": {
+                        "type": "integer",
+                        "description": "Number of rotation_unit intervals each participant stays on call.\n"
+                    },
+                    "rotationStart": {
+                        "type": "string",
+                        "description": "Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.\n"
+                    },
                     "rotationType": {
                         "type": "string",
                         "description": "Rotation type: DAILY or WEEKLY.\n"
+                    },
+                    "rotationUnit": {
+                        "type": "string",
+                        "description": "Rotation length unit: hour, day, or week.\n"
                     },
                     "timezone": {
                         "type": "string",
@@ -2614,7 +2939,7 @@
                 },
                 "triggerConditions": {
                     "type": "string",
-                    "description": "JSON object of extra conditions the trigger must match.\n"
+                    "description": "Strict JSON object matching PlaybookConditions: {logic: \"AND\"|\"OR\", conditions: [{field, operator, value}]} (unknown keys are rejected).\n"
                 },
                 "triggerType": {
                     "type": "string",
@@ -2634,6 +2959,10 @@
                 "description": {
                     "type": "string",
                     "description": "An optional description.\n"
+                },
+                "isActive": {
+                    "type": "boolean",
+                    "description": "Whether the playbook is active.\n"
                 },
                 "name": {
                     "type": "string",
@@ -2660,7 +2989,7 @@
                 },
                 "triggerConditions": {
                     "type": "string",
-                    "description": "JSON object of extra conditions the trigger must match.\n"
+                    "description": "Strict JSON object matching PlaybookConditions: {logic: \"AND\"|\"OR\", conditions: [{field, operator, value}]} (unknown keys are rejected).\n"
                 },
                 "triggerType": {
                     "type": "string",
@@ -2708,7 +3037,7 @@
                     },
                     "triggerConditions": {
                         "type": "string",
-                        "description": "JSON object of extra conditions the trigger must match.\n"
+                        "description": "Strict JSON object matching PlaybookConditions: {logic: \"AND\"|\"OR\", conditions: [{field, operator, value}]} (unknown keys are rejected).\n"
                     },
                     "triggerType": {
                         "type": "string",
@@ -2808,6 +3137,10 @@
                     "type": "boolean",
                     "description": "Whether the service is active.\n"
                 },
+                "metadataJson": {
+                    "type": "string",
+                    "description": "Optional arbitrary JSON object of custom service metadata.\n"
+                },
                 "name": {
                     "type": "string",
                     "description": "The service's display name.\n"
@@ -2830,6 +3163,10 @@
                 "repoUrl": {
                     "type": "string",
                     "description": "Link to the service's source repository.\n"
+                },
+                "slackChannel": {
+                    "type": "string",
+                    "description": "Slack channel associated with the service (e.g. #payments-alerts).\n"
                 },
                 "slug": {
                     "type": "string",
@@ -2848,6 +3185,7 @@
                 "notificationChannelIds",
                 "organizationId",
                 "repoUrl",
+                "slackChannel",
                 "slug",
                 "tier"
             ],
@@ -2863,6 +3201,10 @@
                 "escalationPolicyId": {
                     "type": "integer",
                     "description": "The escalation policy incidents on this service route to.\n"
+                },
+                "metadataJson": {
+                    "type": "string",
+                    "description": "Optional arbitrary JSON object of custom service metadata.\n"
                 },
                 "name": {
                     "type": "string",
@@ -2886,6 +3228,10 @@
                 "repoUrl": {
                     "type": "string",
                     "description": "Link to the service's source repository.\n"
+                },
+                "slackChannel": {
+                    "type": "string",
+                    "description": "Slack channel associated with the service (e.g. #payments-alerts).\n"
                 },
                 "tier": {
                     "type": "string",
@@ -2915,6 +3261,10 @@
                         "type": "boolean",
                         "description": "Whether the service is active.\n"
                     },
+                    "metadataJson": {
+                        "type": "string",
+                        "description": "Optional arbitrary JSON object of custom service metadata.\n"
+                    },
                     "name": {
                         "type": "string",
                         "description": "The service's display name.\n"
@@ -2938,6 +3288,10 @@
                         "type": "string",
                         "description": "Link to the service's source repository.\n"
                     },
+                    "slackChannel": {
+                        "type": "string",
+                        "description": "Slack channel associated with the service (e.g. #payments-alerts).\n"
+                    },
                     "slug": {
                         "type": "string",
                         "description": "URL-safe identifier, generated from the name.\n"
@@ -2953,6 +3307,10 @@
         "systeam:index/statusPage:StatusPage": {
             "description": "Manages a public status page.\n",
             "properties": {
+                "accentColor": {
+                    "type": "string",
+                    "description": "Hex accent color for the status page (e.g. #10b981).\n"
+                },
                 "checkIds": {
                     "type": "array",
                     "items": {
@@ -2967,6 +3325,10 @@
                 "description": {
                     "type": "string",
                     "description": "Status page description.\n"
+                },
+                "inboundMinSeverity": {
+                    "type": "string",
+                    "description": "Minimum inbound incident severity displayed on the status page.\n"
                 },
                 "isActive": {
                     "type": "boolean",
@@ -2988,20 +3350,34 @@
                     "type": "integer",
                     "description": "Organization ID that owns this status page.\n"
                 },
+                "showInboundIncidents": {
+                    "type": "boolean",
+                    "description": "Whether to show inbound on-call incidents on the status page.\n"
+                },
                 "slug": {
                     "type": "string",
                     "description": "URL-friendly identifier for the status page.\n"
+                },
+                "theme": {
+                    "type": "string",
+                    "description": "Visual theme for the status page (e.g. light, dark, system).\n"
                 }
             },
             "required": [
                 "checkIds",
+                "inboundMinSeverity",
                 "isActive",
                 "isPublic",
                 "name",
                 "organizationId",
+                "showInboundIncidents",
                 "slug"
             ],
             "inputProperties": {
+                "accentColor": {
+                    "type": "string",
+                    "description": "Hex accent color for the status page (e.g. #10b981).\n"
+                },
                 "checkIds": {
                     "type": "array",
                     "items": {
@@ -3016,6 +3392,10 @@
                 "description": {
                     "type": "string",
                     "description": "Status page description.\n"
+                },
+                "inboundMinSeverity": {
+                    "type": "string",
+                    "description": "Minimum inbound incident severity displayed on the status page.\n"
                 },
                 "isActive": {
                     "type": "boolean",
@@ -3037,9 +3417,17 @@
                     "type": "integer",
                     "description": "Organization ID that owns this status page.\n"
                 },
+                "showInboundIncidents": {
+                    "type": "boolean",
+                    "description": "Whether to show inbound on-call incidents on the status page.\n"
+                },
                 "slug": {
                     "type": "string",
                     "description": "URL-friendly identifier for the status page.\n"
+                },
+                "theme": {
+                    "type": "string",
+                    "description": "Visual theme for the status page (e.g. light, dark, system).\n"
                 }
             },
             "requiredInputs": [
@@ -3051,6 +3439,10 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering StatusPage resources.\n",
                 "properties": {
+                    "accentColor": {
+                        "type": "string",
+                        "description": "Hex accent color for the status page (e.g. #10b981).\n"
+                    },
                     "checkIds": {
                         "type": "array",
                         "items": {
@@ -3065,6 +3457,10 @@
                     "description": {
                         "type": "string",
                         "description": "Status page description.\n"
+                    },
+                    "inboundMinSeverity": {
+                        "type": "string",
+                        "description": "Minimum inbound incident severity displayed on the status page.\n"
                     },
                     "isActive": {
                         "type": "boolean",
@@ -3086,9 +3482,17 @@
                         "type": "integer",
                         "description": "Organization ID that owns this status page.\n"
                     },
+                    "showInboundIncidents": {
+                        "type": "boolean",
+                        "description": "Whether to show inbound on-call incidents on the status page.\n"
+                    },
                     "slug": {
                         "type": "string",
                         "description": "URL-friendly identifier for the status page.\n"
+                    },
+                    "theme": {
+                        "type": "string",
+                        "description": "Visual theme for the status page (e.g. light, dark, system).\n"
                     }
                 },
                 "type": "object"

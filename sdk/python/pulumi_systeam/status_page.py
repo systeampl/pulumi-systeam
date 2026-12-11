@@ -23,37 +23,53 @@ class StatusPageArgs:
                  name: pulumi.Input[str],
                  organization_id: pulumi.Input[int],
                  slug: pulumi.Input[str],
+                 accent_color: Optional[pulumi.Input[str]] = None,
                  custom_domain: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 inbound_min_severity: Optional[pulumi.Input[str]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_public: Optional[pulumi.Input[bool]] = None,
-                 logo_url: Optional[pulumi.Input[str]] = None):
+                 logo_url: Optional[pulumi.Input[str]] = None,
+                 show_inbound_incidents: Optional[pulumi.Input[bool]] = None,
+                 theme: Optional[pulumi.Input[str]] = None):
         """
         The set of arguments for constructing a StatusPage resource.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] check_ids: List of check IDs to display on the status page.
         :param pulumi.Input[str] name: Status page name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this status page.
         :param pulumi.Input[str] slug: URL-friendly identifier for the status page.
+        :param pulumi.Input[str] accent_color: Hex accent color for the status page (e.g. #10b981).
         :param pulumi.Input[str] custom_domain: Custom domain for the status page.
         :param pulumi.Input[str] description: Status page description.
+        :param pulumi.Input[str] inbound_min_severity: Minimum inbound incident severity displayed on the status page.
         :param pulumi.Input[bool] is_active: Whether the status page is active.
         :param pulumi.Input[bool] is_public: Whether the status page is publicly accessible.
         :param pulumi.Input[str] logo_url: URL of the logo to display on the status page.
+        :param pulumi.Input[bool] show_inbound_incidents: Whether to show inbound on-call incidents on the status page.
+        :param pulumi.Input[str] theme: Visual theme for the status page (e.g. light, dark, system).
         """
         pulumi.set(__self__, "check_ids", check_ids)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "slug", slug)
+        if accent_color is not None:
+            pulumi.set(__self__, "accent_color", accent_color)
         if custom_domain is not None:
             pulumi.set(__self__, "custom_domain", custom_domain)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if inbound_min_severity is not None:
+            pulumi.set(__self__, "inbound_min_severity", inbound_min_severity)
         if is_active is not None:
             pulumi.set(__self__, "is_active", is_active)
         if is_public is not None:
             pulumi.set(__self__, "is_public", is_public)
         if logo_url is not None:
             pulumi.set(__self__, "logo_url", logo_url)
+        if show_inbound_incidents is not None:
+            pulumi.set(__self__, "show_inbound_incidents", show_inbound_incidents)
+        if theme is not None:
+            pulumi.set(__self__, "theme", theme)
 
     @property
     @pulumi.getter(name="checkIds")
@@ -104,6 +120,18 @@ class StatusPageArgs:
         pulumi.set(self, "slug", value)
 
     @property
+    @pulumi.getter(name="accentColor")
+    def accent_color(self) -> Optional[pulumi.Input[str]]:
+        """
+        Hex accent color for the status page (e.g. #10b981).
+        """
+        return pulumi.get(self, "accent_color")
+
+    @accent_color.setter
+    def accent_color(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "accent_color", value)
+
+    @property
     @pulumi.getter(name="customDomain")
     def custom_domain(self) -> Optional[pulumi.Input[str]]:
         """
@@ -126,6 +154,18 @@ class StatusPageArgs:
     @description.setter
     def description(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "description", value)
+
+    @property
+    @pulumi.getter(name="inboundMinSeverity")
+    def inbound_min_severity(self) -> Optional[pulumi.Input[str]]:
+        """
+        Minimum inbound incident severity displayed on the status page.
+        """
+        return pulumi.get(self, "inbound_min_severity")
+
+    @inbound_min_severity.setter
+    def inbound_min_severity(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "inbound_min_severity", value)
 
     @property
     @pulumi.getter(name="isActive")
@@ -163,37 +203,73 @@ class StatusPageArgs:
     def logo_url(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "logo_url", value)
 
+    @property
+    @pulumi.getter(name="showInboundIncidents")
+    def show_inbound_incidents(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Whether to show inbound on-call incidents on the status page.
+        """
+        return pulumi.get(self, "show_inbound_incidents")
+
+    @show_inbound_incidents.setter
+    def show_inbound_incidents(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "show_inbound_incidents", value)
+
+    @property
+    @pulumi.getter
+    def theme(self) -> Optional[pulumi.Input[str]]:
+        """
+        Visual theme for the status page (e.g. light, dark, system).
+        """
+        return pulumi.get(self, "theme")
+
+    @theme.setter
+    def theme(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "theme", value)
+
 
 @pulumi.input_type
 class _StatusPageState:
     def __init__(__self__, *,
+                 accent_color: Optional[pulumi.Input[str]] = None,
                  check_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  custom_domain: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 inbound_min_severity: Optional[pulumi.Input[str]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_public: Optional[pulumi.Input[bool]] = None,
                  logo_url: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
-                 slug: Optional[pulumi.Input[str]] = None):
+                 show_inbound_incidents: Optional[pulumi.Input[bool]] = None,
+                 slug: Optional[pulumi.Input[str]] = None,
+                 theme: Optional[pulumi.Input[str]] = None):
         """
         Input properties used for looking up and filtering StatusPage resources.
+        :param pulumi.Input[str] accent_color: Hex accent color for the status page (e.g. #10b981).
         :param pulumi.Input[Sequence[pulumi.Input[int]]] check_ids: List of check IDs to display on the status page.
         :param pulumi.Input[str] custom_domain: Custom domain for the status page.
         :param pulumi.Input[str] description: Status page description.
+        :param pulumi.Input[str] inbound_min_severity: Minimum inbound incident severity displayed on the status page.
         :param pulumi.Input[bool] is_active: Whether the status page is active.
         :param pulumi.Input[bool] is_public: Whether the status page is publicly accessible.
         :param pulumi.Input[str] logo_url: URL of the logo to display on the status page.
         :param pulumi.Input[str] name: Status page name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this status page.
+        :param pulumi.Input[bool] show_inbound_incidents: Whether to show inbound on-call incidents on the status page.
         :param pulumi.Input[str] slug: URL-friendly identifier for the status page.
+        :param pulumi.Input[str] theme: Visual theme for the status page (e.g. light, dark, system).
         """
+        if accent_color is not None:
+            pulumi.set(__self__, "accent_color", accent_color)
         if check_ids is not None:
             pulumi.set(__self__, "check_ids", check_ids)
         if custom_domain is not None:
             pulumi.set(__self__, "custom_domain", custom_domain)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if inbound_min_severity is not None:
+            pulumi.set(__self__, "inbound_min_severity", inbound_min_severity)
         if is_active is not None:
             pulumi.set(__self__, "is_active", is_active)
         if is_public is not None:
@@ -204,8 +280,24 @@ class _StatusPageState:
             pulumi.set(__self__, "name", name)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
+        if show_inbound_incidents is not None:
+            pulumi.set(__self__, "show_inbound_incidents", show_inbound_incidents)
         if slug is not None:
             pulumi.set(__self__, "slug", slug)
+        if theme is not None:
+            pulumi.set(__self__, "theme", theme)
+
+    @property
+    @pulumi.getter(name="accentColor")
+    def accent_color(self) -> Optional[pulumi.Input[str]]:
+        """
+        Hex accent color for the status page (e.g. #10b981).
+        """
+        return pulumi.get(self, "accent_color")
+
+    @accent_color.setter
+    def accent_color(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "accent_color", value)
 
     @property
     @pulumi.getter(name="checkIds")
@@ -242,6 +334,18 @@ class _StatusPageState:
     @description.setter
     def description(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "description", value)
+
+    @property
+    @pulumi.getter(name="inboundMinSeverity")
+    def inbound_min_severity(self) -> Optional[pulumi.Input[str]]:
+        """
+        Minimum inbound incident severity displayed on the status page.
+        """
+        return pulumi.get(self, "inbound_min_severity")
+
+    @inbound_min_severity.setter
+    def inbound_min_severity(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "inbound_min_severity", value)
 
     @property
     @pulumi.getter(name="isActive")
@@ -304,6 +408,18 @@ class _StatusPageState:
         pulumi.set(self, "organization_id", value)
 
     @property
+    @pulumi.getter(name="showInboundIncidents")
+    def show_inbound_incidents(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Whether to show inbound on-call incidents on the status page.
+        """
+        return pulumi.get(self, "show_inbound_incidents")
+
+    @show_inbound_incidents.setter
+    def show_inbound_incidents(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "show_inbound_incidents", value)
+
+    @property
     @pulumi.getter
     def slug(self) -> Optional[pulumi.Input[str]]:
         """
@@ -315,36 +431,56 @@ class _StatusPageState:
     def slug(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "slug", value)
 
+    @property
+    @pulumi.getter
+    def theme(self) -> Optional[pulumi.Input[str]]:
+        """
+        Visual theme for the status page (e.g. light, dark, system).
+        """
+        return pulumi.get(self, "theme")
+
+    @theme.setter
+    def theme(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "theme", value)
+
 
 class StatusPage(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 accent_color: Optional[pulumi.Input[str]] = None,
                  check_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  custom_domain: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 inbound_min_severity: Optional[pulumi.Input[str]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_public: Optional[pulumi.Input[bool]] = None,
                  logo_url: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
+                 show_inbound_incidents: Optional[pulumi.Input[bool]] = None,
                  slug: Optional[pulumi.Input[str]] = None,
+                 theme: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         """
         Manages a public status page.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[str] accent_color: Hex accent color for the status page (e.g. #10b981).
         :param pulumi.Input[Sequence[pulumi.Input[int]]] check_ids: List of check IDs to display on the status page.
         :param pulumi.Input[str] custom_domain: Custom domain for the status page.
         :param pulumi.Input[str] description: Status page description.
+        :param pulumi.Input[str] inbound_min_severity: Minimum inbound incident severity displayed on the status page.
         :param pulumi.Input[bool] is_active: Whether the status page is active.
         :param pulumi.Input[bool] is_public: Whether the status page is publicly accessible.
         :param pulumi.Input[str] logo_url: URL of the logo to display on the status page.
         :param pulumi.Input[str] name: Status page name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this status page.
+        :param pulumi.Input[bool] show_inbound_incidents: Whether to show inbound on-call incidents on the status page.
         :param pulumi.Input[str] slug: URL-friendly identifier for the status page.
+        :param pulumi.Input[str] theme: Visual theme for the status page (e.g. light, dark, system).
         """
         ...
     @overload
@@ -370,15 +506,19 @@ class StatusPage(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 accent_color: Optional[pulumi.Input[str]] = None,
                  check_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  custom_domain: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 inbound_min_severity: Optional[pulumi.Input[str]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
                  is_public: Optional[pulumi.Input[bool]] = None,
                  logo_url: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
+                 show_inbound_incidents: Optional[pulumi.Input[bool]] = None,
                  slug: Optional[pulumi.Input[str]] = None,
+                 theme: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -388,11 +528,13 @@ class StatusPage(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = StatusPageArgs.__new__(StatusPageArgs)
 
+            __props__.__dict__["accent_color"] = accent_color
             if check_ids is None and not opts.urn:
                 raise TypeError("Missing required property 'check_ids'")
             __props__.__dict__["check_ids"] = check_ids
             __props__.__dict__["custom_domain"] = custom_domain
             __props__.__dict__["description"] = description
+            __props__.__dict__["inbound_min_severity"] = inbound_min_severity
             __props__.__dict__["is_active"] = is_active
             __props__.__dict__["is_public"] = is_public
             __props__.__dict__["logo_url"] = logo_url
@@ -402,9 +544,11 @@ class StatusPage(pulumi.CustomResource):
             if organization_id is None and not opts.urn:
                 raise TypeError("Missing required property 'organization_id'")
             __props__.__dict__["organization_id"] = organization_id
+            __props__.__dict__["show_inbound_incidents"] = show_inbound_incidents
             if slug is None and not opts.urn:
                 raise TypeError("Missing required property 'slug'")
             __props__.__dict__["slug"] = slug
+            __props__.__dict__["theme"] = theme
         super(StatusPage, __self__).__init__(
             'systeam:index/statusPage:StatusPage',
             resource_name,
@@ -415,15 +559,19 @@ class StatusPage(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            accent_color: Optional[pulumi.Input[str]] = None,
             check_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
             custom_domain: Optional[pulumi.Input[str]] = None,
             description: Optional[pulumi.Input[str]] = None,
+            inbound_min_severity: Optional[pulumi.Input[str]] = None,
             is_active: Optional[pulumi.Input[bool]] = None,
             is_public: Optional[pulumi.Input[bool]] = None,
             logo_url: Optional[pulumi.Input[str]] = None,
             name: Optional[pulumi.Input[str]] = None,
             organization_id: Optional[pulumi.Input[int]] = None,
-            slug: Optional[pulumi.Input[str]] = None) -> 'StatusPage':
+            show_inbound_incidents: Optional[pulumi.Input[bool]] = None,
+            slug: Optional[pulumi.Input[str]] = None,
+            theme: Optional[pulumi.Input[str]] = None) -> 'StatusPage':
         """
         Get an existing StatusPage resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -431,30 +579,46 @@ class StatusPage(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[str] accent_color: Hex accent color for the status page (e.g. #10b981).
         :param pulumi.Input[Sequence[pulumi.Input[int]]] check_ids: List of check IDs to display on the status page.
         :param pulumi.Input[str] custom_domain: Custom domain for the status page.
         :param pulumi.Input[str] description: Status page description.
+        :param pulumi.Input[str] inbound_min_severity: Minimum inbound incident severity displayed on the status page.
         :param pulumi.Input[bool] is_active: Whether the status page is active.
         :param pulumi.Input[bool] is_public: Whether the status page is publicly accessible.
         :param pulumi.Input[str] logo_url: URL of the logo to display on the status page.
         :param pulumi.Input[str] name: Status page name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this status page.
+        :param pulumi.Input[bool] show_inbound_incidents: Whether to show inbound on-call incidents on the status page.
         :param pulumi.Input[str] slug: URL-friendly identifier for the status page.
+        :param pulumi.Input[str] theme: Visual theme for the status page (e.g. light, dark, system).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _StatusPageState.__new__(_StatusPageState)
 
+        __props__.__dict__["accent_color"] = accent_color
         __props__.__dict__["check_ids"] = check_ids
         __props__.__dict__["custom_domain"] = custom_domain
         __props__.__dict__["description"] = description
+        __props__.__dict__["inbound_min_severity"] = inbound_min_severity
         __props__.__dict__["is_active"] = is_active
         __props__.__dict__["is_public"] = is_public
         __props__.__dict__["logo_url"] = logo_url
         __props__.__dict__["name"] = name
         __props__.__dict__["organization_id"] = organization_id
+        __props__.__dict__["show_inbound_incidents"] = show_inbound_incidents
         __props__.__dict__["slug"] = slug
+        __props__.__dict__["theme"] = theme
         return StatusPage(resource_name, opts=opts, __props__=__props__)
+
+    @property
+    @pulumi.getter(name="accentColor")
+    def accent_color(self) -> pulumi.Output[Optional[str]]:
+        """
+        Hex accent color for the status page (e.g. #10b981).
+        """
+        return pulumi.get(self, "accent_color")
 
     @property
     @pulumi.getter(name="checkIds")
@@ -479,6 +643,14 @@ class StatusPage(pulumi.CustomResource):
         Status page description.
         """
         return pulumi.get(self, "description")
+
+    @property
+    @pulumi.getter(name="inboundMinSeverity")
+    def inbound_min_severity(self) -> pulumi.Output[str]:
+        """
+        Minimum inbound incident severity displayed on the status page.
+        """
+        return pulumi.get(self, "inbound_min_severity")
 
     @property
     @pulumi.getter(name="isActive")
@@ -521,10 +693,26 @@ class StatusPage(pulumi.CustomResource):
         return pulumi.get(self, "organization_id")
 
     @property
+    @pulumi.getter(name="showInboundIncidents")
+    def show_inbound_incidents(self) -> pulumi.Output[bool]:
+        """
+        Whether to show inbound on-call incidents on the status page.
+        """
+        return pulumi.get(self, "show_inbound_incidents")
+
+    @property
     @pulumi.getter
     def slug(self) -> pulumi.Output[str]:
         """
         URL-friendly identifier for the status page.
         """
         return pulumi.get(self, "slug")
+
+    @property
+    @pulumi.getter
+    def theme(self) -> pulumi.Output[Optional[str]]:
+        """
+        Visual theme for the status page (e.g. light, dark, system).
+        """
+        return pulumi.get(self, "theme")
 
