@@ -22,6 +22,7 @@ class IntegrationKeyArgs:
                  escalation_policy_id: pulumi.Input[int],
                  name: pulumi.Input[str],
                  organization_id: pulumi.Input[int],
+                 alert_timeout_seconds: Optional[pulumi.Input[int]] = None,
                  grouping_type: Optional[pulumi.Input[str]] = None,
                  grouping_window_seconds: Optional[pulumi.Input[int]] = None):
         """
@@ -29,12 +30,15 @@ class IntegrationKeyArgs:
         :param pulumi.Input[int] escalation_policy_id: The escalation policy that inbound events on this key are routed to.
         :param pulumi.Input[str] name: A human-readable name for the key.
         :param pulumi.Input[int] organization_id: The ID of the organization this key belongs to.
+        :param pulumi.Input[int] alert_timeout_seconds: Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
         :param pulumi.Input[str] grouping_type: How incoming alerts are grouped into incidents: none, time_window, service, or intelligent.
         :param pulumi.Input[int] grouping_window_seconds: The grouping window in seconds (used when grouping_type is not 'none').
         """
         pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "organization_id", organization_id)
+        if alert_timeout_seconds is not None:
+            pulumi.set(__self__, "alert_timeout_seconds", alert_timeout_seconds)
         if grouping_type is not None:
             pulumi.set(__self__, "grouping_type", grouping_type)
         if grouping_window_seconds is not None:
@@ -77,6 +81,18 @@ class IntegrationKeyArgs:
         pulumi.set(self, "organization_id", value)
 
     @property
+    @pulumi.getter(name="alertTimeoutSeconds")
+    def alert_timeout_seconds(self) -> Optional[pulumi.Input[int]]:
+        """
+        Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
+        """
+        return pulumi.get(self, "alert_timeout_seconds")
+
+    @alert_timeout_seconds.setter
+    def alert_timeout_seconds(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "alert_timeout_seconds", value)
+
+    @property
     @pulumi.getter(name="groupingType")
     def grouping_type(self) -> Optional[pulumi.Input[str]]:
         """
@@ -104,6 +120,7 @@ class IntegrationKeyArgs:
 @pulumi.input_type
 class _IntegrationKeyState:
     def __init__(__self__, *,
+                 alert_timeout_seconds: Optional[pulumi.Input[int]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  grouping_type: Optional[pulumi.Input[str]] = None,
                  grouping_window_seconds: Optional[pulumi.Input[int]] = None,
@@ -114,6 +131,7 @@ class _IntegrationKeyState:
                  token_prefix: Optional[pulumi.Input[str]] = None):
         """
         Input properties used for looking up and filtering IntegrationKey resources.
+        :param pulumi.Input[int] alert_timeout_seconds: Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
         :param pulumi.Input[int] escalation_policy_id: The escalation policy that inbound events on this key are routed to.
         :param pulumi.Input[str] grouping_type: How incoming alerts are grouped into incidents: none, time_window, service, or intelligent.
         :param pulumi.Input[int] grouping_window_seconds: The grouping window in seconds (used when grouping_type is not 'none').
@@ -123,6 +141,8 @@ class _IntegrationKeyState:
         :param pulumi.Input[str] token: The full secret routing key. Returned ONLY at creation; put it in your Alertmanager/Grafana webhook URL. It is not readable afterwards, so it is preserved in state from the create.
         :param pulumi.Input[str] token_prefix: The non-secret prefix of the key, shown in the UI to identify it.
         """
+        if alert_timeout_seconds is not None:
+            pulumi.set(__self__, "alert_timeout_seconds", alert_timeout_seconds)
         if escalation_policy_id is not None:
             pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
         if grouping_type is not None:
@@ -139,6 +159,18 @@ class _IntegrationKeyState:
             pulumi.set(__self__, "token", token)
         if token_prefix is not None:
             pulumi.set(__self__, "token_prefix", token_prefix)
+
+    @property
+    @pulumi.getter(name="alertTimeoutSeconds")
+    def alert_timeout_seconds(self) -> Optional[pulumi.Input[int]]:
+        """
+        Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
+        """
+        return pulumi.get(self, "alert_timeout_seconds")
+
+    @alert_timeout_seconds.setter
+    def alert_timeout_seconds(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "alert_timeout_seconds", value)
 
     @property
     @pulumi.getter(name="escalationPolicyId")
@@ -242,6 +274,7 @@ class IntegrationKey(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alert_timeout_seconds: Optional[pulumi.Input[int]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  grouping_type: Optional[pulumi.Input[str]] = None,
                  grouping_window_seconds: Optional[pulumi.Input[int]] = None,
@@ -253,6 +286,7 @@ class IntegrationKey(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[int] alert_timeout_seconds: Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
         :param pulumi.Input[int] escalation_policy_id: The escalation policy that inbound events on this key are routed to.
         :param pulumi.Input[str] grouping_type: How incoming alerts are grouped into incidents: none, time_window, service, or intelligent.
         :param pulumi.Input[int] grouping_window_seconds: The grouping window in seconds (used when grouping_type is not 'none').
@@ -283,6 +317,7 @@ class IntegrationKey(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alert_timeout_seconds: Optional[pulumi.Input[int]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  grouping_type: Optional[pulumi.Input[str]] = None,
                  grouping_window_seconds: Optional[pulumi.Input[int]] = None,
@@ -297,6 +332,7 @@ class IntegrationKey(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = IntegrationKeyArgs.__new__(IntegrationKeyArgs)
 
+            __props__.__dict__["alert_timeout_seconds"] = alert_timeout_seconds
             if escalation_policy_id is None and not opts.urn:
                 raise TypeError("Missing required property 'escalation_policy_id'")
             __props__.__dict__["escalation_policy_id"] = escalation_policy_id
@@ -323,6 +359,7 @@ class IntegrationKey(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            alert_timeout_seconds: Optional[pulumi.Input[int]] = None,
             escalation_policy_id: Optional[pulumi.Input[int]] = None,
             grouping_type: Optional[pulumi.Input[str]] = None,
             grouping_window_seconds: Optional[pulumi.Input[int]] = None,
@@ -338,6 +375,7 @@ class IntegrationKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[int] alert_timeout_seconds: Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
         :param pulumi.Input[int] escalation_policy_id: The escalation policy that inbound events on this key are routed to.
         :param pulumi.Input[str] grouping_type: How incoming alerts are grouped into incidents: none, time_window, service, or intelligent.
         :param pulumi.Input[int] grouping_window_seconds: The grouping window in seconds (used when grouping_type is not 'none').
@@ -351,6 +389,7 @@ class IntegrationKey(pulumi.CustomResource):
 
         __props__ = _IntegrationKeyState.__new__(_IntegrationKeyState)
 
+        __props__.__dict__["alert_timeout_seconds"] = alert_timeout_seconds
         __props__.__dict__["escalation_policy_id"] = escalation_policy_id
         __props__.__dict__["grouping_type"] = grouping_type
         __props__.__dict__["grouping_window_seconds"] = grouping_window_seconds
@@ -360,6 +399,14 @@ class IntegrationKey(pulumi.CustomResource):
         __props__.__dict__["token"] = token
         __props__.__dict__["token_prefix"] = token_prefix
         return IntegrationKey(resource_name, opts=opts, __props__=__props__)
+
+    @property
+    @pulumi.getter(name="alertTimeoutSeconds")
+    def alert_timeout_seconds(self) -> pulumi.Output[Optional[int]]:
+        """
+        Optional auto-resolve timeout in seconds for firing alerts without a resolve signal (updated in place via PATCH without rotating the key).
+        """
+        return pulumi.get(self, "alert_timeout_seconds")
 
     @property
     @pulumi.getter(name="escalationPolicyId")

@@ -24,9 +24,11 @@ class ServiceArgs:
                  description: Optional[pulumi.Input[str]] = None,
                  docs_url: Optional[pulumi.Input[str]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
+                 metadata_json: Optional[pulumi.Input[str]] = None,
                  notification_channel_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  owner_team_id: Optional[pulumi.Input[int]] = None,
                  repo_url: Optional[pulumi.Input[str]] = None,
+                 slack_channel: Optional[pulumi.Input[str]] = None,
                  tier: Optional[pulumi.Input[str]] = None):
         """
         The set of arguments for constructing a Service resource.
@@ -35,9 +37,11 @@ class ServiceArgs:
         :param pulumi.Input[str] description: An optional description.
         :param pulumi.Input[str] docs_url: Link to the service's documentation.
         :param pulumi.Input[int] escalation_policy_id: The escalation policy incidents on this service route to.
+        :param pulumi.Input[str] metadata_json: Optional arbitrary JSON object of custom service metadata.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] notification_channel_ids: Notification channels attached to this service.
         :param pulumi.Input[int] owner_team_id: The team that owns this service.
         :param pulumi.Input[str] repo_url: Link to the service's source repository.
+        :param pulumi.Input[str] slack_channel: Slack channel associated with the service (e.g. #payments-alerts).
         :param pulumi.Input[str] tier: Criticality tier: P1 (highest) through P4.
         """
         pulumi.set(__self__, "name", name)
@@ -48,12 +52,16 @@ class ServiceArgs:
             pulumi.set(__self__, "docs_url", docs_url)
         if escalation_policy_id is not None:
             pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
+        if metadata_json is not None:
+            pulumi.set(__self__, "metadata_json", metadata_json)
         if notification_channel_ids is not None:
             pulumi.set(__self__, "notification_channel_ids", notification_channel_ids)
         if owner_team_id is not None:
             pulumi.set(__self__, "owner_team_id", owner_team_id)
         if repo_url is not None:
             pulumi.set(__self__, "repo_url", repo_url)
+        if slack_channel is not None:
+            pulumi.set(__self__, "slack_channel", slack_channel)
         if tier is not None:
             pulumi.set(__self__, "tier", tier)
 
@@ -118,6 +126,18 @@ class ServiceArgs:
         pulumi.set(self, "escalation_policy_id", value)
 
     @property
+    @pulumi.getter(name="metadataJson")
+    def metadata_json(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional arbitrary JSON object of custom service metadata.
+        """
+        return pulumi.get(self, "metadata_json")
+
+    @metadata_json.setter
+    def metadata_json(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "metadata_json", value)
+
+    @property
     @pulumi.getter(name="notificationChannelIds")
     def notification_channel_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]:
         """
@@ -154,6 +174,18 @@ class ServiceArgs:
         pulumi.set(self, "repo_url", value)
 
     @property
+    @pulumi.getter(name="slackChannel")
+    def slack_channel(self) -> Optional[pulumi.Input[str]]:
+        """
+        Slack channel associated with the service (e.g. #payments-alerts).
+        """
+        return pulumi.get(self, "slack_channel")
+
+    @slack_channel.setter
+    def slack_channel(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "slack_channel", value)
+
+    @property
     @pulumi.getter
     def tier(self) -> Optional[pulumi.Input[str]]:
         """
@@ -173,11 +205,13 @@ class _ServiceState:
                  docs_url: Optional[pulumi.Input[str]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  is_active: Optional[pulumi.Input[bool]] = None,
+                 metadata_json: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  notification_channel_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  owner_team_id: Optional[pulumi.Input[int]] = None,
                  repo_url: Optional[pulumi.Input[str]] = None,
+                 slack_channel: Optional[pulumi.Input[str]] = None,
                  slug: Optional[pulumi.Input[str]] = None,
                  tier: Optional[pulumi.Input[str]] = None):
         """
@@ -186,11 +220,13 @@ class _ServiceState:
         :param pulumi.Input[str] docs_url: Link to the service's documentation.
         :param pulumi.Input[int] escalation_policy_id: The escalation policy incidents on this service route to.
         :param pulumi.Input[bool] is_active: Whether the service is active.
+        :param pulumi.Input[str] metadata_json: Optional arbitrary JSON object of custom service metadata.
         :param pulumi.Input[str] name: The service's display name.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] notification_channel_ids: Notification channels attached to this service.
         :param pulumi.Input[int] organization_id: The ID of the organization this service belongs to.
         :param pulumi.Input[int] owner_team_id: The team that owns this service.
         :param pulumi.Input[str] repo_url: Link to the service's source repository.
+        :param pulumi.Input[str] slack_channel: Slack channel associated with the service (e.g. #payments-alerts).
         :param pulumi.Input[str] slug: URL-safe identifier, generated from the name.
         :param pulumi.Input[str] tier: Criticality tier: P1 (highest) through P4.
         """
@@ -202,6 +238,8 @@ class _ServiceState:
             pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
         if is_active is not None:
             pulumi.set(__self__, "is_active", is_active)
+        if metadata_json is not None:
+            pulumi.set(__self__, "metadata_json", metadata_json)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if notification_channel_ids is not None:
@@ -212,6 +250,8 @@ class _ServiceState:
             pulumi.set(__self__, "owner_team_id", owner_team_id)
         if repo_url is not None:
             pulumi.set(__self__, "repo_url", repo_url)
+        if slack_channel is not None:
+            pulumi.set(__self__, "slack_channel", slack_channel)
         if slug is not None:
             pulumi.set(__self__, "slug", slug)
         if tier is not None:
@@ -264,6 +304,18 @@ class _ServiceState:
     @is_active.setter
     def is_active(self, value: Optional[pulumi.Input[bool]]):
         pulumi.set(self, "is_active", value)
+
+    @property
+    @pulumi.getter(name="metadataJson")
+    def metadata_json(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional arbitrary JSON object of custom service metadata.
+        """
+        return pulumi.get(self, "metadata_json")
+
+    @metadata_json.setter
+    def metadata_json(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "metadata_json", value)
 
     @property
     @pulumi.getter
@@ -326,6 +378,18 @@ class _ServiceState:
         pulumi.set(self, "repo_url", value)
 
     @property
+    @pulumi.getter(name="slackChannel")
+    def slack_channel(self) -> Optional[pulumi.Input[str]]:
+        """
+        Slack channel associated with the service (e.g. #payments-alerts).
+        """
+        return pulumi.get(self, "slack_channel")
+
+    @slack_channel.setter
+    def slack_channel(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "slack_channel", value)
+
+    @property
     @pulumi.getter
     def slug(self) -> Optional[pulumi.Input[str]]:
         """
@@ -358,11 +422,13 @@ class Service(pulumi.CustomResource):
                  description: Optional[pulumi.Input[str]] = None,
                  docs_url: Optional[pulumi.Input[str]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
+                 metadata_json: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  notification_channel_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  owner_team_id: Optional[pulumi.Input[int]] = None,
                  repo_url: Optional[pulumi.Input[str]] = None,
+                 slack_channel: Optional[pulumi.Input[str]] = None,
                  tier: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         """
@@ -373,11 +439,13 @@ class Service(pulumi.CustomResource):
         :param pulumi.Input[str] description: An optional description.
         :param pulumi.Input[str] docs_url: Link to the service's documentation.
         :param pulumi.Input[int] escalation_policy_id: The escalation policy incidents on this service route to.
+        :param pulumi.Input[str] metadata_json: Optional arbitrary JSON object of custom service metadata.
         :param pulumi.Input[str] name: The service's display name.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] notification_channel_ids: Notification channels attached to this service.
         :param pulumi.Input[int] organization_id: The ID of the organization this service belongs to.
         :param pulumi.Input[int] owner_team_id: The team that owns this service.
         :param pulumi.Input[str] repo_url: Link to the service's source repository.
+        :param pulumi.Input[str] slack_channel: Slack channel associated with the service (e.g. #payments-alerts).
         :param pulumi.Input[str] tier: Criticality tier: P1 (highest) through P4.
         """
         ...
@@ -407,11 +475,13 @@ class Service(pulumi.CustomResource):
                  description: Optional[pulumi.Input[str]] = None,
                  docs_url: Optional[pulumi.Input[str]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
+                 metadata_json: Optional[pulumi.Input[str]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  notification_channel_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  owner_team_id: Optional[pulumi.Input[int]] = None,
                  repo_url: Optional[pulumi.Input[str]] = None,
+                 slack_channel: Optional[pulumi.Input[str]] = None,
                  tier: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -425,6 +495,7 @@ class Service(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["docs_url"] = docs_url
             __props__.__dict__["escalation_policy_id"] = escalation_policy_id
+            __props__.__dict__["metadata_json"] = metadata_json
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -434,6 +505,7 @@ class Service(pulumi.CustomResource):
             __props__.__dict__["organization_id"] = organization_id
             __props__.__dict__["owner_team_id"] = owner_team_id
             __props__.__dict__["repo_url"] = repo_url
+            __props__.__dict__["slack_channel"] = slack_channel
             __props__.__dict__["tier"] = tier
             __props__.__dict__["is_active"] = None
             __props__.__dict__["slug"] = None
@@ -451,11 +523,13 @@ class Service(pulumi.CustomResource):
             docs_url: Optional[pulumi.Input[str]] = None,
             escalation_policy_id: Optional[pulumi.Input[int]] = None,
             is_active: Optional[pulumi.Input[bool]] = None,
+            metadata_json: Optional[pulumi.Input[str]] = None,
             name: Optional[pulumi.Input[str]] = None,
             notification_channel_ids: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
             organization_id: Optional[pulumi.Input[int]] = None,
             owner_team_id: Optional[pulumi.Input[int]] = None,
             repo_url: Optional[pulumi.Input[str]] = None,
+            slack_channel: Optional[pulumi.Input[str]] = None,
             slug: Optional[pulumi.Input[str]] = None,
             tier: Optional[pulumi.Input[str]] = None) -> 'Service':
         """
@@ -469,11 +543,13 @@ class Service(pulumi.CustomResource):
         :param pulumi.Input[str] docs_url: Link to the service's documentation.
         :param pulumi.Input[int] escalation_policy_id: The escalation policy incidents on this service route to.
         :param pulumi.Input[bool] is_active: Whether the service is active.
+        :param pulumi.Input[str] metadata_json: Optional arbitrary JSON object of custom service metadata.
         :param pulumi.Input[str] name: The service's display name.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] notification_channel_ids: Notification channels attached to this service.
         :param pulumi.Input[int] organization_id: The ID of the organization this service belongs to.
         :param pulumi.Input[int] owner_team_id: The team that owns this service.
         :param pulumi.Input[str] repo_url: Link to the service's source repository.
+        :param pulumi.Input[str] slack_channel: Slack channel associated with the service (e.g. #payments-alerts).
         :param pulumi.Input[str] slug: URL-safe identifier, generated from the name.
         :param pulumi.Input[str] tier: Criticality tier: P1 (highest) through P4.
         """
@@ -485,11 +561,13 @@ class Service(pulumi.CustomResource):
         __props__.__dict__["docs_url"] = docs_url
         __props__.__dict__["escalation_policy_id"] = escalation_policy_id
         __props__.__dict__["is_active"] = is_active
+        __props__.__dict__["metadata_json"] = metadata_json
         __props__.__dict__["name"] = name
         __props__.__dict__["notification_channel_ids"] = notification_channel_ids
         __props__.__dict__["organization_id"] = organization_id
         __props__.__dict__["owner_team_id"] = owner_team_id
         __props__.__dict__["repo_url"] = repo_url
+        __props__.__dict__["slack_channel"] = slack_channel
         __props__.__dict__["slug"] = slug
         __props__.__dict__["tier"] = tier
         return Service(resource_name, opts=opts, __props__=__props__)
@@ -525,6 +603,14 @@ class Service(pulumi.CustomResource):
         Whether the service is active.
         """
         return pulumi.get(self, "is_active")
+
+    @property
+    @pulumi.getter(name="metadataJson")
+    def metadata_json(self) -> pulumi.Output[Optional[str]]:
+        """
+        Optional arbitrary JSON object of custom service metadata.
+        """
+        return pulumi.get(self, "metadata_json")
 
     @property
     @pulumi.getter
@@ -565,6 +651,14 @@ class Service(pulumi.CustomResource):
         Link to the service's source repository.
         """
         return pulumi.get(self, "repo_url")
+
+    @property
+    @pulumi.getter(name="slackChannel")
+    def slack_channel(self) -> pulumi.Output[str]:
+        """
+        Slack channel associated with the service (e.g. #payments-alerts).
+        """
+        return pulumi.get(self, "slack_channel")
 
     @property
     @pulumi.getter

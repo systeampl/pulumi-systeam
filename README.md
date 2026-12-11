@@ -37,7 +37,8 @@ pulumi config set --secret systeam:apiToken pat_xxxxx
 `Service`, `Playbook`, `LifecycleWatch`, `ContactMethod`,
 `AgentRegistrationToken`.
 
-Data source: `get_organization()`.
+Data sources: `get_organization()`, `get_project()`, `get_team()`, `get_service()`,
+`get_escalation_policy()`, `get_oncall_schedule()`, `get_notification_channel()`.
 
 ## Example
 

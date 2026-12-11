@@ -31,6 +31,8 @@ class CheckArgs:
                  auth_method: Optional[pulumi.Input[str]] = None,
                  auth_password: Optional[pulumi.Input[str]] = None,
                  auth_username: Optional[pulumi.Input[str]] = None,
+                 bot_ua_comparison_enabled: Optional[pulumi.Input[bool]] = None,
+                 bot_ua_interval: Optional[pulumi.Input[int]] = None,
                  check_source_critical: Optional[pulumi.Input[str]] = None,
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
@@ -54,7 +56,10 @@ class CheckArgs:
                  db_type: Optional[pulumi.Input[str]] = None,
                  db_username: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 dns_change_alert_channel_ids: Optional[pulumi.Input[str]] = None,
+                 dns_change_detection_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_dkim_selector: Optional[pulumi.Input[str]] = None,
+                 dns_dnssec_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_expected_ips: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
                  dns_expected_value: Optional[pulumi.Input[str]] = None,
                  dns_hijack_alert_channel_ids: Optional[pulumi.Input[str]] = None,
@@ -67,12 +72,16 @@ class CheckArgs:
                  dns_txt_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  expected_status_codes: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 flap_detection_enabled: Optional[pulumi.Input[bool]] = None,
+                 flap_threshold: Optional[pulumi.Input[int]] = None,
+                 flap_window_minutes: Optional[pulumi.Input[int]] = None,
                  ftp_passive: Optional[pulumi.Input[bool]] = None,
                  ftp_password: Optional[pulumi.Input[str]] = None,
                  ftp_path: Optional[pulumi.Input[str]] = None,
                  ftp_protocol: Optional[pulumi.Input[str]] = None,
                  ftp_username: Optional[pulumi.Input[str]] = None,
                  geo_content_consistency_enabled: Optional[pulumi.Input[bool]] = None,
+                 geo_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  geo_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  grace_period: Optional[pulumi.Input[int]] = None,
                  host: Optional[pulumi.Input[str]] = None,
@@ -107,6 +116,13 @@ class CheckArgs:
                  mail_smtp_port: Optional[pulumi.Input[int]] = None,
                  mail_smtp_starttls: Optional[pulumi.Input[bool]] = None,
                  oidc_config: Optional[pulumi.Input[str]] = None,
+                 owner_user_id: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_load_ms: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_score: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_size_kb: Optional[pulumi.Input[int]] = None,
+                 pagespeed_enabled: Optional[pulumi.Input[bool]] = None,
+                 pagespeed_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 pagespeed_interval: Optional[pulumi.Input[int]] = None,
                  ping_count: Optional[pulumi.Input[int]] = None,
                  port: Optional[pulumi.Input[int]] = None,
                  response_assertions: Optional[pulumi.Input[str]] = None,
@@ -130,6 +146,8 @@ class CheckArgs:
         :param pulumi.Input[str] auth_method: Authentication method (uptime checks). Server default: NONE.
         :param pulumi.Input[str] auth_password: HTTP basic-auth password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] auth_username: HTTP basic-auth username.
+        :param pulumi.Input[bool] bot_ua_comparison_enabled: Compare HTTP response seen by browser vs bot user-agents.
+        :param pulumi.Input[int] bot_ua_interval: Interval in seconds between bot user-agent comparison probes (900-86400).
         :param pulumi.Input[str] check_source_critical: Per-source criticality config as JSON.
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
@@ -153,7 +171,10 @@ class CheckArgs:
         :param pulumi.Input[str] db_type: Database engine (database checks): postgresql, mysql, mongodb, redis.
         :param pulumi.Input[str] db_username: Database username (database checks).
         :param pulumi.Input[str] description: Check description.
+        :param pulumi.Input[str] dns_change_alert_channel_ids: Comma-separated channel IDs for DNS change alerts.
+        :param pulumi.Input[bool] dns_change_detection_enabled: Alert when observed DNS records change from the approved snapshot.
         :param pulumi.Input[str] dns_dkim_selector: DKIM selector to check.
+        :param pulumi.Input[bool] dns_dnssec_enabled: Validate DNSSEC signatures for this DNS check.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] dns_expected_ips: Expected IPs for DNS-hijacking detection (dns checks).
         :param pulumi.Input[str] dns_expected_value: Expected DNS record value (dns checks).
         :param pulumi.Input[str] dns_hijack_alert_channel_ids: Channel IDs for hijack alerts.
@@ -166,13 +187,17 @@ class CheckArgs:
         :param pulumi.Input[bool] dns_txt_monitoring_enabled: Enable TXT (SPF/DKIM/DMARC) monitoring.
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
+        :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] ftp_path: Path to list/verify.
         :param pulumi.Input[str] ftp_protocol: FTP, FTPS or SFTP.
         :param pulumi.Input[str] ftp_username: FTP username (empty for anonymous).
         :param pulumi.Input[bool] geo_content_consistency_enabled: Alert when geo-distributed agents see inconsistent content.
-        :param pulumi.Input[bool] geo_monitoring_enabled: Enable geo-distributed monitoring.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] geo_excluded_locations: Geo location IDs to exclude from running this check.
+        :param pulumi.Input[bool] geo_monitoring_enabled: Run the check from geo agents. Defaults per check type when unset, like the web UI.
         :param pulumi.Input[int] grace_period: Grace period in seconds before marking as down.
         :param pulumi.Input[str] host: Host to check (icmp, tcp, udp, dns, ftp checks).
         :param pulumi.Input[str] http_body: Request body (POST/PUT/PATCH).
@@ -206,6 +231,13 @@ class CheckArgs:
         :param pulumi.Input[int] mail_smtp_port: SMTP port (25/465/587).
         :param pulumi.Input[bool] mail_smtp_starttls: Check STARTTLS support.
         :param pulumi.Input[str] oidc_config: OIDC identity-provider check configuration as JSON (oidc checks).
+        :param pulumi.Input[int] owner_user_id: Optional user ID that owns this check (set at creation time).
+        :param pulumi.Input[int] pagespeed_budget_load_ms: Maximum page load time in milliseconds before alerting.
+        :param pulumi.Input[int] pagespeed_budget_score: Minimum Lighthouse performance score (0-100) before alerting.
+        :param pulumi.Input[int] pagespeed_budget_size_kb: Maximum page transfer size in kilobytes before alerting.
+        :param pulumi.Input[bool] pagespeed_enabled: Enable PageSpeed/Lighthouse performance audits for this check.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] pagespeed_excluded_locations: Geo location IDs excluded from PageSpeed runs.
+        :param pulumi.Input[int] pagespeed_interval: Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
         :param pulumi.Input[int] ping_count: Number of ICMP pings to send.
         :param pulumi.Input[int] port: Port number (tcp, udp, ftp checks).
         :param pulumi.Input[str] response_assertions: Response assertions as a JSON array (http/uptime checks).
@@ -237,6 +269,10 @@ class CheckArgs:
             pulumi.set(__self__, "auth_password", auth_password)
         if auth_username is not None:
             pulumi.set(__self__, "auth_username", auth_username)
+        if bot_ua_comparison_enabled is not None:
+            pulumi.set(__self__, "bot_ua_comparison_enabled", bot_ua_comparison_enabled)
+        if bot_ua_interval is not None:
+            pulumi.set(__self__, "bot_ua_interval", bot_ua_interval)
         if check_source_critical is not None:
             pulumi.set(__self__, "check_source_critical", check_source_critical)
         if content_change_enabled is not None:
@@ -283,8 +319,14 @@ class CheckArgs:
             pulumi.set(__self__, "db_username", db_username)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if dns_change_alert_channel_ids is not None:
+            pulumi.set(__self__, "dns_change_alert_channel_ids", dns_change_alert_channel_ids)
+        if dns_change_detection_enabled is not None:
+            pulumi.set(__self__, "dns_change_detection_enabled", dns_change_detection_enabled)
         if dns_dkim_selector is not None:
             pulumi.set(__self__, "dns_dkim_selector", dns_dkim_selector)
+        if dns_dnssec_enabled is not None:
+            pulumi.set(__self__, "dns_dnssec_enabled", dns_dnssec_enabled)
         if dns_expected_ips is not None:
             pulumi.set(__self__, "dns_expected_ips", dns_expected_ips)
         if dns_expected_value is not None:
@@ -309,6 +351,12 @@ class CheckArgs:
             pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
         if expected_status_codes is not None:
             pulumi.set(__self__, "expected_status_codes", expected_status_codes)
+        if flap_detection_enabled is not None:
+            pulumi.set(__self__, "flap_detection_enabled", flap_detection_enabled)
+        if flap_threshold is not None:
+            pulumi.set(__self__, "flap_threshold", flap_threshold)
+        if flap_window_minutes is not None:
+            pulumi.set(__self__, "flap_window_minutes", flap_window_minutes)
         if ftp_passive is not None:
             pulumi.set(__self__, "ftp_passive", ftp_passive)
         if ftp_password is not None:
@@ -321,6 +369,8 @@ class CheckArgs:
             pulumi.set(__self__, "ftp_username", ftp_username)
         if geo_content_consistency_enabled is not None:
             pulumi.set(__self__, "geo_content_consistency_enabled", geo_content_consistency_enabled)
+        if geo_excluded_locations is not None:
+            pulumi.set(__self__, "geo_excluded_locations", geo_excluded_locations)
         if geo_monitoring_enabled is not None:
             pulumi.set(__self__, "geo_monitoring_enabled", geo_monitoring_enabled)
         if grace_period is not None:
@@ -389,6 +439,20 @@ class CheckArgs:
             pulumi.set(__self__, "mail_smtp_starttls", mail_smtp_starttls)
         if oidc_config is not None:
             pulumi.set(__self__, "oidc_config", oidc_config)
+        if owner_user_id is not None:
+            pulumi.set(__self__, "owner_user_id", owner_user_id)
+        if pagespeed_budget_load_ms is not None:
+            pulumi.set(__self__, "pagespeed_budget_load_ms", pagespeed_budget_load_ms)
+        if pagespeed_budget_score is not None:
+            pulumi.set(__self__, "pagespeed_budget_score", pagespeed_budget_score)
+        if pagespeed_budget_size_kb is not None:
+            pulumi.set(__self__, "pagespeed_budget_size_kb", pagespeed_budget_size_kb)
+        if pagespeed_enabled is not None:
+            pulumi.set(__self__, "pagespeed_enabled", pagespeed_enabled)
+        if pagespeed_excluded_locations is not None:
+            pulumi.set(__self__, "pagespeed_excluded_locations", pagespeed_excluded_locations)
+        if pagespeed_interval is not None:
+            pulumi.set(__self__, "pagespeed_interval", pagespeed_interval)
         if ping_count is not None:
             pulumi.set(__self__, "ping_count", ping_count)
         if port is not None:
@@ -551,6 +615,30 @@ class CheckArgs:
     @auth_username.setter
     def auth_username(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "auth_username", value)
+
+    @property
+    @pulumi.getter(name="botUaComparisonEnabled")
+    def bot_ua_comparison_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Compare HTTP response seen by browser vs bot user-agents.
+        """
+        return pulumi.get(self, "bot_ua_comparison_enabled")
+
+    @bot_ua_comparison_enabled.setter
+    def bot_ua_comparison_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "bot_ua_comparison_enabled", value)
+
+    @property
+    @pulumi.getter(name="botUaInterval")
+    def bot_ua_interval(self) -> Optional[pulumi.Input[int]]:
+        """
+        Interval in seconds between bot user-agent comparison probes (900-86400).
+        """
+        return pulumi.get(self, "bot_ua_interval")
+
+    @bot_ua_interval.setter
+    def bot_ua_interval(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "bot_ua_interval", value)
 
     @property
     @pulumi.getter(name="checkSourceCritical")
@@ -829,6 +917,30 @@ class CheckArgs:
         pulumi.set(self, "description", value)
 
     @property
+    @pulumi.getter(name="dnsChangeAlertChannelIds")
+    def dns_change_alert_channel_ids(self) -> Optional[pulumi.Input[str]]:
+        """
+        Comma-separated channel IDs for DNS change alerts.
+        """
+        return pulumi.get(self, "dns_change_alert_channel_ids")
+
+    @dns_change_alert_channel_ids.setter
+    def dns_change_alert_channel_ids(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "dns_change_alert_channel_ids", value)
+
+    @property
+    @pulumi.getter(name="dnsChangeDetectionEnabled")
+    def dns_change_detection_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Alert when observed DNS records change from the approved snapshot.
+        """
+        return pulumi.get(self, "dns_change_detection_enabled")
+
+    @dns_change_detection_enabled.setter
+    def dns_change_detection_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "dns_change_detection_enabled", value)
+
+    @property
     @pulumi.getter(name="dnsDkimSelector")
     def dns_dkim_selector(self) -> Optional[pulumi.Input[str]]:
         """
@@ -839,6 +951,18 @@ class CheckArgs:
     @dns_dkim_selector.setter
     def dns_dkim_selector(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "dns_dkim_selector", value)
+
+    @property
+    @pulumi.getter(name="dnsDnssecEnabled")
+    def dns_dnssec_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Validate DNSSEC signatures for this DNS check.
+        """
+        return pulumi.get(self, "dns_dnssec_enabled")
+
+    @dns_dnssec_enabled.setter
+    def dns_dnssec_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "dns_dnssec_enabled", value)
 
     @property
     @pulumi.getter(name="dnsExpectedIps")
@@ -985,6 +1109,42 @@ class CheckArgs:
         pulumi.set(self, "expected_status_codes", value)
 
     @property
+    @pulumi.getter(name="flapDetectionEnabled")
+    def flap_detection_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        """
+        return pulumi.get(self, "flap_detection_enabled")
+
+    @flap_detection_enabled.setter
+    def flap_detection_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "flap_detection_enabled", value)
+
+    @property
+    @pulumi.getter(name="flapThreshold")
+    def flap_threshold(self) -> Optional[pulumi.Input[int]]:
+        """
+        State transitions within flap*window*minutes before marking the check as flapping.
+        """
+        return pulumi.get(self, "flap_threshold")
+
+    @flap_threshold.setter
+    def flap_threshold(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "flap_threshold", value)
+
+    @property
+    @pulumi.getter(name="flapWindowMinutes")
+    def flap_window_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Sliding window in minutes used for flap detection.
+        """
+        return pulumi.get(self, "flap_window_minutes")
+
+    @flap_window_minutes.setter
+    def flap_window_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "flap_window_minutes", value)
+
+    @property
     @pulumi.getter(name="ftpPassive")
     def ftp_passive(self) -> Optional[pulumi.Input[bool]]:
         """
@@ -1057,10 +1217,22 @@ class CheckArgs:
         pulumi.set(self, "geo_content_consistency_enabled", value)
 
     @property
+    @pulumi.getter(name="geoExcludedLocations")
+    def geo_excluded_locations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]:
+        """
+        Geo location IDs to exclude from running this check.
+        """
+        return pulumi.get(self, "geo_excluded_locations")
+
+    @geo_excluded_locations.setter
+    def geo_excluded_locations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]):
+        pulumi.set(self, "geo_excluded_locations", value)
+
+    @property
     @pulumi.getter(name="geoMonitoringEnabled")
     def geo_monitoring_enabled(self) -> Optional[pulumi.Input[bool]]:
         """
-        Enable geo-distributed monitoring.
+        Run the check from geo agents. Defaults per check type when unset, like the web UI.
         """
         return pulumi.get(self, "geo_monitoring_enabled")
 
@@ -1465,6 +1637,90 @@ class CheckArgs:
         pulumi.set(self, "oidc_config", value)
 
     @property
+    @pulumi.getter(name="ownerUserId")
+    def owner_user_id(self) -> Optional[pulumi.Input[int]]:
+        """
+        Optional user ID that owns this check (set at creation time).
+        """
+        return pulumi.get(self, "owner_user_id")
+
+    @owner_user_id.setter
+    def owner_user_id(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "owner_user_id", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetLoadMs")
+    def pagespeed_budget_load_ms(self) -> Optional[pulumi.Input[int]]:
+        """
+        Maximum page load time in milliseconds before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_load_ms")
+
+    @pagespeed_budget_load_ms.setter
+    def pagespeed_budget_load_ms(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_load_ms", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetScore")
+    def pagespeed_budget_score(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minimum Lighthouse performance score (0-100) before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_score")
+
+    @pagespeed_budget_score.setter
+    def pagespeed_budget_score(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_score", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetSizeKb")
+    def pagespeed_budget_size_kb(self) -> Optional[pulumi.Input[int]]:
+        """
+        Maximum page transfer size in kilobytes before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_size_kb")
+
+    @pagespeed_budget_size_kb.setter
+    def pagespeed_budget_size_kb(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_size_kb", value)
+
+    @property
+    @pulumi.getter(name="pagespeedEnabled")
+    def pagespeed_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Enable PageSpeed/Lighthouse performance audits for this check.
+        """
+        return pulumi.get(self, "pagespeed_enabled")
+
+    @pagespeed_enabled.setter
+    def pagespeed_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "pagespeed_enabled", value)
+
+    @property
+    @pulumi.getter(name="pagespeedExcludedLocations")
+    def pagespeed_excluded_locations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]:
+        """
+        Geo location IDs excluded from PageSpeed runs.
+        """
+        return pulumi.get(self, "pagespeed_excluded_locations")
+
+    @pagespeed_excluded_locations.setter
+    def pagespeed_excluded_locations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]):
+        pulumi.set(self, "pagespeed_excluded_locations", value)
+
+    @property
+    @pulumi.getter(name="pagespeedInterval")
+    def pagespeed_interval(self) -> Optional[pulumi.Input[int]]:
+        """
+        Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
+        """
+        return pulumi.get(self, "pagespeed_interval")
+
+    @pagespeed_interval.setter
+    def pagespeed_interval(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_interval", value)
+
+    @property
     @pulumi.getter(name="pingCount")
     def ping_count(self) -> Optional[pulumi.Input[int]]:
         """
@@ -1585,6 +1841,8 @@ class _CheckState:
                  auth_method: Optional[pulumi.Input[str]] = None,
                  auth_password: Optional[pulumi.Input[str]] = None,
                  auth_username: Optional[pulumi.Input[str]] = None,
+                 bot_ua_comparison_enabled: Optional[pulumi.Input[bool]] = None,
+                 bot_ua_interval: Optional[pulumi.Input[int]] = None,
                  check_source_critical: Optional[pulumi.Input[str]] = None,
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
@@ -1608,7 +1866,10 @@ class _CheckState:
                  db_type: Optional[pulumi.Input[str]] = None,
                  db_username: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 dns_change_alert_channel_ids: Optional[pulumi.Input[str]] = None,
+                 dns_change_detection_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_dkim_selector: Optional[pulumi.Input[str]] = None,
+                 dns_dnssec_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_expected_ips: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
                  dns_expected_value: Optional[pulumi.Input[str]] = None,
                  dns_hijack_alert_channel_ids: Optional[pulumi.Input[str]] = None,
@@ -1621,12 +1882,16 @@ class _CheckState:
                  dns_txt_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  expected_status_codes: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 flap_detection_enabled: Optional[pulumi.Input[bool]] = None,
+                 flap_threshold: Optional[pulumi.Input[int]] = None,
+                 flap_window_minutes: Optional[pulumi.Input[int]] = None,
                  ftp_passive: Optional[pulumi.Input[bool]] = None,
                  ftp_password: Optional[pulumi.Input[str]] = None,
                  ftp_path: Optional[pulumi.Input[str]] = None,
                  ftp_protocol: Optional[pulumi.Input[str]] = None,
                  ftp_username: Optional[pulumi.Input[str]] = None,
                  geo_content_consistency_enabled: Optional[pulumi.Input[bool]] = None,
+                 geo_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  geo_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  grace_period: Optional[pulumi.Input[int]] = None,
                  host: Optional[pulumi.Input[str]] = None,
@@ -1662,6 +1927,13 @@ class _CheckState:
                  mail_smtp_starttls: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  oidc_config: Optional[pulumi.Input[str]] = None,
+                 owner_user_id: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_load_ms: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_score: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_size_kb: Optional[pulumi.Input[int]] = None,
+                 pagespeed_enabled: Optional[pulumi.Input[bool]] = None,
+                 pagespeed_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 pagespeed_interval: Optional[pulumi.Input[int]] = None,
                  ping_count: Optional[pulumi.Input[int]] = None,
                  port: Optional[pulumi.Input[int]] = None,
                  project_id: Optional[pulumi.Input[int]] = None,
@@ -1684,6 +1956,8 @@ class _CheckState:
         :param pulumi.Input[str] auth_method: Authentication method (uptime checks). Server default: NONE.
         :param pulumi.Input[str] auth_password: HTTP basic-auth password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] auth_username: HTTP basic-auth username.
+        :param pulumi.Input[bool] bot_ua_comparison_enabled: Compare HTTP response seen by browser vs bot user-agents.
+        :param pulumi.Input[int] bot_ua_interval: Interval in seconds between bot user-agent comparison probes (900-86400).
         :param pulumi.Input[str] check_source_critical: Per-source criticality config as JSON.
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
@@ -1707,7 +1981,10 @@ class _CheckState:
         :param pulumi.Input[str] db_type: Database engine (database checks): postgresql, mysql, mongodb, redis.
         :param pulumi.Input[str] db_username: Database username (database checks).
         :param pulumi.Input[str] description: Check description.
+        :param pulumi.Input[str] dns_change_alert_channel_ids: Comma-separated channel IDs for DNS change alerts.
+        :param pulumi.Input[bool] dns_change_detection_enabled: Alert when observed DNS records change from the approved snapshot.
         :param pulumi.Input[str] dns_dkim_selector: DKIM selector to check.
+        :param pulumi.Input[bool] dns_dnssec_enabled: Validate DNSSEC signatures for this DNS check.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] dns_expected_ips: Expected IPs for DNS-hijacking detection (dns checks).
         :param pulumi.Input[str] dns_expected_value: Expected DNS record value (dns checks).
         :param pulumi.Input[str] dns_hijack_alert_channel_ids: Channel IDs for hijack alerts.
@@ -1720,13 +1997,17 @@ class _CheckState:
         :param pulumi.Input[bool] dns_txt_monitoring_enabled: Enable TXT (SPF/DKIM/DMARC) monitoring.
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
+        :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] ftp_path: Path to list/verify.
         :param pulumi.Input[str] ftp_protocol: FTP, FTPS or SFTP.
         :param pulumi.Input[str] ftp_username: FTP username (empty for anonymous).
         :param pulumi.Input[bool] geo_content_consistency_enabled: Alert when geo-distributed agents see inconsistent content.
-        :param pulumi.Input[bool] geo_monitoring_enabled: Enable geo-distributed monitoring.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] geo_excluded_locations: Geo location IDs to exclude from running this check.
+        :param pulumi.Input[bool] geo_monitoring_enabled: Run the check from geo agents. Defaults per check type when unset, like the web UI.
         :param pulumi.Input[int] grace_period: Grace period in seconds before marking as down.
         :param pulumi.Input[str] host: Host to check (icmp, tcp, udp, dns, ftp checks).
         :param pulumi.Input[str] http_body: Request body (POST/PUT/PATCH).
@@ -1761,6 +2042,13 @@ class _CheckState:
         :param pulumi.Input[bool] mail_smtp_starttls: Check STARTTLS support.
         :param pulumi.Input[str] name: Check name.
         :param pulumi.Input[str] oidc_config: OIDC identity-provider check configuration as JSON (oidc checks).
+        :param pulumi.Input[int] owner_user_id: Optional user ID that owns this check (set at creation time).
+        :param pulumi.Input[int] pagespeed_budget_load_ms: Maximum page load time in milliseconds before alerting.
+        :param pulumi.Input[int] pagespeed_budget_score: Minimum Lighthouse performance score (0-100) before alerting.
+        :param pulumi.Input[int] pagespeed_budget_size_kb: Maximum page transfer size in kilobytes before alerting.
+        :param pulumi.Input[bool] pagespeed_enabled: Enable PageSpeed/Lighthouse performance audits for this check.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] pagespeed_excluded_locations: Geo location IDs excluded from PageSpeed runs.
+        :param pulumi.Input[int] pagespeed_interval: Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
         :param pulumi.Input[int] ping_count: Number of ICMP pings to send.
         :param pulumi.Input[int] port: Port number (tcp, udp, ftp checks).
         :param pulumi.Input[int] project_id: Project ID that owns this check.
@@ -1791,6 +2079,10 @@ class _CheckState:
             pulumi.set(__self__, "auth_password", auth_password)
         if auth_username is not None:
             pulumi.set(__self__, "auth_username", auth_username)
+        if bot_ua_comparison_enabled is not None:
+            pulumi.set(__self__, "bot_ua_comparison_enabled", bot_ua_comparison_enabled)
+        if bot_ua_interval is not None:
+            pulumi.set(__self__, "bot_ua_interval", bot_ua_interval)
         if check_source_critical is not None:
             pulumi.set(__self__, "check_source_critical", check_source_critical)
         if content_change_enabled is not None:
@@ -1837,8 +2129,14 @@ class _CheckState:
             pulumi.set(__self__, "db_username", db_username)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if dns_change_alert_channel_ids is not None:
+            pulumi.set(__self__, "dns_change_alert_channel_ids", dns_change_alert_channel_ids)
+        if dns_change_detection_enabled is not None:
+            pulumi.set(__self__, "dns_change_detection_enabled", dns_change_detection_enabled)
         if dns_dkim_selector is not None:
             pulumi.set(__self__, "dns_dkim_selector", dns_dkim_selector)
+        if dns_dnssec_enabled is not None:
+            pulumi.set(__self__, "dns_dnssec_enabled", dns_dnssec_enabled)
         if dns_expected_ips is not None:
             pulumi.set(__self__, "dns_expected_ips", dns_expected_ips)
         if dns_expected_value is not None:
@@ -1863,6 +2161,12 @@ class _CheckState:
             pulumi.set(__self__, "escalation_policy_id", escalation_policy_id)
         if expected_status_codes is not None:
             pulumi.set(__self__, "expected_status_codes", expected_status_codes)
+        if flap_detection_enabled is not None:
+            pulumi.set(__self__, "flap_detection_enabled", flap_detection_enabled)
+        if flap_threshold is not None:
+            pulumi.set(__self__, "flap_threshold", flap_threshold)
+        if flap_window_minutes is not None:
+            pulumi.set(__self__, "flap_window_minutes", flap_window_minutes)
         if ftp_passive is not None:
             pulumi.set(__self__, "ftp_passive", ftp_passive)
         if ftp_password is not None:
@@ -1875,6 +2179,8 @@ class _CheckState:
             pulumi.set(__self__, "ftp_username", ftp_username)
         if geo_content_consistency_enabled is not None:
             pulumi.set(__self__, "geo_content_consistency_enabled", geo_content_consistency_enabled)
+        if geo_excluded_locations is not None:
+            pulumi.set(__self__, "geo_excluded_locations", geo_excluded_locations)
         if geo_monitoring_enabled is not None:
             pulumi.set(__self__, "geo_monitoring_enabled", geo_monitoring_enabled)
         if grace_period is not None:
@@ -1945,6 +2251,20 @@ class _CheckState:
             pulumi.set(__self__, "name", name)
         if oidc_config is not None:
             pulumi.set(__self__, "oidc_config", oidc_config)
+        if owner_user_id is not None:
+            pulumi.set(__self__, "owner_user_id", owner_user_id)
+        if pagespeed_budget_load_ms is not None:
+            pulumi.set(__self__, "pagespeed_budget_load_ms", pagespeed_budget_load_ms)
+        if pagespeed_budget_score is not None:
+            pulumi.set(__self__, "pagespeed_budget_score", pagespeed_budget_score)
+        if pagespeed_budget_size_kb is not None:
+            pulumi.set(__self__, "pagespeed_budget_size_kb", pagespeed_budget_size_kb)
+        if pagespeed_enabled is not None:
+            pulumi.set(__self__, "pagespeed_enabled", pagespeed_enabled)
+        if pagespeed_excluded_locations is not None:
+            pulumi.set(__self__, "pagespeed_excluded_locations", pagespeed_excluded_locations)
+        if pagespeed_interval is not None:
+            pulumi.set(__self__, "pagespeed_interval", pagespeed_interval)
         if ping_count is not None:
             pulumi.set(__self__, "ping_count", ping_count)
         if port is not None:
@@ -2075,6 +2395,30 @@ class _CheckState:
     @auth_username.setter
     def auth_username(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "auth_username", value)
+
+    @property
+    @pulumi.getter(name="botUaComparisonEnabled")
+    def bot_ua_comparison_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Compare HTTP response seen by browser vs bot user-agents.
+        """
+        return pulumi.get(self, "bot_ua_comparison_enabled")
+
+    @bot_ua_comparison_enabled.setter
+    def bot_ua_comparison_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "bot_ua_comparison_enabled", value)
+
+    @property
+    @pulumi.getter(name="botUaInterval")
+    def bot_ua_interval(self) -> Optional[pulumi.Input[int]]:
+        """
+        Interval in seconds between bot user-agent comparison probes (900-86400).
+        """
+        return pulumi.get(self, "bot_ua_interval")
+
+    @bot_ua_interval.setter
+    def bot_ua_interval(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "bot_ua_interval", value)
 
     @property
     @pulumi.getter(name="checkSourceCritical")
@@ -2353,6 +2697,30 @@ class _CheckState:
         pulumi.set(self, "description", value)
 
     @property
+    @pulumi.getter(name="dnsChangeAlertChannelIds")
+    def dns_change_alert_channel_ids(self) -> Optional[pulumi.Input[str]]:
+        """
+        Comma-separated channel IDs for DNS change alerts.
+        """
+        return pulumi.get(self, "dns_change_alert_channel_ids")
+
+    @dns_change_alert_channel_ids.setter
+    def dns_change_alert_channel_ids(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "dns_change_alert_channel_ids", value)
+
+    @property
+    @pulumi.getter(name="dnsChangeDetectionEnabled")
+    def dns_change_detection_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Alert when observed DNS records change from the approved snapshot.
+        """
+        return pulumi.get(self, "dns_change_detection_enabled")
+
+    @dns_change_detection_enabled.setter
+    def dns_change_detection_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "dns_change_detection_enabled", value)
+
+    @property
     @pulumi.getter(name="dnsDkimSelector")
     def dns_dkim_selector(self) -> Optional[pulumi.Input[str]]:
         """
@@ -2363,6 +2731,18 @@ class _CheckState:
     @dns_dkim_selector.setter
     def dns_dkim_selector(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "dns_dkim_selector", value)
+
+    @property
+    @pulumi.getter(name="dnsDnssecEnabled")
+    def dns_dnssec_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Validate DNSSEC signatures for this DNS check.
+        """
+        return pulumi.get(self, "dns_dnssec_enabled")
+
+    @dns_dnssec_enabled.setter
+    def dns_dnssec_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "dns_dnssec_enabled", value)
 
     @property
     @pulumi.getter(name="dnsExpectedIps")
@@ -2509,6 +2889,42 @@ class _CheckState:
         pulumi.set(self, "expected_status_codes", value)
 
     @property
+    @pulumi.getter(name="flapDetectionEnabled")
+    def flap_detection_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        """
+        return pulumi.get(self, "flap_detection_enabled")
+
+    @flap_detection_enabled.setter
+    def flap_detection_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "flap_detection_enabled", value)
+
+    @property
+    @pulumi.getter(name="flapThreshold")
+    def flap_threshold(self) -> Optional[pulumi.Input[int]]:
+        """
+        State transitions within flap*window*minutes before marking the check as flapping.
+        """
+        return pulumi.get(self, "flap_threshold")
+
+    @flap_threshold.setter
+    def flap_threshold(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "flap_threshold", value)
+
+    @property
+    @pulumi.getter(name="flapWindowMinutes")
+    def flap_window_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Sliding window in minutes used for flap detection.
+        """
+        return pulumi.get(self, "flap_window_minutes")
+
+    @flap_window_minutes.setter
+    def flap_window_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "flap_window_minutes", value)
+
+    @property
     @pulumi.getter(name="ftpPassive")
     def ftp_passive(self) -> Optional[pulumi.Input[bool]]:
         """
@@ -2581,10 +2997,22 @@ class _CheckState:
         pulumi.set(self, "geo_content_consistency_enabled", value)
 
     @property
+    @pulumi.getter(name="geoExcludedLocations")
+    def geo_excluded_locations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]:
+        """
+        Geo location IDs to exclude from running this check.
+        """
+        return pulumi.get(self, "geo_excluded_locations")
+
+    @geo_excluded_locations.setter
+    def geo_excluded_locations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]):
+        pulumi.set(self, "geo_excluded_locations", value)
+
+    @property
     @pulumi.getter(name="geoMonitoringEnabled")
     def geo_monitoring_enabled(self) -> Optional[pulumi.Input[bool]]:
         """
-        Enable geo-distributed monitoring.
+        Run the check from geo agents. Defaults per check type when unset, like the web UI.
         """
         return pulumi.get(self, "geo_monitoring_enabled")
 
@@ -3001,6 +3429,90 @@ class _CheckState:
         pulumi.set(self, "oidc_config", value)
 
     @property
+    @pulumi.getter(name="ownerUserId")
+    def owner_user_id(self) -> Optional[pulumi.Input[int]]:
+        """
+        Optional user ID that owns this check (set at creation time).
+        """
+        return pulumi.get(self, "owner_user_id")
+
+    @owner_user_id.setter
+    def owner_user_id(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "owner_user_id", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetLoadMs")
+    def pagespeed_budget_load_ms(self) -> Optional[pulumi.Input[int]]:
+        """
+        Maximum page load time in milliseconds before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_load_ms")
+
+    @pagespeed_budget_load_ms.setter
+    def pagespeed_budget_load_ms(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_load_ms", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetScore")
+    def pagespeed_budget_score(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minimum Lighthouse performance score (0-100) before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_score")
+
+    @pagespeed_budget_score.setter
+    def pagespeed_budget_score(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_score", value)
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetSizeKb")
+    def pagespeed_budget_size_kb(self) -> Optional[pulumi.Input[int]]:
+        """
+        Maximum page transfer size in kilobytes before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_size_kb")
+
+    @pagespeed_budget_size_kb.setter
+    def pagespeed_budget_size_kb(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_budget_size_kb", value)
+
+    @property
+    @pulumi.getter(name="pagespeedEnabled")
+    def pagespeed_enabled(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Enable PageSpeed/Lighthouse performance audits for this check.
+        """
+        return pulumi.get(self, "pagespeed_enabled")
+
+    @pagespeed_enabled.setter
+    def pagespeed_enabled(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "pagespeed_enabled", value)
+
+    @property
+    @pulumi.getter(name="pagespeedExcludedLocations")
+    def pagespeed_excluded_locations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]:
+        """
+        Geo location IDs excluded from PageSpeed runs.
+        """
+        return pulumi.get(self, "pagespeed_excluded_locations")
+
+    @pagespeed_excluded_locations.setter
+    def pagespeed_excluded_locations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]]):
+        pulumi.set(self, "pagespeed_excluded_locations", value)
+
+    @property
+    @pulumi.getter(name="pagespeedInterval")
+    def pagespeed_interval(self) -> Optional[pulumi.Input[int]]:
+        """
+        Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
+        """
+        return pulumi.get(self, "pagespeed_interval")
+
+    @pagespeed_interval.setter
+    def pagespeed_interval(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "pagespeed_interval", value)
+
+    @property
     @pulumi.getter(name="pingCount")
     def ping_count(self) -> Optional[pulumi.Input[int]]:
         """
@@ -3147,6 +3659,8 @@ class Check(pulumi.CustomResource):
                  auth_method: Optional[pulumi.Input[str]] = None,
                  auth_password: Optional[pulumi.Input[str]] = None,
                  auth_username: Optional[pulumi.Input[str]] = None,
+                 bot_ua_comparison_enabled: Optional[pulumi.Input[bool]] = None,
+                 bot_ua_interval: Optional[pulumi.Input[int]] = None,
                  check_source_critical: Optional[pulumi.Input[str]] = None,
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
@@ -3170,7 +3684,10 @@ class Check(pulumi.CustomResource):
                  db_type: Optional[pulumi.Input[str]] = None,
                  db_username: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 dns_change_alert_channel_ids: Optional[pulumi.Input[str]] = None,
+                 dns_change_detection_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_dkim_selector: Optional[pulumi.Input[str]] = None,
+                 dns_dnssec_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_expected_ips: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
                  dns_expected_value: Optional[pulumi.Input[str]] = None,
                  dns_hijack_alert_channel_ids: Optional[pulumi.Input[str]] = None,
@@ -3183,12 +3700,16 @@ class Check(pulumi.CustomResource):
                  dns_txt_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  expected_status_codes: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 flap_detection_enabled: Optional[pulumi.Input[bool]] = None,
+                 flap_threshold: Optional[pulumi.Input[int]] = None,
+                 flap_window_minutes: Optional[pulumi.Input[int]] = None,
                  ftp_passive: Optional[pulumi.Input[bool]] = None,
                  ftp_password: Optional[pulumi.Input[str]] = None,
                  ftp_path: Optional[pulumi.Input[str]] = None,
                  ftp_protocol: Optional[pulumi.Input[str]] = None,
                  ftp_username: Optional[pulumi.Input[str]] = None,
                  geo_content_consistency_enabled: Optional[pulumi.Input[bool]] = None,
+                 geo_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  geo_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  grace_period: Optional[pulumi.Input[int]] = None,
                  host: Optional[pulumi.Input[str]] = None,
@@ -3224,6 +3745,13 @@ class Check(pulumi.CustomResource):
                  mail_smtp_starttls: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  oidc_config: Optional[pulumi.Input[str]] = None,
+                 owner_user_id: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_load_ms: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_score: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_size_kb: Optional[pulumi.Input[int]] = None,
+                 pagespeed_enabled: Optional[pulumi.Input[bool]] = None,
+                 pagespeed_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 pagespeed_interval: Optional[pulumi.Input[int]] = None,
                  ping_count: Optional[pulumi.Input[int]] = None,
                  port: Optional[pulumi.Input[int]] = None,
                  project_id: Optional[pulumi.Input[int]] = None,
@@ -3250,6 +3778,8 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] auth_method: Authentication method (uptime checks). Server default: NONE.
         :param pulumi.Input[str] auth_password: HTTP basic-auth password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] auth_username: HTTP basic-auth username.
+        :param pulumi.Input[bool] bot_ua_comparison_enabled: Compare HTTP response seen by browser vs bot user-agents.
+        :param pulumi.Input[int] bot_ua_interval: Interval in seconds between bot user-agent comparison probes (900-86400).
         :param pulumi.Input[str] check_source_critical: Per-source criticality config as JSON.
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
@@ -3273,7 +3803,10 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] db_type: Database engine (database checks): postgresql, mysql, mongodb, redis.
         :param pulumi.Input[str] db_username: Database username (database checks).
         :param pulumi.Input[str] description: Check description.
+        :param pulumi.Input[str] dns_change_alert_channel_ids: Comma-separated channel IDs for DNS change alerts.
+        :param pulumi.Input[bool] dns_change_detection_enabled: Alert when observed DNS records change from the approved snapshot.
         :param pulumi.Input[str] dns_dkim_selector: DKIM selector to check.
+        :param pulumi.Input[bool] dns_dnssec_enabled: Validate DNSSEC signatures for this DNS check.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] dns_expected_ips: Expected IPs for DNS-hijacking detection (dns checks).
         :param pulumi.Input[str] dns_expected_value: Expected DNS record value (dns checks).
         :param pulumi.Input[str] dns_hijack_alert_channel_ids: Channel IDs for hijack alerts.
@@ -3286,13 +3819,17 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] dns_txt_monitoring_enabled: Enable TXT (SPF/DKIM/DMARC) monitoring.
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
+        :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] ftp_path: Path to list/verify.
         :param pulumi.Input[str] ftp_protocol: FTP, FTPS or SFTP.
         :param pulumi.Input[str] ftp_username: FTP username (empty for anonymous).
         :param pulumi.Input[bool] geo_content_consistency_enabled: Alert when geo-distributed agents see inconsistent content.
-        :param pulumi.Input[bool] geo_monitoring_enabled: Enable geo-distributed monitoring.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] geo_excluded_locations: Geo location IDs to exclude from running this check.
+        :param pulumi.Input[bool] geo_monitoring_enabled: Run the check from geo agents. Defaults per check type when unset, like the web UI.
         :param pulumi.Input[int] grace_period: Grace period in seconds before marking as down.
         :param pulumi.Input[str] host: Host to check (icmp, tcp, udp, dns, ftp checks).
         :param pulumi.Input[str] http_body: Request body (POST/PUT/PATCH).
@@ -3327,6 +3864,13 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] mail_smtp_starttls: Check STARTTLS support.
         :param pulumi.Input[str] name: Check name.
         :param pulumi.Input[str] oidc_config: OIDC identity-provider check configuration as JSON (oidc checks).
+        :param pulumi.Input[int] owner_user_id: Optional user ID that owns this check (set at creation time).
+        :param pulumi.Input[int] pagespeed_budget_load_ms: Maximum page load time in milliseconds before alerting.
+        :param pulumi.Input[int] pagespeed_budget_score: Minimum Lighthouse performance score (0-100) before alerting.
+        :param pulumi.Input[int] pagespeed_budget_size_kb: Maximum page transfer size in kilobytes before alerting.
+        :param pulumi.Input[bool] pagespeed_enabled: Enable PageSpeed/Lighthouse performance audits for this check.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] pagespeed_excluded_locations: Geo location IDs excluded from PageSpeed runs.
+        :param pulumi.Input[int] pagespeed_interval: Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
         :param pulumi.Input[int] ping_count: Number of ICMP pings to send.
         :param pulumi.Input[int] port: Port number (tcp, udp, ftp checks).
         :param pulumi.Input[int] project_id: Project ID that owns this check.
@@ -3372,6 +3916,8 @@ class Check(pulumi.CustomResource):
                  auth_method: Optional[pulumi.Input[str]] = None,
                  auth_password: Optional[pulumi.Input[str]] = None,
                  auth_username: Optional[pulumi.Input[str]] = None,
+                 bot_ua_comparison_enabled: Optional[pulumi.Input[bool]] = None,
+                 bot_ua_interval: Optional[pulumi.Input[int]] = None,
                  check_source_critical: Optional[pulumi.Input[str]] = None,
                  content_change_enabled: Optional[pulumi.Input[bool]] = None,
                  content_change_severity: Optional[pulumi.Input[str]] = None,
@@ -3395,7 +3941,10 @@ class Check(pulumi.CustomResource):
                  db_type: Optional[pulumi.Input[str]] = None,
                  db_username: Optional[pulumi.Input[str]] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 dns_change_alert_channel_ids: Optional[pulumi.Input[str]] = None,
+                 dns_change_detection_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_dkim_selector: Optional[pulumi.Input[str]] = None,
+                 dns_dnssec_enabled: Optional[pulumi.Input[bool]] = None,
                  dns_expected_ips: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
                  dns_expected_value: Optional[pulumi.Input[str]] = None,
                  dns_hijack_alert_channel_ids: Optional[pulumi.Input[str]] = None,
@@ -3408,12 +3957,16 @@ class Check(pulumi.CustomResource):
                  dns_txt_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  escalation_policy_id: Optional[pulumi.Input[int]] = None,
                  expected_status_codes: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 flap_detection_enabled: Optional[pulumi.Input[bool]] = None,
+                 flap_threshold: Optional[pulumi.Input[int]] = None,
+                 flap_window_minutes: Optional[pulumi.Input[int]] = None,
                  ftp_passive: Optional[pulumi.Input[bool]] = None,
                  ftp_password: Optional[pulumi.Input[str]] = None,
                  ftp_path: Optional[pulumi.Input[str]] = None,
                  ftp_protocol: Optional[pulumi.Input[str]] = None,
                  ftp_username: Optional[pulumi.Input[str]] = None,
                  geo_content_consistency_enabled: Optional[pulumi.Input[bool]] = None,
+                 geo_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
                  geo_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
                  grace_period: Optional[pulumi.Input[int]] = None,
                  host: Optional[pulumi.Input[str]] = None,
@@ -3449,6 +4002,13 @@ class Check(pulumi.CustomResource):
                  mail_smtp_starttls: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  oidc_config: Optional[pulumi.Input[str]] = None,
+                 owner_user_id: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_load_ms: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_score: Optional[pulumi.Input[int]] = None,
+                 pagespeed_budget_size_kb: Optional[pulumi.Input[int]] = None,
+                 pagespeed_enabled: Optional[pulumi.Input[bool]] = None,
+                 pagespeed_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+                 pagespeed_interval: Optional[pulumi.Input[int]] = None,
                  ping_count: Optional[pulumi.Input[int]] = None,
                  port: Optional[pulumi.Input[int]] = None,
                  project_id: Optional[pulumi.Input[int]] = None,
@@ -3478,6 +4038,8 @@ class Check(pulumi.CustomResource):
             __props__.__dict__["auth_method"] = auth_method
             __props__.__dict__["auth_password"] = None if auth_password is None else pulumi.Output.secret(auth_password)
             __props__.__dict__["auth_username"] = auth_username
+            __props__.__dict__["bot_ua_comparison_enabled"] = bot_ua_comparison_enabled
+            __props__.__dict__["bot_ua_interval"] = bot_ua_interval
             __props__.__dict__["check_source_critical"] = check_source_critical
             __props__.__dict__["content_change_enabled"] = content_change_enabled
             __props__.__dict__["content_change_severity"] = content_change_severity
@@ -3501,7 +4063,10 @@ class Check(pulumi.CustomResource):
             __props__.__dict__["db_type"] = db_type
             __props__.__dict__["db_username"] = db_username
             __props__.__dict__["description"] = description
+            __props__.__dict__["dns_change_alert_channel_ids"] = dns_change_alert_channel_ids
+            __props__.__dict__["dns_change_detection_enabled"] = dns_change_detection_enabled
             __props__.__dict__["dns_dkim_selector"] = dns_dkim_selector
+            __props__.__dict__["dns_dnssec_enabled"] = dns_dnssec_enabled
             __props__.__dict__["dns_expected_ips"] = dns_expected_ips
             __props__.__dict__["dns_expected_value"] = dns_expected_value
             __props__.__dict__["dns_hijack_alert_channel_ids"] = dns_hijack_alert_channel_ids
@@ -3514,12 +4079,16 @@ class Check(pulumi.CustomResource):
             __props__.__dict__["dns_txt_monitoring_enabled"] = dns_txt_monitoring_enabled
             __props__.__dict__["escalation_policy_id"] = escalation_policy_id
             __props__.__dict__["expected_status_codes"] = expected_status_codes
+            __props__.__dict__["flap_detection_enabled"] = flap_detection_enabled
+            __props__.__dict__["flap_threshold"] = flap_threshold
+            __props__.__dict__["flap_window_minutes"] = flap_window_minutes
             __props__.__dict__["ftp_passive"] = ftp_passive
             __props__.__dict__["ftp_password"] = None if ftp_password is None else pulumi.Output.secret(ftp_password)
             __props__.__dict__["ftp_path"] = ftp_path
             __props__.__dict__["ftp_protocol"] = ftp_protocol
             __props__.__dict__["ftp_username"] = ftp_username
             __props__.__dict__["geo_content_consistency_enabled"] = geo_content_consistency_enabled
+            __props__.__dict__["geo_excluded_locations"] = geo_excluded_locations
             __props__.__dict__["geo_monitoring_enabled"] = geo_monitoring_enabled
             __props__.__dict__["grace_period"] = grace_period
             __props__.__dict__["host"] = host
@@ -3557,6 +4126,13 @@ class Check(pulumi.CustomResource):
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["oidc_config"] = oidc_config
+            __props__.__dict__["owner_user_id"] = owner_user_id
+            __props__.__dict__["pagespeed_budget_load_ms"] = pagespeed_budget_load_ms
+            __props__.__dict__["pagespeed_budget_score"] = pagespeed_budget_score
+            __props__.__dict__["pagespeed_budget_size_kb"] = pagespeed_budget_size_kb
+            __props__.__dict__["pagespeed_enabled"] = pagespeed_enabled
+            __props__.__dict__["pagespeed_excluded_locations"] = pagespeed_excluded_locations
+            __props__.__dict__["pagespeed_interval"] = pagespeed_interval
             __props__.__dict__["ping_count"] = ping_count
             __props__.__dict__["port"] = port
             if project_id is None and not opts.urn:
@@ -3593,6 +4169,8 @@ class Check(pulumi.CustomResource):
             auth_method: Optional[pulumi.Input[str]] = None,
             auth_password: Optional[pulumi.Input[str]] = None,
             auth_username: Optional[pulumi.Input[str]] = None,
+            bot_ua_comparison_enabled: Optional[pulumi.Input[bool]] = None,
+            bot_ua_interval: Optional[pulumi.Input[int]] = None,
             check_source_critical: Optional[pulumi.Input[str]] = None,
             content_change_enabled: Optional[pulumi.Input[bool]] = None,
             content_change_severity: Optional[pulumi.Input[str]] = None,
@@ -3616,7 +4194,10 @@ class Check(pulumi.CustomResource):
             db_type: Optional[pulumi.Input[str]] = None,
             db_username: Optional[pulumi.Input[str]] = None,
             description: Optional[pulumi.Input[str]] = None,
+            dns_change_alert_channel_ids: Optional[pulumi.Input[str]] = None,
+            dns_change_detection_enabled: Optional[pulumi.Input[bool]] = None,
             dns_dkim_selector: Optional[pulumi.Input[str]] = None,
+            dns_dnssec_enabled: Optional[pulumi.Input[bool]] = None,
             dns_expected_ips: Optional[pulumi.Input[Sequence[pulumi.Input[str]]]] = None,
             dns_expected_value: Optional[pulumi.Input[str]] = None,
             dns_hijack_alert_channel_ids: Optional[pulumi.Input[str]] = None,
@@ -3629,12 +4210,16 @@ class Check(pulumi.CustomResource):
             dns_txt_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
             escalation_policy_id: Optional[pulumi.Input[int]] = None,
             expected_status_codes: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+            flap_detection_enabled: Optional[pulumi.Input[bool]] = None,
+            flap_threshold: Optional[pulumi.Input[int]] = None,
+            flap_window_minutes: Optional[pulumi.Input[int]] = None,
             ftp_passive: Optional[pulumi.Input[bool]] = None,
             ftp_password: Optional[pulumi.Input[str]] = None,
             ftp_path: Optional[pulumi.Input[str]] = None,
             ftp_protocol: Optional[pulumi.Input[str]] = None,
             ftp_username: Optional[pulumi.Input[str]] = None,
             geo_content_consistency_enabled: Optional[pulumi.Input[bool]] = None,
+            geo_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
             geo_monitoring_enabled: Optional[pulumi.Input[bool]] = None,
             grace_period: Optional[pulumi.Input[int]] = None,
             host: Optional[pulumi.Input[str]] = None,
@@ -3670,6 +4255,13 @@ class Check(pulumi.CustomResource):
             mail_smtp_starttls: Optional[pulumi.Input[bool]] = None,
             name: Optional[pulumi.Input[str]] = None,
             oidc_config: Optional[pulumi.Input[str]] = None,
+            owner_user_id: Optional[pulumi.Input[int]] = None,
+            pagespeed_budget_load_ms: Optional[pulumi.Input[int]] = None,
+            pagespeed_budget_score: Optional[pulumi.Input[int]] = None,
+            pagespeed_budget_size_kb: Optional[pulumi.Input[int]] = None,
+            pagespeed_enabled: Optional[pulumi.Input[bool]] = None,
+            pagespeed_excluded_locations: Optional[pulumi.Input[Sequence[pulumi.Input[int]]]] = None,
+            pagespeed_interval: Optional[pulumi.Input[int]] = None,
             ping_count: Optional[pulumi.Input[int]] = None,
             port: Optional[pulumi.Input[int]] = None,
             project_id: Optional[pulumi.Input[int]] = None,
@@ -3697,6 +4289,8 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] auth_method: Authentication method (uptime checks). Server default: NONE.
         :param pulumi.Input[str] auth_password: HTTP basic-auth password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] auth_username: HTTP basic-auth username.
+        :param pulumi.Input[bool] bot_ua_comparison_enabled: Compare HTTP response seen by browser vs bot user-agents.
+        :param pulumi.Input[int] bot_ua_interval: Interval in seconds between bot user-agent comparison probes (900-86400).
         :param pulumi.Input[str] check_source_critical: Per-source criticality config as JSON.
         :param pulumi.Input[bool] content_change_enabled: Alert when the response content changes unexpectedly.
         :param pulumi.Input[str] content_change_severity: notify, degraded, or down.
@@ -3720,7 +4314,10 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] db_type: Database engine (database checks): postgresql, mysql, mongodb, redis.
         :param pulumi.Input[str] db_username: Database username (database checks).
         :param pulumi.Input[str] description: Check description.
+        :param pulumi.Input[str] dns_change_alert_channel_ids: Comma-separated channel IDs for DNS change alerts.
+        :param pulumi.Input[bool] dns_change_detection_enabled: Alert when observed DNS records change from the approved snapshot.
         :param pulumi.Input[str] dns_dkim_selector: DKIM selector to check.
+        :param pulumi.Input[bool] dns_dnssec_enabled: Validate DNSSEC signatures for this DNS check.
         :param pulumi.Input[Sequence[pulumi.Input[str]]] dns_expected_ips: Expected IPs for DNS-hijacking detection (dns checks).
         :param pulumi.Input[str] dns_expected_value: Expected DNS record value (dns checks).
         :param pulumi.Input[str] dns_hijack_alert_channel_ids: Channel IDs for hijack alerts.
@@ -3733,13 +4330,17 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] dns_txt_monitoring_enabled: Enable TXT (SPF/DKIM/DMARC) monitoring.
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
+        :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
         :param pulumi.Input[str] ftp_path: Path to list/verify.
         :param pulumi.Input[str] ftp_protocol: FTP, FTPS or SFTP.
         :param pulumi.Input[str] ftp_username: FTP username (empty for anonymous).
         :param pulumi.Input[bool] geo_content_consistency_enabled: Alert when geo-distributed agents see inconsistent content.
-        :param pulumi.Input[bool] geo_monitoring_enabled: Enable geo-distributed monitoring.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] geo_excluded_locations: Geo location IDs to exclude from running this check.
+        :param pulumi.Input[bool] geo_monitoring_enabled: Run the check from geo agents. Defaults per check type when unset, like the web UI.
         :param pulumi.Input[int] grace_period: Grace period in seconds before marking as down.
         :param pulumi.Input[str] host: Host to check (icmp, tcp, udp, dns, ftp checks).
         :param pulumi.Input[str] http_body: Request body (POST/PUT/PATCH).
@@ -3774,6 +4375,13 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] mail_smtp_starttls: Check STARTTLS support.
         :param pulumi.Input[str] name: Check name.
         :param pulumi.Input[str] oidc_config: OIDC identity-provider check configuration as JSON (oidc checks).
+        :param pulumi.Input[int] owner_user_id: Optional user ID that owns this check (set at creation time).
+        :param pulumi.Input[int] pagespeed_budget_load_ms: Maximum page load time in milliseconds before alerting.
+        :param pulumi.Input[int] pagespeed_budget_score: Minimum Lighthouse performance score (0-100) before alerting.
+        :param pulumi.Input[int] pagespeed_budget_size_kb: Maximum page transfer size in kilobytes before alerting.
+        :param pulumi.Input[bool] pagespeed_enabled: Enable PageSpeed/Lighthouse performance audits for this check.
+        :param pulumi.Input[Sequence[pulumi.Input[int]]] pagespeed_excluded_locations: Geo location IDs excluded from PageSpeed runs.
+        :param pulumi.Input[int] pagespeed_interval: Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
         :param pulumi.Input[int] ping_count: Number of ICMP pings to send.
         :param pulumi.Input[int] port: Port number (tcp, udp, ftp checks).
         :param pulumi.Input[int] project_id: Project ID that owns this check.
@@ -3799,6 +4407,8 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["auth_method"] = auth_method
         __props__.__dict__["auth_password"] = auth_password
         __props__.__dict__["auth_username"] = auth_username
+        __props__.__dict__["bot_ua_comparison_enabled"] = bot_ua_comparison_enabled
+        __props__.__dict__["bot_ua_interval"] = bot_ua_interval
         __props__.__dict__["check_source_critical"] = check_source_critical
         __props__.__dict__["content_change_enabled"] = content_change_enabled
         __props__.__dict__["content_change_severity"] = content_change_severity
@@ -3822,7 +4432,10 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["db_type"] = db_type
         __props__.__dict__["db_username"] = db_username
         __props__.__dict__["description"] = description
+        __props__.__dict__["dns_change_alert_channel_ids"] = dns_change_alert_channel_ids
+        __props__.__dict__["dns_change_detection_enabled"] = dns_change_detection_enabled
         __props__.__dict__["dns_dkim_selector"] = dns_dkim_selector
+        __props__.__dict__["dns_dnssec_enabled"] = dns_dnssec_enabled
         __props__.__dict__["dns_expected_ips"] = dns_expected_ips
         __props__.__dict__["dns_expected_value"] = dns_expected_value
         __props__.__dict__["dns_hijack_alert_channel_ids"] = dns_hijack_alert_channel_ids
@@ -3835,12 +4448,16 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["dns_txt_monitoring_enabled"] = dns_txt_monitoring_enabled
         __props__.__dict__["escalation_policy_id"] = escalation_policy_id
         __props__.__dict__["expected_status_codes"] = expected_status_codes
+        __props__.__dict__["flap_detection_enabled"] = flap_detection_enabled
+        __props__.__dict__["flap_threshold"] = flap_threshold
+        __props__.__dict__["flap_window_minutes"] = flap_window_minutes
         __props__.__dict__["ftp_passive"] = ftp_passive
         __props__.__dict__["ftp_password"] = ftp_password
         __props__.__dict__["ftp_path"] = ftp_path
         __props__.__dict__["ftp_protocol"] = ftp_protocol
         __props__.__dict__["ftp_username"] = ftp_username
         __props__.__dict__["geo_content_consistency_enabled"] = geo_content_consistency_enabled
+        __props__.__dict__["geo_excluded_locations"] = geo_excluded_locations
         __props__.__dict__["geo_monitoring_enabled"] = geo_monitoring_enabled
         __props__.__dict__["grace_period"] = grace_period
         __props__.__dict__["host"] = host
@@ -3876,6 +4493,13 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["mail_smtp_starttls"] = mail_smtp_starttls
         __props__.__dict__["name"] = name
         __props__.__dict__["oidc_config"] = oidc_config
+        __props__.__dict__["owner_user_id"] = owner_user_id
+        __props__.__dict__["pagespeed_budget_load_ms"] = pagespeed_budget_load_ms
+        __props__.__dict__["pagespeed_budget_score"] = pagespeed_budget_score
+        __props__.__dict__["pagespeed_budget_size_kb"] = pagespeed_budget_size_kb
+        __props__.__dict__["pagespeed_enabled"] = pagespeed_enabled
+        __props__.__dict__["pagespeed_excluded_locations"] = pagespeed_excluded_locations
+        __props__.__dict__["pagespeed_interval"] = pagespeed_interval
         __props__.__dict__["ping_count"] = ping_count
         __props__.__dict__["port"] = port
         __props__.__dict__["project_id"] = project_id
@@ -3960,6 +4584,22 @@ class Check(pulumi.CustomResource):
         HTTP basic-auth username.
         """
         return pulumi.get(self, "auth_username")
+
+    @property
+    @pulumi.getter(name="botUaComparisonEnabled")
+    def bot_ua_comparison_enabled(self) -> pulumi.Output[bool]:
+        """
+        Compare HTTP response seen by browser vs bot user-agents.
+        """
+        return pulumi.get(self, "bot_ua_comparison_enabled")
+
+    @property
+    @pulumi.getter(name="botUaInterval")
+    def bot_ua_interval(self) -> pulumi.Output[int]:
+        """
+        Interval in seconds between bot user-agent comparison probes (900-86400).
+        """
+        return pulumi.get(self, "bot_ua_interval")
 
     @property
     @pulumi.getter(name="checkSourceCritical")
@@ -4146,12 +4786,36 @@ class Check(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @property
+    @pulumi.getter(name="dnsChangeAlertChannelIds")
+    def dns_change_alert_channel_ids(self) -> pulumi.Output[str]:
+        """
+        Comma-separated channel IDs for DNS change alerts.
+        """
+        return pulumi.get(self, "dns_change_alert_channel_ids")
+
+    @property
+    @pulumi.getter(name="dnsChangeDetectionEnabled")
+    def dns_change_detection_enabled(self) -> pulumi.Output[bool]:
+        """
+        Alert when observed DNS records change from the approved snapshot.
+        """
+        return pulumi.get(self, "dns_change_detection_enabled")
+
+    @property
     @pulumi.getter(name="dnsDkimSelector")
     def dns_dkim_selector(self) -> pulumi.Output[str]:
         """
         DKIM selector to check.
         """
         return pulumi.get(self, "dns_dkim_selector")
+
+    @property
+    @pulumi.getter(name="dnsDnssecEnabled")
+    def dns_dnssec_enabled(self) -> pulumi.Output[bool]:
+        """
+        Validate DNSSEC signatures for this DNS check.
+        """
+        return pulumi.get(self, "dns_dnssec_enabled")
 
     @property
     @pulumi.getter(name="dnsExpectedIps")
@@ -4250,6 +4914,30 @@ class Check(pulumi.CustomResource):
         return pulumi.get(self, "expected_status_codes")
 
     @property
+    @pulumi.getter(name="flapDetectionEnabled")
+    def flap_detection_enabled(self) -> pulumi.Output[bool]:
+        """
+        Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
+        """
+        return pulumi.get(self, "flap_detection_enabled")
+
+    @property
+    @pulumi.getter(name="flapThreshold")
+    def flap_threshold(self) -> pulumi.Output[int]:
+        """
+        State transitions within flap*window*minutes before marking the check as flapping.
+        """
+        return pulumi.get(self, "flap_threshold")
+
+    @property
+    @pulumi.getter(name="flapWindowMinutes")
+    def flap_window_minutes(self) -> pulumi.Output[int]:
+        """
+        Sliding window in minutes used for flap detection.
+        """
+        return pulumi.get(self, "flap_window_minutes")
+
+    @property
     @pulumi.getter(name="ftpPassive")
     def ftp_passive(self) -> pulumi.Output[bool]:
         """
@@ -4298,10 +4986,18 @@ class Check(pulumi.CustomResource):
         return pulumi.get(self, "geo_content_consistency_enabled")
 
     @property
+    @pulumi.getter(name="geoExcludedLocations")
+    def geo_excluded_locations(self) -> pulumi.Output[Sequence[int]]:
+        """
+        Geo location IDs to exclude from running this check.
+        """
+        return pulumi.get(self, "geo_excluded_locations")
+
+    @property
     @pulumi.getter(name="geoMonitoringEnabled")
     def geo_monitoring_enabled(self) -> pulumi.Output[bool]:
         """
-        Enable geo-distributed monitoring.
+        Run the check from geo agents. Defaults per check type when unset, like the web UI.
         """
         return pulumi.get(self, "geo_monitoring_enabled")
 
@@ -4576,6 +5272,62 @@ class Check(pulumi.CustomResource):
         OIDC identity-provider check configuration as JSON (oidc checks).
         """
         return pulumi.get(self, "oidc_config")
+
+    @property
+    @pulumi.getter(name="ownerUserId")
+    def owner_user_id(self) -> pulumi.Output[Optional[int]]:
+        """
+        Optional user ID that owns this check (set at creation time).
+        """
+        return pulumi.get(self, "owner_user_id")
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetLoadMs")
+    def pagespeed_budget_load_ms(self) -> pulumi.Output[Optional[int]]:
+        """
+        Maximum page load time in milliseconds before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_load_ms")
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetScore")
+    def pagespeed_budget_score(self) -> pulumi.Output[Optional[int]]:
+        """
+        Minimum Lighthouse performance score (0-100) before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_score")
+
+    @property
+    @pulumi.getter(name="pagespeedBudgetSizeKb")
+    def pagespeed_budget_size_kb(self) -> pulumi.Output[Optional[int]]:
+        """
+        Maximum page transfer size in kilobytes before alerting.
+        """
+        return pulumi.get(self, "pagespeed_budget_size_kb")
+
+    @property
+    @pulumi.getter(name="pagespeedEnabled")
+    def pagespeed_enabled(self) -> pulumi.Output[bool]:
+        """
+        Enable PageSpeed/Lighthouse performance audits for this check.
+        """
+        return pulumi.get(self, "pagespeed_enabled")
+
+    @property
+    @pulumi.getter(name="pagespeedExcludedLocations")
+    def pagespeed_excluded_locations(self) -> pulumi.Output[Sequence[int]]:
+        """
+        Geo location IDs excluded from PageSpeed runs.
+        """
+        return pulumi.get(self, "pagespeed_excluded_locations")
+
+    @property
+    @pulumi.getter(name="pagespeedInterval")
+    def pagespeed_interval(self) -> pulumi.Output[int]:
+        """
+        Interval in seconds between PageSpeed runs. Defaults server-side (86400s) and is bounded by your plan minimum.
+        """
+        return pulumi.get(self, "pagespeed_interval")
 
     @property
     @pulumi.getter(name="pingCount")

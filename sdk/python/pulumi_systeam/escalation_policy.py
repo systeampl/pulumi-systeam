@@ -24,18 +24,22 @@ class EscalationPolicyArgs:
                  name: pulumi.Input[str],
                  organization_id: pulumi.Input[int],
                  is_active: Optional[pulumi.Input[bool]] = None,
+                 reminder_interval_minutes: Optional[pulumi.Input[int]] = None,
                  steps: Optional[pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]]] = None):
         """
         The set of arguments for constructing a EscalationPolicy resource.
         :param pulumi.Input[str] name: The name of the escalation policy.
         :param pulumi.Input[int] organization_id: The ID of the organization this policy belongs to.
         :param pulumi.Input[bool] is_active: Whether the escalation policy is active.
+        :param pulumi.Input[int] reminder_interval_minutes: Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
         :param pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]] steps: Ordered escalation steps.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "organization_id", organization_id)
         if is_active is not None:
             pulumi.set(__self__, "is_active", is_active)
+        if reminder_interval_minutes is not None:
+            pulumi.set(__self__, "reminder_interval_minutes", reminder_interval_minutes)
         if steps is not None:
             pulumi.set(__self__, "steps", steps)
 
@@ -76,6 +80,18 @@ class EscalationPolicyArgs:
         pulumi.set(self, "is_active", value)
 
     @property
+    @pulumi.getter(name="reminderIntervalMinutes")
+    def reminder_interval_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
+        """
+        return pulumi.get(self, "reminder_interval_minutes")
+
+    @reminder_interval_minutes.setter
+    def reminder_interval_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "reminder_interval_minutes", value)
+
+    @property
     @pulumi.getter
     def steps(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]]]:
         """
@@ -94,12 +110,14 @@ class _EscalationPolicyState:
                  is_active: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
+                 reminder_interval_minutes: Optional[pulumi.Input[int]] = None,
                  steps: Optional[pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]]] = None):
         """
         Input properties used for looking up and filtering EscalationPolicy resources.
         :param pulumi.Input[bool] is_active: Whether the escalation policy is active.
         :param pulumi.Input[str] name: The name of the escalation policy.
         :param pulumi.Input[int] organization_id: The ID of the organization this policy belongs to.
+        :param pulumi.Input[int] reminder_interval_minutes: Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
         :param pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]] steps: Ordered escalation steps.
         """
         if is_active is not None:
@@ -108,6 +126,8 @@ class _EscalationPolicyState:
             pulumi.set(__self__, "name", name)
         if organization_id is not None:
             pulumi.set(__self__, "organization_id", organization_id)
+        if reminder_interval_minutes is not None:
+            pulumi.set(__self__, "reminder_interval_minutes", reminder_interval_minutes)
         if steps is not None:
             pulumi.set(__self__, "steps", steps)
 
@@ -148,6 +168,18 @@ class _EscalationPolicyState:
         pulumi.set(self, "organization_id", value)
 
     @property
+    @pulumi.getter(name="reminderIntervalMinutes")
+    def reminder_interval_minutes(self) -> Optional[pulumi.Input[int]]:
+        """
+        Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
+        """
+        return pulumi.get(self, "reminder_interval_minutes")
+
+    @reminder_interval_minutes.setter
+    def reminder_interval_minutes(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "reminder_interval_minutes", value)
+
+    @property
     @pulumi.getter
     def steps(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['EscalationPolicyStepArgs']]]]:
         """
@@ -168,6 +200,7 @@ class EscalationPolicy(pulumi.CustomResource):
                  is_active: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
+                 reminder_interval_minutes: Optional[pulumi.Input[int]] = None,
                  steps: Optional[pulumi.Input[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict']]]]] = None,
                  __props__=None):
         """
@@ -178,6 +211,7 @@ class EscalationPolicy(pulumi.CustomResource):
         :param pulumi.Input[bool] is_active: Whether the escalation policy is active.
         :param pulumi.Input[str] name: The name of the escalation policy.
         :param pulumi.Input[int] organization_id: The ID of the organization this policy belongs to.
+        :param pulumi.Input[int] reminder_interval_minutes: Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
         :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict']]]] steps: Ordered escalation steps.
         """
         ...
@@ -207,6 +241,7 @@ class EscalationPolicy(pulumi.CustomResource):
                  is_active: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
+                 reminder_interval_minutes: Optional[pulumi.Input[int]] = None,
                  steps: Optional[pulumi.Input[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -224,6 +259,7 @@ class EscalationPolicy(pulumi.CustomResource):
             if organization_id is None and not opts.urn:
                 raise TypeError("Missing required property 'organization_id'")
             __props__.__dict__["organization_id"] = organization_id
+            __props__.__dict__["reminder_interval_minutes"] = reminder_interval_minutes
             __props__.__dict__["steps"] = steps
         super(EscalationPolicy, __self__).__init__(
             'systeam:index/escalationPolicy:EscalationPolicy',
@@ -238,6 +274,7 @@ class EscalationPolicy(pulumi.CustomResource):
             is_active: Optional[pulumi.Input[bool]] = None,
             name: Optional[pulumi.Input[str]] = None,
             organization_id: Optional[pulumi.Input[int]] = None,
+            reminder_interval_minutes: Optional[pulumi.Input[int]] = None,
             steps: Optional[pulumi.Input[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict']]]]] = None) -> 'EscalationPolicy':
         """
         Get an existing EscalationPolicy resource's state with the given name, id, and optional extra
@@ -249,6 +286,7 @@ class EscalationPolicy(pulumi.CustomResource):
         :param pulumi.Input[bool] is_active: Whether the escalation policy is active.
         :param pulumi.Input[str] name: The name of the escalation policy.
         :param pulumi.Input[int] organization_id: The ID of the organization this policy belongs to.
+        :param pulumi.Input[int] reminder_interval_minutes: Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
         :param pulumi.Input[Sequence[pulumi.Input[Union['EscalationPolicyStepArgs', 'EscalationPolicyStepArgsDict']]]] steps: Ordered escalation steps.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -258,6 +296,7 @@ class EscalationPolicy(pulumi.CustomResource):
         __props__.__dict__["is_active"] = is_active
         __props__.__dict__["name"] = name
         __props__.__dict__["organization_id"] = organization_id
+        __props__.__dict__["reminder_interval_minutes"] = reminder_interval_minutes
         __props__.__dict__["steps"] = steps
         return EscalationPolicy(resource_name, opts=opts, __props__=__props__)
 
@@ -284,6 +323,14 @@ class EscalationPolicy(pulumi.CustomResource):
         The ID of the organization this policy belongs to.
         """
         return pulumi.get(self, "organization_id")
+
+    @property
+    @pulumi.getter(name="reminderIntervalMinutes")
+    def reminder_interval_minutes(self) -> pulumi.Output[int]:
+        """
+        Minutes between repeat reminder notifications while an incident remains unacknowledged (0 disables reminders).
+        """
+        return pulumi.get(self, "reminder_interval_minutes")
 
     @property
     @pulumi.getter

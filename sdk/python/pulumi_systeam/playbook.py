@@ -25,6 +25,7 @@ class PlaybookArgs:
                  organization_id: pulumi.Input[int],
                  trigger_type: pulumi.Input[str],
                  description: Optional[pulumi.Input[str]] = None,
+                 is_active: Optional[pulumi.Input[bool]] = None,
                  service_id: Optional[pulumi.Input[int]] = None,
                  steps: Optional[pulumi.Input[Sequence[pulumi.Input['PlaybookStepArgs']]]] = None,
                  suppress_default_notifications: Optional[pulumi.Input[bool]] = None,
@@ -35,16 +36,19 @@ class PlaybookArgs:
         :param pulumi.Input[int] organization_id: The organization this playbook belongs to.
         :param pulumi.Input[str] trigger_type: What fires the playbook: check*status*change, inbound*incident*created, inbound*status*change, manual.
         :param pulumi.Input[str] description: An optional description.
+        :param pulumi.Input[bool] is_active: Whether the playbook is active.
         :param pulumi.Input[int] service_id: Optionally scope the playbook to a service.
         :param pulumi.Input[Sequence[pulumi.Input['PlaybookStepArgs']]] steps: Ordered steps executed when the playbook runs.
         :param pulumi.Input[bool] suppress_default_notifications: Suppress the product's default notifications while this playbook runs.
-        :param pulumi.Input[str] trigger_conditions: JSON object of extra conditions the trigger must match.
+        :param pulumi.Input[str] trigger_conditions: Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "organization_id", organization_id)
         pulumi.set(__self__, "trigger_type", trigger_type)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if is_active is not None:
+            pulumi.set(__self__, "is_active", is_active)
         if service_id is not None:
             pulumi.set(__self__, "service_id", service_id)
         if steps is not None:
@@ -103,6 +107,18 @@ class PlaybookArgs:
         pulumi.set(self, "description", value)
 
     @property
+    @pulumi.getter(name="isActive")
+    def is_active(self) -> Optional[pulumi.Input[bool]]:
+        """
+        Whether the playbook is active.
+        """
+        return pulumi.get(self, "is_active")
+
+    @is_active.setter
+    def is_active(self, value: Optional[pulumi.Input[bool]]):
+        pulumi.set(self, "is_active", value)
+
+    @property
     @pulumi.getter(name="serviceId")
     def service_id(self) -> Optional[pulumi.Input[int]]:
         """
@@ -142,7 +158,7 @@ class PlaybookArgs:
     @pulumi.getter(name="triggerConditions")
     def trigger_conditions(self) -> Optional[pulumi.Input[str]]:
         """
-        JSON object of extra conditions the trigger must match.
+        Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         """
         return pulumi.get(self, "trigger_conditions")
 
@@ -172,7 +188,7 @@ class _PlaybookState:
         :param pulumi.Input[int] service_id: Optionally scope the playbook to a service.
         :param pulumi.Input[Sequence[pulumi.Input['PlaybookStepArgs']]] steps: Ordered steps executed when the playbook runs.
         :param pulumi.Input[bool] suppress_default_notifications: Suppress the product's default notifications while this playbook runs.
-        :param pulumi.Input[str] trigger_conditions: JSON object of extra conditions the trigger must match.
+        :param pulumi.Input[str] trigger_conditions: Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         :param pulumi.Input[str] trigger_type: What fires the playbook: check*status*change, inbound*incident*created, inbound*status*change, manual.
         """
         if description is not None:
@@ -282,7 +298,7 @@ class _PlaybookState:
     @pulumi.getter(name="triggerConditions")
     def trigger_conditions(self) -> Optional[pulumi.Input[str]]:
         """
-        JSON object of extra conditions the trigger must match.
+        Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         """
         return pulumi.get(self, "trigger_conditions")
 
@@ -309,6 +325,7 @@ class Playbook(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 is_active: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  service_id: Optional[pulumi.Input[int]] = None,
@@ -323,12 +340,13 @@ class Playbook(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[str] description: An optional description.
+        :param pulumi.Input[bool] is_active: Whether the playbook is active.
         :param pulumi.Input[str] name: The playbook name (1-200 chars).
         :param pulumi.Input[int] organization_id: The organization this playbook belongs to.
         :param pulumi.Input[int] service_id: Optionally scope the playbook to a service.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlaybookStepArgs', 'PlaybookStepArgsDict']]]] steps: Ordered steps executed when the playbook runs.
         :param pulumi.Input[bool] suppress_default_notifications: Suppress the product's default notifications while this playbook runs.
-        :param pulumi.Input[str] trigger_conditions: JSON object of extra conditions the trigger must match.
+        :param pulumi.Input[str] trigger_conditions: Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         :param pulumi.Input[str] trigger_type: What fires the playbook: check*status*change, inbound*incident*created, inbound*status*change, manual.
         """
         ...
@@ -356,6 +374,7 @@ class Playbook(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: Optional[pulumi.Input[str]] = None,
+                 is_active: Optional[pulumi.Input[bool]] = None,
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  service_id: Optional[pulumi.Input[int]] = None,
@@ -373,6 +392,7 @@ class Playbook(pulumi.CustomResource):
             __props__ = PlaybookArgs.__new__(PlaybookArgs)
 
             __props__.__dict__["description"] = description
+            __props__.__dict__["is_active"] = is_active
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
@@ -386,7 +406,6 @@ class Playbook(pulumi.CustomResource):
             if trigger_type is None and not opts.urn:
                 raise TypeError("Missing required property 'trigger_type'")
             __props__.__dict__["trigger_type"] = trigger_type
-            __props__.__dict__["is_active"] = None
         super(Playbook, __self__).__init__(
             'systeam:index/playbook:Playbook',
             resource_name,
@@ -420,7 +439,7 @@ class Playbook(pulumi.CustomResource):
         :param pulumi.Input[int] service_id: Optionally scope the playbook to a service.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PlaybookStepArgs', 'PlaybookStepArgsDict']]]] steps: Ordered steps executed when the playbook runs.
         :param pulumi.Input[bool] suppress_default_notifications: Suppress the product's default notifications while this playbook runs.
-        :param pulumi.Input[str] trigger_conditions: JSON object of extra conditions the trigger must match.
+        :param pulumi.Input[str] trigger_conditions: Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         :param pulumi.Input[str] trigger_type: What fires the playbook: check*status*change, inbound*incident*created, inbound*status*change, manual.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -498,7 +517,7 @@ class Playbook(pulumi.CustomResource):
     @pulumi.getter(name="triggerConditions")
     def trigger_conditions(self) -> pulumi.Output[str]:
         """
-        JSON object of extra conditions the trigger must match.
+        Strict JSON object matching PlaybookConditions: {logic: "AND"|"OR", conditions: [{field, operator, value}]} (unknown keys are rejected).
         """
         return pulumi.get(self, "trigger_conditions")
 

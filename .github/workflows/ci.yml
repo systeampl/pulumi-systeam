@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Guard against stale API host and token prefix
+        run: |
+          BAD_HOST="api"".""syschecks.com"
+          BAD_TOK="sk""_"
+          if git grep -nF "$BAD_HOST"; then
+            echo "Found non-existent API host in tracked files"
+            exit 1
+          fi
+          if git grep -nE "\\b${BAD_TOK}"; then
+            echo "Found non-PAT token prefix in tracked files"
+            exit 1
+          fi
+
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l provider/)"
+          if [ -n "$unformatted" ]; then
+            echo "These files are not gofmt-clean:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and import-test Python SDK wheel
+        run: |
+          python -m pip install --upgrade build
+          python -m build --wheel sdk/python
+          python -m pip install "$(ls sdk/python/dist/*.whl)"
+          cd "${RUNNER_TEMP:-/tmp}"
+          python -c "import pulumi_systeam as s; assert hasattr(s, 'Check') and hasattr(s, 'Playbook') and hasattr(s, 'IntegrationKey'); print('PULUMI_PY_SDK_OK', s.__file__)"
+          python -m py_compile "$GITHUB_WORKSPACE/examples/python/__main__.py"

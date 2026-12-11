@@ -25,7 +25,11 @@ class OncallScheduleArgs:
                  organization_id: pulumi.Input[int],
                  is_active: Optional[pulumi.Input[bool]] = None,
                  participants: Optional[pulumi.Input[Sequence[pulumi.Input['OncallScheduleParticipantArgs']]]] = None,
+                 rotation_end: Optional[pulumi.Input[str]] = None,
+                 rotation_length: Optional[pulumi.Input[int]] = None,
+                 rotation_start: Optional[pulumi.Input[str]] = None,
                  rotation_type: Optional[pulumi.Input[str]] = None,
+                 rotation_unit: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None):
         """
         The set of arguments for constructing a OncallSchedule resource.
@@ -33,7 +37,11 @@ class OncallScheduleArgs:
         :param pulumi.Input[int] organization_id: The ID of the organization this schedule belongs to.
         :param pulumi.Input[bool] is_active: Whether the on-call schedule is active.
         :param pulumi.Input[Sequence[pulumi.Input['OncallScheduleParticipantArgs']]] participants: Participants in the on-call rotation.
+        :param pulumi.Input[str] rotation_end: Optional rotation end timestamp (ISO-8601 / RFC3339).
+        :param pulumi.Input[int] rotation_length: Number of rotation_unit intervals each participant stays on call.
+        :param pulumi.Input[str] rotation_start: Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
         :param pulumi.Input[str] rotation_type: Rotation type: DAILY or WEEKLY.
+        :param pulumi.Input[str] rotation_unit: Rotation length unit: hour, day, or week.
         :param pulumi.Input[str] timezone: Timezone for the schedule (e.g. 'Europe/Warsaw', 'UTC').
         """
         pulumi.set(__self__, "name", name)
@@ -42,8 +50,16 @@ class OncallScheduleArgs:
             pulumi.set(__self__, "is_active", is_active)
         if participants is not None:
             pulumi.set(__self__, "participants", participants)
+        if rotation_end is not None:
+            pulumi.set(__self__, "rotation_end", rotation_end)
+        if rotation_length is not None:
+            pulumi.set(__self__, "rotation_length", rotation_length)
+        if rotation_start is not None:
+            pulumi.set(__self__, "rotation_start", rotation_start)
         if rotation_type is not None:
             pulumi.set(__self__, "rotation_type", rotation_type)
+        if rotation_unit is not None:
+            pulumi.set(__self__, "rotation_unit", rotation_unit)
         if timezone is not None:
             pulumi.set(__self__, "timezone", timezone)
 
@@ -96,6 +112,42 @@ class OncallScheduleArgs:
         pulumi.set(self, "participants", value)
 
     @property
+    @pulumi.getter(name="rotationEnd")
+    def rotation_end(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional rotation end timestamp (ISO-8601 / RFC3339).
+        """
+        return pulumi.get(self, "rotation_end")
+
+    @rotation_end.setter
+    def rotation_end(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_end", value)
+
+    @property
+    @pulumi.getter(name="rotationLength")
+    def rotation_length(self) -> Optional[pulumi.Input[int]]:
+        """
+        Number of rotation_unit intervals each participant stays on call.
+        """
+        return pulumi.get(self, "rotation_length")
+
+    @rotation_length.setter
+    def rotation_length(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "rotation_length", value)
+
+    @property
+    @pulumi.getter(name="rotationStart")
+    def rotation_start(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
+        """
+        return pulumi.get(self, "rotation_start")
+
+    @rotation_start.setter
+    def rotation_start(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_start", value)
+
+    @property
     @pulumi.getter(name="rotationType")
     def rotation_type(self) -> Optional[pulumi.Input[str]]:
         """
@@ -106,6 +158,18 @@ class OncallScheduleArgs:
     @rotation_type.setter
     def rotation_type(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "rotation_type", value)
+
+    @property
+    @pulumi.getter(name="rotationUnit")
+    def rotation_unit(self) -> Optional[pulumi.Input[str]]:
+        """
+        Rotation length unit: hour, day, or week.
+        """
+        return pulumi.get(self, "rotation_unit")
+
+    @rotation_unit.setter
+    def rotation_unit(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_unit", value)
 
     @property
     @pulumi.getter
@@ -127,7 +191,11 @@ class _OncallScheduleState:
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  participants: Optional[pulumi.Input[Sequence[pulumi.Input['OncallScheduleParticipantArgs']]]] = None,
+                 rotation_end: Optional[pulumi.Input[str]] = None,
+                 rotation_length: Optional[pulumi.Input[int]] = None,
+                 rotation_start: Optional[pulumi.Input[str]] = None,
                  rotation_type: Optional[pulumi.Input[str]] = None,
+                 rotation_unit: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None):
         """
         Input properties used for looking up and filtering OncallSchedule resources.
@@ -135,7 +203,11 @@ class _OncallScheduleState:
         :param pulumi.Input[str] name: The name of the on-call schedule.
         :param pulumi.Input[int] organization_id: The ID of the organization this schedule belongs to.
         :param pulumi.Input[Sequence[pulumi.Input['OncallScheduleParticipantArgs']]] participants: Participants in the on-call rotation.
+        :param pulumi.Input[str] rotation_end: Optional rotation end timestamp (ISO-8601 / RFC3339).
+        :param pulumi.Input[int] rotation_length: Number of rotation_unit intervals each participant stays on call.
+        :param pulumi.Input[str] rotation_start: Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
         :param pulumi.Input[str] rotation_type: Rotation type: DAILY or WEEKLY.
+        :param pulumi.Input[str] rotation_unit: Rotation length unit: hour, day, or week.
         :param pulumi.Input[str] timezone: Timezone for the schedule (e.g. 'Europe/Warsaw', 'UTC').
         """
         if is_active is not None:
@@ -146,8 +218,16 @@ class _OncallScheduleState:
             pulumi.set(__self__, "organization_id", organization_id)
         if participants is not None:
             pulumi.set(__self__, "participants", participants)
+        if rotation_end is not None:
+            pulumi.set(__self__, "rotation_end", rotation_end)
+        if rotation_length is not None:
+            pulumi.set(__self__, "rotation_length", rotation_length)
+        if rotation_start is not None:
+            pulumi.set(__self__, "rotation_start", rotation_start)
         if rotation_type is not None:
             pulumi.set(__self__, "rotation_type", rotation_type)
+        if rotation_unit is not None:
+            pulumi.set(__self__, "rotation_unit", rotation_unit)
         if timezone is not None:
             pulumi.set(__self__, "timezone", timezone)
 
@@ -200,6 +280,42 @@ class _OncallScheduleState:
         pulumi.set(self, "participants", value)
 
     @property
+    @pulumi.getter(name="rotationEnd")
+    def rotation_end(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional rotation end timestamp (ISO-8601 / RFC3339).
+        """
+        return pulumi.get(self, "rotation_end")
+
+    @rotation_end.setter
+    def rotation_end(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_end", value)
+
+    @property
+    @pulumi.getter(name="rotationLength")
+    def rotation_length(self) -> Optional[pulumi.Input[int]]:
+        """
+        Number of rotation_unit intervals each participant stays on call.
+        """
+        return pulumi.get(self, "rotation_length")
+
+    @rotation_length.setter
+    def rotation_length(self, value: Optional[pulumi.Input[int]]):
+        pulumi.set(self, "rotation_length", value)
+
+    @property
+    @pulumi.getter(name="rotationStart")
+    def rotation_start(self) -> Optional[pulumi.Input[str]]:
+        """
+        Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
+        """
+        return pulumi.get(self, "rotation_start")
+
+    @rotation_start.setter
+    def rotation_start(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_start", value)
+
+    @property
     @pulumi.getter(name="rotationType")
     def rotation_type(self) -> Optional[pulumi.Input[str]]:
         """
@@ -210,6 +326,18 @@ class _OncallScheduleState:
     @rotation_type.setter
     def rotation_type(self, value: Optional[pulumi.Input[str]]):
         pulumi.set(self, "rotation_type", value)
+
+    @property
+    @pulumi.getter(name="rotationUnit")
+    def rotation_unit(self) -> Optional[pulumi.Input[str]]:
+        """
+        Rotation length unit: hour, day, or week.
+        """
+        return pulumi.get(self, "rotation_unit")
+
+    @rotation_unit.setter
+    def rotation_unit(self, value: Optional[pulumi.Input[str]]):
+        pulumi.set(self, "rotation_unit", value)
 
     @property
     @pulumi.getter
@@ -233,7 +361,11 @@ class OncallSchedule(pulumi.CustomResource):
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  participants: Optional[pulumi.Input[Sequence[pulumi.Input[Union['OncallScheduleParticipantArgs', 'OncallScheduleParticipantArgsDict']]]]] = None,
+                 rotation_end: Optional[pulumi.Input[str]] = None,
+                 rotation_length: Optional[pulumi.Input[int]] = None,
+                 rotation_start: Optional[pulumi.Input[str]] = None,
                  rotation_type: Optional[pulumi.Input[str]] = None,
+                 rotation_unit: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         """
@@ -245,7 +377,11 @@ class OncallSchedule(pulumi.CustomResource):
         :param pulumi.Input[str] name: The name of the on-call schedule.
         :param pulumi.Input[int] organization_id: The ID of the organization this schedule belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OncallScheduleParticipantArgs', 'OncallScheduleParticipantArgsDict']]]] participants: Participants in the on-call rotation.
+        :param pulumi.Input[str] rotation_end: Optional rotation end timestamp (ISO-8601 / RFC3339).
+        :param pulumi.Input[int] rotation_length: Number of rotation_unit intervals each participant stays on call.
+        :param pulumi.Input[str] rotation_start: Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
         :param pulumi.Input[str] rotation_type: Rotation type: DAILY or WEEKLY.
+        :param pulumi.Input[str] rotation_unit: Rotation length unit: hour, day, or week.
         :param pulumi.Input[str] timezone: Timezone for the schedule (e.g. 'Europe/Warsaw', 'UTC').
         """
         ...
@@ -276,7 +412,11 @@ class OncallSchedule(pulumi.CustomResource):
                  name: Optional[pulumi.Input[str]] = None,
                  organization_id: Optional[pulumi.Input[int]] = None,
                  participants: Optional[pulumi.Input[Sequence[pulumi.Input[Union['OncallScheduleParticipantArgs', 'OncallScheduleParticipantArgsDict']]]]] = None,
+                 rotation_end: Optional[pulumi.Input[str]] = None,
+                 rotation_length: Optional[pulumi.Input[int]] = None,
+                 rotation_start: Optional[pulumi.Input[str]] = None,
                  rotation_type: Optional[pulumi.Input[str]] = None,
+                 rotation_unit: Optional[pulumi.Input[str]] = None,
                  timezone: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -295,7 +435,11 @@ class OncallSchedule(pulumi.CustomResource):
                 raise TypeError("Missing required property 'organization_id'")
             __props__.__dict__["organization_id"] = organization_id
             __props__.__dict__["participants"] = participants
+            __props__.__dict__["rotation_end"] = rotation_end
+            __props__.__dict__["rotation_length"] = rotation_length
+            __props__.__dict__["rotation_start"] = rotation_start
             __props__.__dict__["rotation_type"] = rotation_type
+            __props__.__dict__["rotation_unit"] = rotation_unit
             __props__.__dict__["timezone"] = timezone
         super(OncallSchedule, __self__).__init__(
             'systeam:index/oncallSchedule:OncallSchedule',
@@ -311,7 +455,11 @@ class OncallSchedule(pulumi.CustomResource):
             name: Optional[pulumi.Input[str]] = None,
             organization_id: Optional[pulumi.Input[int]] = None,
             participants: Optional[pulumi.Input[Sequence[pulumi.Input[Union['OncallScheduleParticipantArgs', 'OncallScheduleParticipantArgsDict']]]]] = None,
+            rotation_end: Optional[pulumi.Input[str]] = None,
+            rotation_length: Optional[pulumi.Input[int]] = None,
+            rotation_start: Optional[pulumi.Input[str]] = None,
             rotation_type: Optional[pulumi.Input[str]] = None,
+            rotation_unit: Optional[pulumi.Input[str]] = None,
             timezone: Optional[pulumi.Input[str]] = None) -> 'OncallSchedule':
         """
         Get an existing OncallSchedule resource's state with the given name, id, and optional extra
@@ -324,7 +472,11 @@ class OncallSchedule(pulumi.CustomResource):
         :param pulumi.Input[str] name: The name of the on-call schedule.
         :param pulumi.Input[int] organization_id: The ID of the organization this schedule belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OncallScheduleParticipantArgs', 'OncallScheduleParticipantArgsDict']]]] participants: Participants in the on-call rotation.
+        :param pulumi.Input[str] rotation_end: Optional rotation end timestamp (ISO-8601 / RFC3339).
+        :param pulumi.Input[int] rotation_length: Number of rotation_unit intervals each participant stays on call.
+        :param pulumi.Input[str] rotation_start: Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
         :param pulumi.Input[str] rotation_type: Rotation type: DAILY or WEEKLY.
+        :param pulumi.Input[str] rotation_unit: Rotation length unit: hour, day, or week.
         :param pulumi.Input[str] timezone: Timezone for the schedule (e.g. 'Europe/Warsaw', 'UTC').
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -335,7 +487,11 @@ class OncallSchedule(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["organization_id"] = organization_id
         __props__.__dict__["participants"] = participants
+        __props__.__dict__["rotation_end"] = rotation_end
+        __props__.__dict__["rotation_length"] = rotation_length
+        __props__.__dict__["rotation_start"] = rotation_start
         __props__.__dict__["rotation_type"] = rotation_type
+        __props__.__dict__["rotation_unit"] = rotation_unit
         __props__.__dict__["timezone"] = timezone
         return OncallSchedule(resource_name, opts=opts, __props__=__props__)
 
@@ -372,12 +528,44 @@ class OncallSchedule(pulumi.CustomResource):
         return pulumi.get(self, "participants")
 
     @property
+    @pulumi.getter(name="rotationEnd")
+    def rotation_end(self) -> pulumi.Output[str]:
+        """
+        Optional rotation end timestamp (ISO-8601 / RFC3339).
+        """
+        return pulumi.get(self, "rotation_end")
+
+    @property
+    @pulumi.getter(name="rotationLength")
+    def rotation_length(self) -> pulumi.Output[int]:
+        """
+        Number of rotation_unit intervals each participant stays on call.
+        """
+        return pulumi.get(self, "rotation_length")
+
+    @property
+    @pulumi.getter(name="rotationStart")
+    def rotation_start(self) -> pulumi.Output[str]:
+        """
+        Optional rotation start anchor timestamp (ISO-8601 / RFC3339). Server defaults to current day UTC when unset.
+        """
+        return pulumi.get(self, "rotation_start")
+
+    @property
     @pulumi.getter(name="rotationType")
     def rotation_type(self) -> pulumi.Output[str]:
         """
         Rotation type: DAILY or WEEKLY.
         """
         return pulumi.get(self, "rotation_type")
+
+    @property
+    @pulumi.getter(name="rotationUnit")
+    def rotation_unit(self) -> pulumi.Output[str]:
+        """
+        Rotation length unit: hour, day, or week.
+        """
+        return pulumi.get(self, "rotation_unit")
 
     @property
     @pulumi.getter
