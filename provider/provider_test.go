@@ -36,6 +36,7 @@ type pulumiSchema struct {
 		Variables map[string]pulumiProp `json:"variables"`
 	} `json:"config"`
 	Resources map[string]struct {
+		Description     string                `json:"description"`
 		InputProperties map[string]pulumiProp `json:"inputProperties"`
 		Properties      map[string]pulumiProp `json:"properties"`
 	} `json:"resources"`
@@ -43,9 +44,10 @@ type pulumiSchema struct {
 }
 
 type pulumiProp struct {
-	Type    string `json:"type"`
-	Secret  bool   `json:"secret"`
-	Default any    `json:"default"`
+	Type        string `json:"type"`
+	Description string `json:"description"`
+	Secret      bool   `json:"secret"`
+	Default     any    `json:"default"`
 }
 
 func snakeToCamel(s string) string {
@@ -269,6 +271,63 @@ func TestExamplesUseApplyIntForResourceIDs(t *testing.T) {
 		}
 		if !strings.Contains(text, ".apply(int)") {
 			t.Errorf("%s should demonstrate .apply(int) for numeric resource IDs", rel)
+		}
+	}
+}
+
+func TestNotificationChannelDocsUseSecretConfigAndCleanIdentifiers(t *testing.T) {
+	root, sc := loadSchema(t)
+	nc, ok := sc.Resources["systeam:index/notificationChannel:NotificationChannel"]
+	if !ok {
+		t.Fatalf("schema missing NotificationChannel resource")
+	}
+	pyRaw, err := os.ReadFile(filepath.Join(root, "sdk", "python", "pulumi_systeam", "notification_channel.py"))
+	if err != nil {
+		t.Fatalf("read notification_channel.py: %v", err)
+	}
+	docsByName := map[string]string{
+		"schema NotificationChannel.description":        nc.Description,
+		"schema NotificationChannel.config.description": nc.InputProperties["config"].Description,
+		"sdk/python/pulumi_systeam/notification_channel.py": string(pyRaw),
+	}
+	forbidden := []string{
+		`config.require("slackWebhookUrl")`,
+		`config.require("webhookUrl")`,
+		`config.Require("slackWebhookUrl")`,
+		`config.Require("webhookUrl")`,
+		`cfg.Require("slackWebhookUrl")`,
+		`cfg.Require("webhookUrl")`,
+		`config.get("slackWebhookUrl")`,
+		`config.get("webhookUrl")`,
+		"channel*type",
+		"webhook*url",
+	}
+	for name, text := range docsByName {
+		for _, bad := range forbidden {
+			if strings.Contains(text, bad) {
+				t.Errorf("%s contains forbidden plaintext/mangled doc snippet %q", name, bad)
+			}
+		}
+	}
+	for _, want := range []string{
+		"pulumi config set --secret",
+		`require_secret("slackWebhookUrl")`,
+		`require_secret("webhookUrl")`,
+	} {
+		if !strings.Contains(nc.Description, want) {
+			t.Errorf("schema NotificationChannel.description missing %q", want)
+		}
+		if !strings.Contains(string(pyRaw), want) {
+			t.Errorf("notification_channel.py missing %q", want)
+		}
+	}
+	for _, want := range []string{
+		`requireSecret("slackWebhookUrl")`,
+		`RequireSecret("slackWebhookUrl")`,
+		"secret: true",
+	} {
+		if !strings.Contains(nc.Description, want) {
+			t.Errorf("schema NotificationChannel.description missing multi-language secret snippet %q", want)
 		}
 	}
 }
