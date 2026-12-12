@@ -238,3 +238,37 @@ func TestPulumiSchemaParityAgainstPinnedContract(t *testing.T) {
 		}
 	}
 }
+
+func TestExamplesUseApplyIntForResourceIDs(t *testing.T) {
+	root, err := filepath.Abs("..")
+	if err != nil {
+		t.Fatalf("resolve repo root: %v", err)
+	}
+	files := []string{
+		"README.md",
+		"README-pypi.md",
+		filepath.Join("examples", "python", "__main__.py"),
+	}
+	badPatterns := []string{
+		"project_id=project.id,",
+		"project_id=project.id)",
+		"check_id=check.id,",
+		"check_id=check.id)",
+		"org = systeam.get_organization()",
+	}
+	for _, rel := range files {
+		raw, err := os.ReadFile(filepath.Join(root, rel))
+		if err != nil {
+			t.Fatalf("read %s: %v", rel, err)
+		}
+		text := string(raw)
+		for _, bad := range badPatterns {
+			if strings.Contains(text, bad) {
+				t.Errorf("%s passes bare string resource .id into integer field (%q); use .apply(int)", rel, bad)
+			}
+		}
+		if !strings.Contains(text, ".apply(int)") {
+			t.Errorf("%s should demonstrate .apply(int) for numeric resource IDs", rel)
+		}
+	}
+}

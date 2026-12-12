@@ -45,15 +45,37 @@ Data sources: `get_organization()`, `get_project()`, `get_team()`, `get_service(
 ```python
 import pulumi_systeam as systeam
 
-project = systeam.Project("production", name="Production", organization_id=1)
+org = systeam.get_organization(slug="my-org")
+project = systeam.Project("production", name="Production", organization_id=org.id)
 
-systeam.Check("api-health",
+check = systeam.Check(
+    "api-health",
     name="API Health",
     type="uptime",
-    project_id=project.id,
+    project_id=project.id.apply(int),
     url="https://api.example.com/healthz",
-    interval=60)
+    interval=60,
+)
+
+systeam.CheckSlo(
+    "api-slo",
+    check_id=check.id.apply(int),
+    target_percentage=99.9,
+    window_days=30,
+)
 ```
+
+### Resource IDs and numeric foreign keys
+
+Pulumi resource `.id` outputs (e.g. `project.id`, `check.id`, `escalation_policy.id`)
+are always `Output[str]` per the Pulumi resource model, while SysChecks foreign-key
+inputs (`project_id`, `check_id`, `escalation_policy_id`, `organization_id`,
+`check_ids`, etc.) expect integers. Convert resource `.id` outputs with `.apply(int)`:
+
+- `project_id=project.id.apply(int)`
+- `check_id=check.id.apply(int)`
+- `check_ids=[check.id.apply(int)]`
+- Data sources such as `systeam.get_organization()` already return `org.id` as an `int`.
 
 See [examples/python/](examples/python/) for a complete example.
 

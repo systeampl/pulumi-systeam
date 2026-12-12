@@ -4,6 +4,14 @@ All notable changes to `pulumi-systeam` are documented here. The format is based
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-12
+
+Rebuilt against published `github.com/systeampl/terraform-provider-systeam v0.5.1`.
+
+### Fixed
+- **`NotificationChannel` masked secret config preservation:** Inherits upstream `terraform-provider-systeam v0.5.1` fix so secret-bearing channels (Slack `webhook_url`, Discord, Teams, webhook `url` + server-generated `signing_secret`, etc.) no longer fail with inconsistent-result errors or perpetual preview diffs when the backend returns `"******"`.
+- **Python examples & documentation (`.apply(int)` for resource `.id` and `get_organization(slug=...)`):** Fixed `README.md`, `README-pypi.md`, and `examples/python/__main__.py` to pass `project.id.apply(int)` and `check.id.apply(int)` into integer foreign-key fields (avoiding `Expected a Number`), pass the required `slug` argument to `systeam.get_organization(slug="my-org")`, and documented why Pulumi resource `.id` outputs are `Output[str]` while data-source IDs like `get_organization(slug=...).id` are already `int`.
+
 ## [0.5.0] - 2026-12-11
 
 Rebuilt against published `github.com/systeampl/terraform-provider-systeam v0.5.0` and
