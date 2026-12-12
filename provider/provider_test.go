@@ -286,8 +286,8 @@ func TestNotificationChannelDocsUseSecretConfigAndCleanIdentifiers(t *testing.T)
 		t.Fatalf("read notification_channel.py: %v", err)
 	}
 	docsByName := map[string]string{
-		"schema NotificationChannel.description":        nc.Description,
-		"schema NotificationChannel.config.description": nc.InputProperties["config"].Description,
+		"schema NotificationChannel.description":            nc.Description,
+		"schema NotificationChannel.config.description":     nc.InputProperties["config"].Description,
 		"sdk/python/pulumi_systeam/notification_channel.py": string(pyRaw),
 	}
 	forbidden := []string{
