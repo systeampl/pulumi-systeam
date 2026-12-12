@@ -6,7 +6,7 @@ import pulumi_systeam as systeam
 # Provider configured via env vars: SYSTEAM_API_URL=https://syschecks.com, SYSTEAM_API_TOKEN=pat_...
 
 # Look up organization
-org = systeam.get_organization()
+org = systeam.get_organization(slug="my-org")
 
 # Create a project
 project = systeam.Project(
@@ -15,11 +15,12 @@ project = systeam.Project(
     organization_id=org.id,
 )
 
-# Create a check (geo_monitoring_enabled omitted so the server applies its per-type default)
+# Create a check (geo_monitoring_enabled omitted so the server applies its per-type default).
+# Pulumi resource `.id` outputs are strings, so convert to int for numeric foreign-key fields.
 check = systeam.Check(
     "api-health",
     name="API Health Check",
-    project_id=project.id,
+    project_id=project.id.apply(int),
     type="uptime",
     url="https://api.example.com/health",
     interval=60,
@@ -42,7 +43,7 @@ slack_channel = systeam.NotificationChannel(
 # Create SLO
 slo = systeam.CheckSlo(
     "api-slo",
-    check_id=check.id,
+    check_id=check.id.apply(int),
     target_percentage=99.9,
     window_days=30,
 )

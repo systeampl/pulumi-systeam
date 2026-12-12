@@ -27,7 +27,7 @@ class NotificationChannelArgs:
         """
         The set of arguments for constructing a NotificationChannel resource.
         :param pulumi.Input[str] channel_type: Channel type.
-        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         :param pulumi.Input[str] name: Notification channel name.
         :param pulumi.Input[bool] is_active: Whether the channel is active.
         :param pulumi.Input[int] organization_id: Organization ID that owns this channel.
@@ -56,7 +56,7 @@ class NotificationChannelArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Mapping[str, pulumi.Input[str]]]:
         """
-        Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         """
         return pulumi.get(self, "config")
 
@@ -112,7 +112,7 @@ class _NotificationChannelState:
         """
         Input properties used for looking up and filtering NotificationChannel resources.
         :param pulumi.Input[str] channel_type: Channel type.
-        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         :param pulumi.Input[bool] is_active: Whether the channel is active.
         :param pulumi.Input[str] name: Notification channel name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this channel.
@@ -144,7 +144,7 @@ class _NotificationChannelState:
     @pulumi.getter
     def config(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[str]]]]:
         """
-        Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         """
         return pulumi.get(self, "config")
 
@@ -203,10 +203,53 @@ class NotificationChannel(pulumi.CustomResource):
         """
         Manages a notification channel.
 
+        Store webhook URLs as encrypted Pulumi config secrets before running `pulumi up` (for example: `pulumi config set --secret slackWebhookUrl "https://hooks.slack.com/services/T000/B000/XXXX"` and `pulumi config set --secret webhookUrl "https://alerts.example.com/hook"`).
+
+        ## Example Usage
+
+        <!--Start PulumiCodeChooser -->
+        ```python
+        import pulumi
+        import pulumi_systeam as systeam
+
+        config = pulumi.Config()
+        slack_webhook_url = config.require_secret("slackWebhookUrl")
+        webhook_url = config.require_secret("webhookUrl")
+
+        email = systeam.NotificationChannel(
+            "email",
+            name="Ops Email",
+            channel_type="email",
+            organization_id=1,
+            config={
+                "recipients": "ops@example.com,oncall@example.com",
+            },
+        )
+        slack = systeam.NotificationChannel(
+            "slack",
+            name="Ops Slack",
+            channel_type="slack",
+            organization_id=1,
+            config={
+                "webhook_url": slack_webhook_url,
+            },
+        )
+        webhook = systeam.NotificationChannel(
+            "webhook",
+            name="Ops Webhook",
+            channel_type="webhook",
+            organization_id=1,
+            config={
+                "url": webhook_url,
+            },
+        )
+        ```
+        <!--End PulumiCodeChooser -->
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[str] channel_type: Channel type.
-        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         :param pulumi.Input[bool] is_active: Whether the channel is active.
         :param pulumi.Input[str] name: Notification channel name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this channel.
@@ -219,6 +262,49 @@ class NotificationChannel(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages a notification channel.
+
+        Store webhook URLs as encrypted Pulumi config secrets before running `pulumi up` (for example: `pulumi config set --secret slackWebhookUrl "https://hooks.slack.com/services/T000/B000/XXXX"` and `pulumi config set --secret webhookUrl "https://alerts.example.com/hook"`).
+
+        ## Example Usage
+
+        <!--Start PulumiCodeChooser -->
+        ```python
+        import pulumi
+        import pulumi_systeam as systeam
+
+        config = pulumi.Config()
+        slack_webhook_url = config.require_secret("slackWebhookUrl")
+        webhook_url = config.require_secret("webhookUrl")
+
+        email = systeam.NotificationChannel(
+            "email",
+            name="Ops Email",
+            channel_type="email",
+            organization_id=1,
+            config={
+                "recipients": "ops@example.com,oncall@example.com",
+            },
+        )
+        slack = systeam.NotificationChannel(
+            "slack",
+            name="Ops Slack",
+            channel_type="slack",
+            organization_id=1,
+            config={
+                "webhook_url": slack_webhook_url,
+            },
+        )
+        webhook = systeam.NotificationChannel(
+            "webhook",
+            name="Ops Webhook",
+            channel_type="webhook",
+            organization_id=1,
+            config={
+                "url": webhook_url,
+            },
+        )
+        ```
+        <!--End PulumiCodeChooser -->
 
         :param str resource_name: The name of the resource.
         :param NotificationChannelArgs args: The arguments to use to populate this resource's properties.
@@ -285,7 +371,7 @@ class NotificationChannel(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[str] channel_type: Channel type.
-        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        :param pulumi.Input[Mapping[str, pulumi.Input[str]]] config: Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         :param pulumi.Input[bool] is_active: Whether the channel is active.
         :param pulumi.Input[str] name: Notification channel name.
         :param pulumi.Input[int] organization_id: Organization ID that owns this channel.
@@ -313,7 +399,7 @@ class NotificationChannel(pulumi.CustomResource):
     @pulumi.getter
     def config(self) -> pulumi.Output[Mapping[str, str]]:
         """
-        Channel configuration as key-value pairs. Keys and values depend on the channel_type.
+        Channel configuration as key-value string pairs. Keys depend on `channel_type`, e.g. email: `{ recipients = "ops@example.com,oncall@example.com" }` (comma-separated string); slack/discord/msteams: `{ webhook_url = "https://..." }`; webhook: `{ url = "https://..." }`.
         """
         return pulumi.get(self, "config")
 

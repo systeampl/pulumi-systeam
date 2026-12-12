@@ -6,7 +6,7 @@ require (
 	github.com/pulumi/pulumi-terraform-bridge/pf v0.47.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.96.0
 	github.com/pulumi/pulumi/sdk/v3 v3.142.0
-	github.com/systeampl/terraform-provider-systeam v0.5.0
+	github.com/systeampl/terraform-provider-systeam v0.5.1
 )
 
 require (
