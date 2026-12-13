@@ -273,7 +273,7 @@
             }
         },
         "systeam:index/check:Check": {
-            "description": "Manages a health check.\n",
+            "description": "Manages a health check.\n\n## Custom HTTP headers are write-only\n\nThe SysChecks API never returns custom header values: every value in\n`http_headers` comes back as `\"********\"`. The provider therefore keeps the\nvalues from your program in state and never refreshes them from the API.\n\n- A header value changed outside Pulumi (web UI, API) is **not** detected;\n  the next update that changes `http_headers` sends the configured values again.\n- A header **name** added or removed outside Pulumi is detected: `pulumi preview`\n  shows a change to `http_headers` and `pulumi up` restores the configured set.\n- Removing `http_headers` from the program clears all headers on the check\n  (the provider sends `{}`).\n\nImporting an existing check cannot recover header values: after import the\nstate holds the header names with masked values, so the first `pulumi preview`\nshows a change to `http_headers` (displayed as a secret) and the first\n`pulumi up` sends the values from your program. If the program has no\n`http_headers`, that update clears the headers on the check.\n",
             "properties": {
                 "alertAfterFailures": {
                     "type": "integer",
@@ -362,7 +362,7 @@
                 },
                 "contentMatchSelector": {
                     "type": "string",
-                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and\nby `content_match_extract`/`content_match_attribute`.\n"
                 },
                 "contentMatchText": {
                     "type": "string",
@@ -370,7 +370,7 @@
                 },
                 "contentMatchType": {
                     "type": "string",
-                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
+                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require\n`content_match_selector`.\n"
                 },
                 "cronExpression": {
                     "type": "string",
@@ -394,7 +394,7 @@
                 },
                 "dbPassword": {
                     "type": "string",
-                    "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.\n",
+                    "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed\ninto state.\n",
                     "secret": true
                 },
                 "dbPort": {
@@ -497,7 +497,7 @@
                 },
                 "flapThreshold": {
                     "type": "integer",
-                    "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                    "description": "State transitions within flap_window_minutes before marking the check as flapping.\n"
                 },
                 "flapWindowMinutes": {
                     "type": "integer",
@@ -565,7 +565,7 @@
                 },
                 "httpFormLoginData": {
                     "type": "string",
-                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
+                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds\ncredentials, never read back from the API.\n",
                     "secret": true
                 },
                 "httpFormLoginEnabled": {
@@ -582,7 +582,7 @@
                 },
                 "httpHeaders": {
                     "type": "string",
-                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read\nback (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears\nall headers.\n",
                     "secret": true
                 },
                 "httpMethod": {
@@ -817,7 +817,6 @@
                 "httpFormLoginEnabled",
                 "httpFormLoginSuccessText",
                 "httpFormLoginUrl",
-                "httpHeaders",
                 "httpMethod",
                 "interval",
                 "isActive",
@@ -944,7 +943,7 @@
                 },
                 "contentMatchSelector": {
                     "type": "string",
-                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                    "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and\nby `content_match_extract`/`content_match_attribute`.\n"
                 },
                 "contentMatchText": {
                     "type": "string",
@@ -952,7 +951,7 @@
                 },
                 "contentMatchType": {
                     "type": "string",
-                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
+                    "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require\n`content_match_selector`.\n"
                 },
                 "cronExpression": {
                     "type": "string",
@@ -976,7 +975,7 @@
                 },
                 "dbPassword": {
                     "type": "string",
-                    "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.\n",
+                    "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed\ninto state.\n",
                     "secret": true
                 },
                 "dbPort": {
@@ -1079,7 +1078,7 @@
                 },
                 "flapThreshold": {
                     "type": "integer",
-                    "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                    "description": "State transitions within flap_window_minutes before marking the check as flapping.\n"
                 },
                 "flapWindowMinutes": {
                     "type": "integer",
@@ -1147,7 +1146,7 @@
                 },
                 "httpFormLoginData": {
                     "type": "string",
-                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
+                    "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds\ncredentials, never read back from the API.\n",
                     "secret": true
                 },
                 "httpFormLoginEnabled": {
@@ -1164,7 +1163,7 @@
                 },
                 "httpHeaders": {
                     "type": "string",
-                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read\nback (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears\nall headers.\n",
                     "secret": true
                 },
                 "httpMethod": {
@@ -1430,7 +1429,7 @@
                     },
                     "contentMatchSelector": {
                         "type": "string",
-                        "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.\n"
+                        "description": "CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and\nby `content_match_extract`/`content_match_attribute`.\n"
                     },
                     "contentMatchText": {
                         "type": "string",
@@ -1438,7 +1437,7 @@
                     },
                     "contentMatchType": {
                         "type": "string",
-                        "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.\n"
+                        "description": "One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require\n`content_match_selector`.\n"
                     },
                     "cronExpression": {
                         "type": "string",
@@ -1462,7 +1461,7 @@
                     },
                     "dbPassword": {
                         "type": "string",
-                        "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.\n",
+                        "description": "Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed\ninto state.\n",
                         "secret": true
                     },
                     "dbPort": {
@@ -1565,7 +1564,7 @@
                     },
                     "flapThreshold": {
                         "type": "integer",
-                        "description": "State transitions within flap*window*minutes before marking the check as flapping.\n"
+                        "description": "State transitions within flap_window_minutes before marking the check as flapping.\n"
                     },
                     "flapWindowMinutes": {
                         "type": "integer",
@@ -1633,7 +1632,7 @@
                     },
                     "httpFormLoginData": {
                         "type": "string",
-                        "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds credentials, never read back from the API.\n",
+                        "description": "Form fields for HTTP form login as a JSON object, e.g. jsonencode({username=\"u\",password=\"p\"}). Write-only: holds\ncredentials, never read back from the API.\n",
                         "secret": true
                     },
                     "httpFormLoginEnabled": {
@@ -1650,7 +1649,7 @@
                     },
                     "httpHeaders": {
                         "type": "string",
-                        "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                        "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read\nback (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears\nall headers.\n",
                         "secret": true
                     },
                     "httpMethod": {
