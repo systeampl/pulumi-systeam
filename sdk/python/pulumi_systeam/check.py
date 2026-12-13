@@ -156,15 +156,18 @@ class CheckArgs:
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
         :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
-        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+               by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+               `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
         :param pulumi.Input[str] db_host: Database host (database checks).
         :param pulumi.Input[str] db_name: Database name (database checks).
-        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+               into state.
         :param pulumi.Input[int] db_port: Database port (database checks).
         :param pulumi.Input[str] db_query: Query to execute (database checks).
         :param pulumi.Input[bool] db_ssl_enabled: Use SSL/TLS for the database connection (database checks).
@@ -188,7 +191,7 @@ class CheckArgs:
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
         :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
-        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap_window_minutes before marking the check as flapping.
         :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
@@ -204,11 +207,14 @@ class CheckArgs:
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+               credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+               back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+               all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -740,7 +746,8 @@ class CheckArgs:
     @pulumi.getter(name="contentMatchSelector")
     def content_match_selector(self) -> Optional[pulumi.Input[str]]:
         """
-        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+        by `content_match_extract`/`content_match_attribute`.
         """
         return pulumi.get(self, "content_match_selector")
 
@@ -764,7 +771,8 @@ class CheckArgs:
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> Optional[pulumi.Input[str]]:
         """
-        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+        `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -836,7 +844,8 @@ class CheckArgs:
     @pulumi.getter(name="dbPassword")
     def db_password(self) -> Optional[pulumi.Input[str]]:
         """
-        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+        into state.
         """
         return pulumi.get(self, "db_password")
 
@@ -1124,7 +1133,7 @@ class CheckArgs:
     @pulumi.getter(name="flapThreshold")
     def flap_threshold(self) -> Optional[pulumi.Input[int]]:
         """
-        State transitions within flap*window*minutes before marking the check as flapping.
+        State transitions within flap_window_minutes before marking the check as flapping.
         """
         return pulumi.get(self, "flap_threshold")
 
@@ -1316,7 +1325,8 @@ class CheckArgs:
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> Optional[pulumi.Input[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+        credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 
@@ -1364,7 +1374,9 @@ class CheckArgs:
     @pulumi.getter(name="httpHeaders")
     def http_headers(self) -> Optional[pulumi.Input[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+        back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+        all headers.
         """
         return pulumi.get(self, "http_headers")
 
@@ -1966,15 +1978,18 @@ class _CheckState:
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
         :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
-        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+               by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+               `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
         :param pulumi.Input[str] db_host: Database host (database checks).
         :param pulumi.Input[str] db_name: Database name (database checks).
-        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+               into state.
         :param pulumi.Input[int] db_port: Database port (database checks).
         :param pulumi.Input[str] db_query: Query to execute (database checks).
         :param pulumi.Input[bool] db_ssl_enabled: Use SSL/TLS for the database connection (database checks).
@@ -1998,7 +2013,7 @@ class _CheckState:
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
         :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
-        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap_window_minutes before marking the check as flapping.
         :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
@@ -2014,11 +2029,14 @@ class _CheckState:
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+               credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+               back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+               all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -2520,7 +2538,8 @@ class _CheckState:
     @pulumi.getter(name="contentMatchSelector")
     def content_match_selector(self) -> Optional[pulumi.Input[str]]:
         """
-        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+        by `content_match_extract`/`content_match_attribute`.
         """
         return pulumi.get(self, "content_match_selector")
 
@@ -2544,7 +2563,8 @@ class _CheckState:
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> Optional[pulumi.Input[str]]:
         """
-        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+        `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -2616,7 +2636,8 @@ class _CheckState:
     @pulumi.getter(name="dbPassword")
     def db_password(self) -> Optional[pulumi.Input[str]]:
         """
-        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+        into state.
         """
         return pulumi.get(self, "db_password")
 
@@ -2904,7 +2925,7 @@ class _CheckState:
     @pulumi.getter(name="flapThreshold")
     def flap_threshold(self) -> Optional[pulumi.Input[int]]:
         """
-        State transitions within flap*window*minutes before marking the check as flapping.
+        State transitions within flap_window_minutes before marking the check as flapping.
         """
         return pulumi.get(self, "flap_threshold")
 
@@ -3096,7 +3117,8 @@ class _CheckState:
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> Optional[pulumi.Input[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+        credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 
@@ -3144,7 +3166,9 @@ class _CheckState:
     @pulumi.getter(name="httpHeaders")
     def http_headers(self) -> Optional[pulumi.Input[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+        back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+        all headers.
         """
         return pulumi.get(self, "http_headers")
 
@@ -3767,6 +3791,25 @@ class Check(pulumi.CustomResource):
         """
         Manages a health check.
 
+        ## Custom HTTP headers are write-only
+
+        The SysChecks API never returns custom header values: every value in
+        `http_headers` comes back as `"********"`. The provider therefore keeps the
+        values from your program in state and never refreshes them from the API.
+
+        - A header value changed outside Pulumi (web UI, API) is **not** detected;
+          the next update that changes `http_headers` sends the configured values again.
+        - A header **name** added or removed outside Pulumi is detected: `pulumi preview`
+          shows a change to `http_headers` and `pulumi up` restores the configured set.
+        - Removing `http_headers` from the program clears all headers on the check
+          (the provider sends `{}`).
+
+        Importing an existing check cannot recover header values: after import the
+        state holds the header names with masked values, so the first `pulumi preview`
+        shows a change to `http_headers` (displayed as a secret) and the first
+        `pulumi up` sends the values from your program. If the program has no
+        `http_headers`, that update clears the headers on the check.
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[int] alert_after_failures: Number of consecutive failures before alerting.
@@ -3788,15 +3831,18 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
         :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
-        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+               by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+               `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
         :param pulumi.Input[str] db_host: Database host (database checks).
         :param pulumi.Input[str] db_name: Database name (database checks).
-        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+               into state.
         :param pulumi.Input[int] db_port: Database port (database checks).
         :param pulumi.Input[str] db_query: Query to execute (database checks).
         :param pulumi.Input[bool] db_ssl_enabled: Use SSL/TLS for the database connection (database checks).
@@ -3820,7 +3866,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
         :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
-        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap_window_minutes before marking the check as flapping.
         :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
@@ -3836,11 +3882,14 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+               credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+               back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+               all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -3891,6 +3940,25 @@ class Check(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages a health check.
+
+        ## Custom HTTP headers are write-only
+
+        The SysChecks API never returns custom header values: every value in
+        `http_headers` comes back as `"********"`. The provider therefore keeps the
+        values from your program in state and never refreshes them from the API.
+
+        - A header value changed outside Pulumi (web UI, API) is **not** detected;
+          the next update that changes `http_headers` sends the configured values again.
+        - A header **name** added or removed outside Pulumi is detected: `pulumi preview`
+          shows a change to `http_headers` and `pulumi up` restores the configured set.
+        - Removing `http_headers` from the program clears all headers on the check
+          (the provider sends `{}`).
+
+        Importing an existing check cannot recover header values: after import the
+        state holds the header names with masked values, so the first `pulumi preview`
+        shows a change to `http_headers` (displayed as a secret) and the first
+        `pulumi up` sends the values from your program. If the program has no
+        `http_headers`, that update clears the headers on the check.
 
         :param str resource_name: The name of the resource.
         :param CheckArgs args: The arguments to use to populate this resource's properties.
@@ -4299,15 +4367,18 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] content_match_case_sensitive: Case-sensitive content match.
         :param pulumi.Input[bool] content_match_enabled: Enable response content matching.
         :param pulumi.Input[str] content_match_extract: What to read from the selected elements: `text` or `attribute`. Requires `content_match_selector`.
-        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        :param pulumi.Input[str] content_match_selector: CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+               by `content_match_extract`/`content_match_attribute`.
         :param pulumi.Input[str] content_match_text: Text or regex to match in the response.
-        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        :param pulumi.Input[str] content_match_type: One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+               `content_match_selector`.
         :param pulumi.Input[str] cron_expression: Cron expression (heartbeat checks).
         :param pulumi.Input[str] cron_timezone: Cron timezone (heartbeat checks). Server default: UTC.
         :param pulumi.Input[str] db_expected_result: Expected query result for validation (database checks).
         :param pulumi.Input[str] db_host: Database host (database checks).
         :param pulumi.Input[str] db_name: Database name (database checks).
-        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        :param pulumi.Input[str] db_password: Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+               into state.
         :param pulumi.Input[int] db_port: Database port (database checks).
         :param pulumi.Input[str] db_query: Query to execute (database checks).
         :param pulumi.Input[bool] db_ssl_enabled: Use SSL/TLS for the database connection (database checks).
@@ -4331,7 +4402,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[int] escalation_policy_id: ID of the escalation policy.
         :param pulumi.Input[Sequence[pulumi.Input[int]]] expected_status_codes: Accepted HTTP status codes (uptime checks). Defaults to [200] server-side.
         :param pulumi.Input[bool] flap_detection_enabled: Enable flap detection to dampen rapid UP/DOWN oscillation alerts.
-        :param pulumi.Input[int] flap_threshold: State transitions within flap*window*minutes before marking the check as flapping.
+        :param pulumi.Input[int] flap_threshold: State transitions within flap_window_minutes before marking the check as flapping.
         :param pulumi.Input[int] flap_window_minutes: Sliding window in minutes used for flap detection.
         :param pulumi.Input[bool] ftp_passive: Use passive mode.
         :param pulumi.Input[str] ftp_password: FTP password. Write-only: encrypted server-side, never read back.
@@ -4347,11 +4418,14 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[str] http_body_type: Request body type: none, json, form, raw.
         :param pulumi.Input[bool] http_follow_redirects: Follow HTTP redirects.
         :param pulumi.Input[str] http_form_check_after_login_url: URL to check after logging in.
-        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        :param pulumi.Input[str] http_form_login_data: Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+               credentials, never read back from the API.
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+               back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+               all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -4669,7 +4743,8 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="contentMatchSelector")
     def content_match_selector(self) -> pulumi.Output[str]:
         """
-        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and by `content_match_extract`/`content_match_attribute`.
+        CSS selector scoping the match to part of the page. Required by the `equals`, `exists` and `not_exists` match types, and
+        by `content_match_extract`/`content_match_attribute`.
         """
         return pulumi.get(self, "content_match_selector")
 
@@ -4685,7 +4760,8 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="contentMatchType")
     def content_match_type(self) -> pulumi.Output[str]:
         """
-        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require `content_match_selector`.
+        One of `contains`, `not_contains`, `regex`, `equals`, `exists`, `not_exists`. The last three require
+        `content_match_selector`.
         """
         return pulumi.get(self, "content_match_type")
 
@@ -4733,7 +4809,8 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="dbPassword")
     def db_password(self) -> pulumi.Output[Optional[str]]:
         """
-        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed into state.
+        Database password (database checks). Write-only: encrypted at rest and never returned by the API, so it is not refreshed
+        into state.
         """
         return pulumi.get(self, "db_password")
 
@@ -4925,7 +5002,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="flapThreshold")
     def flap_threshold(self) -> pulumi.Output[int]:
         """
-        State transitions within flap*window*minutes before marking the check as flapping.
+        State transitions within flap_window_minutes before marking the check as flapping.
         """
         return pulumi.get(self, "flap_threshold")
 
@@ -5053,7 +5130,8 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="httpFormLoginData")
     def http_form_login_data(self) -> pulumi.Output[Optional[str]]:
         """
-        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds credentials, never read back from the API.
+        Form fields for HTTP form login as a JSON object, e.g. jsonencode({username="u",password="p"}). Write-only: holds
+        credentials, never read back from the API.
         """
         return pulumi.get(self, "http_form_login_data")
 
@@ -5083,9 +5161,11 @@ class Check(pulumi.CustomResource):
 
     @property
     @pulumi.getter(name="httpHeaders")
-    def http_headers(self) -> pulumi.Output[str]:
+    def http_headers(self) -> pulumi.Output[Optional[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read
+        back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears
+        all headers.
         """
         return pulumi.get(self, "http_headers")
 

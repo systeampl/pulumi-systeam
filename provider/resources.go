@@ -25,6 +25,9 @@ var bridgeMetadata []byte
 //go:embed docs/notification_channel.md
 var notificationChannelDoc []byte
 
+//go:embed docs/check.md
+var checkDoc []byte
+
 // All resources use the TF "id" (computed) as the Pulumi resource ID.
 // The API returns integer ids, but a Pulumi resource ID must be a string.
 // tfbridge.DelegateIDField requires the delegated field to already be a string
@@ -64,8 +67,14 @@ func Provider() tfbridge.ProviderInfo {
 		PluginDownloadURL: "github://api.github.com/systeampl/pulumi-systeam",
 		Config:            map[string]*tfbridge.SchemaInfo{},
 		Resources: map[string]*tfbridge.ResourceInfo{
-			"systeam_project":   {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Project"), ComputeID: idField},
-			"systeam_check":     {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Check"), ComputeID: idField},
+			"systeam_project": {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Project"), ComputeID: idField},
+			"systeam_check": {
+				Tok:       tfbridge.MakeResource(mainPkg, mainMod, "Check"),
+				ComputeID: idField,
+				Docs: &tfbridge.DocInfo{
+					Markdown: checkDoc,
+				},
+			},
 			"systeam_check_slo": {Tok: tfbridge.MakeResource(mainPkg, mainMod, "CheckSlo"), ComputeID: idField},
 			"systeam_notification_channel": {
 				Tok:       tfbridge.MakeResource(mainPkg, mainMod, "NotificationChannel"),

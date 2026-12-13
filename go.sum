@@ -824,8 +824,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/systeampl/syschecks-go v0.6.2 h1:eky8zdMcnwHheMwZojhj3t22S/QH+/I/4pjvmpKUF9c=
 github.com/systeampl/syschecks-go v0.6.2/go.mod h1:ctk1T8iRaFEwURqvtfV4PWSC8Pd4EfApUp0UEhM04qY=
-github.com/systeampl/terraform-provider-systeam v0.5.2 h1:RUZkhBKbYmNo8waX7v77zub99DNKm5cLIsxmFX1msVY=
-github.com/systeampl/terraform-provider-systeam v0.5.2/go.mod h1:n+D6sz6pSVe9bGuMBiYlBfbBZM2XxbVcUvUUSgoF5LE=
+github.com/systeampl/terraform-provider-systeam v0.5.3 h1:VKYWezqLjMIsTl1TXqMYwowayh0Gb/UKwpo+47hnhaY=
+github.com/systeampl/terraform-provider-systeam v0.5.3/go.mod h1:n+D6sz6pSVe9bGuMBiYlBfbBZM2XxbVcUvUUSgoF5LE=
 github.com/teekennedy/goldmark-markdown v0.3.0 h1:ik9/biVGCwGWFg8dQ3KVm2pQ/wiiG0whYiUcz9xH0W8=
 github.com/teekennedy/goldmark-markdown v0.3.0/go.mod h1:kMhDz8La77A9UHvJGsxejd0QUflN9sS+QXCqnhmxmNo=
 github.com/texttheater/golang-levenshtein v1.0.1 h1:+cRNoVrfiwufQPhoMzB6N0Yf/Mqajr6t1lOv8GyGE2U=
