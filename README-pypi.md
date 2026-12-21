@@ -76,6 +76,11 @@ inputs (`project_id`, `check_id`, `escalation_policy_id`, `organization_id`,
 Data sources: `get_organization()`, `get_project()`, `get_team()`, `get_service()`,
 `get_escalation_policy()`, `get_oncall_schedule()`, `get_notification_channel()`.
 
+Run Now (running a check immediately) is not a resource: it is an imperative action, not
+declared state, so this provider has no resource or data source for it. Use the
+`syschecks checks run-now` CLI, the Go or Python SDK, the Ansible module
+`systeampl.monitoring.check_run_now` or the Salt function `systeam_monitoring.check_run_now`.
+
 ## Links
 
 - Homepage: <https://syschecks.com>
