@@ -1,16 +1,23 @@
 {
     "name": "systeam",
-    "displayName": "Syschecks (SysTeam Monitoring)",
-    "description": "A Pulumi provider for SysTeam Monitoring",
+    "displayName": "SysChecks",
+    "description": "A Pulumi package for SysChecks: uptime checks, on-call schedules, escalation policies, notification channels and status pages as code.",
     "keywords": [
         "pulumi",
+        "syschecks",
         "systeam",
         "monitoring",
-        "healthchecks"
+        "uptime",
+        "on-call",
+        "incident-management",
+        "status-page",
+        "category/monitoring"
     ],
     "homepage": "https://syschecks.com",
     "license": "Apache-2.0",
     "attribution": "This Pulumi package is based on the [`systeam` Terraform Provider](https://github.com/systeampl/terraform-provider-systeam).",
+    "repository": "https://github.com/systeampl/pulumi-systeam",
+    "logoUrl": "https://syschecks.com/favicon.svg",
     "pluginDownloadURL": "github://api.github.com/systeampl/pulumi-systeam",
     "publisher": "SysTeam",
     "meta": {
@@ -18,8 +25,8 @@
     },
     "language": {
         "nodejs": {
-            "packageDescription": "A Pulumi provider for SysTeam Monitoring",
-            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/systeampl/terraform-provider-systeam)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-systeam` repo](/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-systeam` repo](https://github.com/systeampl/terraform-provider-systeam/issues).",
+            "packageDescription": "A Pulumi package for SysChecks: uptime checks, on-call schedules, escalation policies, notification channels and status pages as code.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/systeampl/terraform-provider-systeam)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-systeam` repo](https://github.com/systeampl/pulumi-systeam/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-systeam` repo](https://github.com/systeampl/terraform-provider-systeam/issues).",
             "compatibility": "tfbridge20",
             "disableUnionOutputTypes": true
         },
@@ -28,7 +35,7 @@
             "requires": {
                 "pulumi": "\u003e=3.0.0,\u003c4.0.0"
             },
-            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/systeampl/terraform-provider-systeam)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-systeam` repo](/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-systeam` repo](https://github.com/systeampl/terraform-provider-systeam/issues).",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/systeampl/terraform-provider-systeam)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-systeam` repo](https://github.com/systeampl/pulumi-systeam/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-systeam` repo](https://github.com/systeampl/terraform-provider-systeam/issues).",
             "compatibility": "tfbridge20",
             "pyproject": {}
         }
@@ -273,7 +280,7 @@
             }
         },
         "systeam:index/check:Check": {
-            "description": "Manages a health check.\n",
+            "description": "\n\n## Import\n\n```sh\n$ pulumi import systeam:index/check:Check example \u003ccheck_id\u003e` cannot recover header\n```\n\nvalues. After import the state holds the header names with masked values, so\n\nthe first `plan` shows a change to `http_headers` (displayed as a sensitive\n\nvalue) and the first `apply` sends the values from your configuration. If the\n\nconfiguration has no `http_headers`, that apply clears the headers on the check.\n\n",
             "properties": {
                 "alertAfterFailures": {
                     "type": "integer",
@@ -582,7 +589,7 @@
                 },
                 "httpHeaders": {
                     "type": "string",
-                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.\n",
                     "secret": true
                 },
                 "httpMethod": {
@@ -817,7 +824,6 @@
                 "httpFormLoginEnabled",
                 "httpFormLoginSuccessText",
                 "httpFormLoginUrl",
-                "httpHeaders",
                 "httpMethod",
                 "interval",
                 "isActive",
@@ -1164,7 +1170,7 @@
                 },
                 "httpHeaders": {
                     "type": "string",
-                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                    "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.\n",
                     "secret": true
                 },
                 "httpMethod": {
@@ -1650,7 +1656,7 @@
                     },
                     "httpHeaders": {
                         "type": "string",
-                        "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}).\n",
+                        "description": "Custom HTTP request headers as a JSON object, e.g. jsonencode({\"X-Api-Key\"=\"...\"}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.\n",
                         "secret": true
                     },
                     "httpMethod": {

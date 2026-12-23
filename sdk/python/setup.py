@@ -20,11 +20,14 @@ def readme():
 setup(name='pulumi_systeam',
       python_requires='>=3.8',
       version=VERSION,
-      description="A Pulumi provider for SysTeam Monitoring",
+      description="A Pulumi package for SysChecks: uptime checks, on-call schedules, escalation policies, notification channels and status pages as code.",
       long_description=readme(),
       long_description_content_type='text/markdown',
-      keywords='pulumi systeam monitoring healthchecks',
+      keywords='pulumi syschecks systeam monitoring uptime on-call incident-management status-page category/monitoring',
       url='https://syschecks.com',
+      project_urls={
+          'Repository': 'https://github.com/systeampl/pulumi-systeam'
+      },
       license='Apache-2.0',
       packages=find_packages(),
       package_data={

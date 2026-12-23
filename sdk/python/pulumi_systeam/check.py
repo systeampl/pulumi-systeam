@@ -208,7 +208,7 @@ class CheckArgs:
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -1364,7 +1364,7 @@ class CheckArgs:
     @pulumi.getter(name="httpHeaders")
     def http_headers(self) -> Optional[pulumi.Input[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         """
         return pulumi.get(self, "http_headers")
 
@@ -2018,7 +2018,7 @@ class _CheckState:
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -3144,7 +3144,7 @@ class _CheckState:
     @pulumi.getter(name="httpHeaders")
     def http_headers(self) -> Optional[pulumi.Input[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         """
         return pulumi.get(self, "http_headers")
 
@@ -3765,7 +3765,19 @@ class Check(pulumi.CustomResource):
                  url: Optional[pulumi.Input[str]] = None,
                  __props__=None):
         """
-        Manages a health check.
+        ## Import
+
+        ```sh
+        $ pulumi import systeam:index/check:Check example <check_id>` cannot recover header
+        ```
+
+        values. After import the state holds the header names with masked values, so
+
+        the first `plan` shows a change to `http_headers` (displayed as a sensitive
+
+        value) and the first `apply` sends the values from your configuration. If the
+
+        configuration has no `http_headers`, that apply clears the headers on the check.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -3840,7 +3852,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -3890,7 +3902,19 @@ class Check(pulumi.CustomResource):
                  args: CheckArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a health check.
+        ## Import
+
+        ```sh
+        $ pulumi import systeam:index/check:Check example <check_id>` cannot recover header
+        ```
+
+        values. After import the state holds the header names with masked values, so
+
+        the first `plan` shows a change to `http_headers` (displayed as a sensitive
+
+        value) and the first `apply` sends the values from your configuration. If the
+
+        configuration has no `http_headers`, that apply clears the headers on the check.
 
         :param str resource_name: The name of the resource.
         :param CheckArgs args: The arguments to use to populate this resource's properties.
@@ -4351,7 +4375,7 @@ class Check(pulumi.CustomResource):
         :param pulumi.Input[bool] http_form_login_enabled: Authenticate via an HTML form before checking.
         :param pulumi.Input[str] http_form_login_success_text: Text confirming successful login.
         :param pulumi.Input[str] http_form_login_url: URL to POST the login form to.
-        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        :param pulumi.Input[str] http_headers: Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         :param pulumi.Input[str] http_method: HTTP method (uptime checks). Server default: GET.
         :param pulumi.Input[int] interval: Check interval in seconds.
         :param pulumi.Input[bool] is_active: Whether the check is active.
@@ -5083,9 +5107,9 @@ class Check(pulumi.CustomResource):
 
     @property
     @pulumi.getter(name="httpHeaders")
-    def http_headers(self) -> pulumi.Output[str]:
+    def http_headers(self) -> pulumi.Output[Optional[str]]:
         """
-        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}).
+        Custom HTTP request headers as a JSON object, e.g. jsonencode({"X-Api-Key"="..."}). Write-only: values are never read back (the API masks them); only a change in the set of header names is detected as drift. Removing the attribute clears all headers.
         """
         return pulumi.get(self, "http_headers")
 
