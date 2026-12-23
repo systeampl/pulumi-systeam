@@ -10,7 +10,7 @@ The provider is bridged from the [SysChecks Terraform provider](https://registry
 
 ## Installation
 
-{{< chooser language "typescript,python,go,csharp,java,yaml" >}}
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 {{% choosable language typescript %}}
 
 There is no published Node.js SDK yet. Generate one locally from the package:
@@ -79,11 +79,31 @@ pulumi package add systeam
 ```
 
 {{% /choosable %}}
+{{% choosable language hcl %}}
+
+The package is bridged from the `systeampl/systeam` Terraform provider. Declare it in your program, then run `pulumi install`:
+
+```hcl
+terraform {
+  required_providers {
+    systeam = {
+      source  = "systeampl/systeam"
+      version = ">= 0.5.5"
+    }
+  }
+}
+```
+
+```bash
+pulumi install
+```
+
+{{% /choosable %}}
 {{< /chooser >}}
 
 ## Example Usage
 
-The program below creates a project and an HTTPS uptime check in it. Set the provider configuration first (see [Configuration](#configuration)).
+The program below creates a project and an HTTPS uptime check in it. Python is the published SDK, so the example is in Python; the resources and arguments are the same in every language (camelCase outside Python). Set the provider configuration first (see [Configuration](#configuration)).
 
 ```python
 import pulumi

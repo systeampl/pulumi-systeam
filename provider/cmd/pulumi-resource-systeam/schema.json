@@ -280,7 +280,7 @@
             }
         },
         "systeam:index/check:Check": {
-            "description": "\n\n## Import\n\n```sh\n$ pulumi import systeam:index/check:Check example \u003ccheck_id\u003e` cannot recover header\n```\n\nvalues. After import the state holds the header names with masked values, so\n\nthe first `plan` shows a change to `http_headers` (displayed as a sensitive\n\nvalue) and the first `apply` sends the values from your configuration. If the\n\nconfiguration has no `http_headers`, that apply clears the headers on the check.\n\n",
+            "description": "\n\n## Import\n\n```sh\n$ pulumi import systeam:index/check:Check example \u003ccheck_id\u003e\n```\n\nImport cannot recover header\n\nvalues. After import the state holds the header names with masked values, so\n\nthe first `plan` shows a change to `http_headers` (displayed as a sensitive\n\nvalue) and the first `apply` sends the values from your configuration. If the\n\nconfiguration has no `http_headers`, that apply clears the headers on the check.\n\n",
             "properties": {
                 "alertAfterFailures": {
                     "type": "integer",

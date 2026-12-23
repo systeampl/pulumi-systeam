@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"bytes"
 	"context"
 	_ "embed"
 	"fmt"
@@ -48,6 +49,23 @@ func numericIDField(field string) tfbridge.ComputeID {
 
 var idField = numericIDField("id")
 
+// checkImportInline is how the upstream check.md opens its Import section: the import command
+// inline at the start of a sentence. The bridge reads that line as the import command and
+// turns it, with the rest of the sentence, into a broken `pulumi import` code block.
+var checkImportInline = []byte("`terraform import systeam_check.example <check_id>` cannot recover header\nvalues.")
+
+// checkImportFenced puts the command in its own block, which the bridge translates cleanly.
+var checkImportFenced = []byte("```shell\nterraform import systeam_check.example <check_id>\n```\n\nImport cannot recover header\nvalues.")
+
+func docEditRules(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
+	return append(defaults, tfbridge.DocsEdit{
+		Path: "check.md",
+		Edit: func(_ string, content []byte) ([]byte, error) {
+			return bytes.Replace(content, checkImportInline, checkImportFenced, 1), nil
+		},
+	})
+}
+
 func Provider() tfbridge.ProviderInfo {
 	prov := tfbridge.ProviderInfo{
 		P:                 pfbridge.ShimProvider(shim.NewWithUserAgent("pulumi-systeam/" + version.Version)),
@@ -64,6 +82,7 @@ func Provider() tfbridge.ProviderInfo {
 		LogoURL:           "https://syschecks.com/favicon.svg",
 		GitHubOrg:         "systeampl",
 		PluginDownloadURL: "github://api.github.com/systeampl/pulumi-systeam",
+		DocRules:          &tfbridge.DocRuleInfo{EditRules: docEditRules},
 		Config:            map[string]*tfbridge.SchemaInfo{},
 		Resources: map[string]*tfbridge.ResourceInfo{
 			"systeam_project":   {Tok: tfbridge.MakeResource(mainPkg, mainMod, "Project"), ComputeID: idField},

@@ -3768,8 +3768,10 @@ class Check(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import systeam:index/check:Check example <check_id>` cannot recover header
+        $ pulumi import systeam:index/check:Check example <check_id>
         ```
+
+        Import cannot recover header
 
         values. After import the state holds the header names with masked values, so
 
@@ -3905,8 +3907,10 @@ class Check(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import systeam:index/check:Check example <check_id>` cannot recover header
+        $ pulumi import systeam:index/check:Check example <check_id>
         ```
+
+        Import cannot recover header
 
         values. After import the state holds the header names with masked values, so
 
