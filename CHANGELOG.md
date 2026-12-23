@@ -4,6 +4,19 @@ All notable changes to `pulumi-systeam` are documented here. The format is based
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.3] - 2026-12-23
+
+Rebuilt against `github.com/systeampl/terraform-provider-systeam v0.5.5`. Prepares the Pulumi Registry listing.
+
+### Added
+- Requests to the SysChecks API carry `User-Agent: pulumi-systeam/<version> syschecks-go/<sdk version>` (through the new upstream `shim.NewWithUserAgent`).
+- `docs/_index.md`: the Pulumi Registry overview page (installation, example, configuration).
+- Schema metadata: `logoUrl`, `repository`, more keywords (`syschecks`, `uptime`, `on-call`, `incident-management`, `status-page`, `category/monitoring`) and the package `version`, which `pulumi package add` needs to generate SDKs locally.
+
+### Changed
+- Display name is now `SysChecks` (was `Syschecks (SysTeam Monitoring)`), with a fuller package description.
+- `make generate_schema` builds the schema generator with the version ldflag, so the committed `schema.json` carries `version`. Run it with `VERSION=<next version>` before tagging a release.
+
 ## [0.5.2] - 2026-12-12
 
 Rebuilt against published `github.com/systeampl/terraform-provider-systeam v0.5.2` and `github.com/systeampl/syschecks-go v0.6.2`.

@@ -50,16 +50,18 @@ var idField = numericIDField("id")
 
 func Provider() tfbridge.ProviderInfo {
 	prov := tfbridge.ProviderInfo{
-		P:                 pfbridge.ShimProvider(shim.New()),
+		P:                 pfbridge.ShimProvider(shim.NewWithUserAgent("pulumi-systeam/" + version.Version)),
 		MetadataInfo:      tfbridge.NewProviderMetadata(bridgeMetadata),
 		Name:              "systeam",
 		Version:           version.Version,
-		DisplayName:       "Syschecks (SysTeam Monitoring)",
+		DisplayName:       "SysChecks",
 		Publisher:         "SysTeam",
-		Description:       "A Pulumi provider for SysTeam Monitoring",
-		Keywords:          []string{"pulumi", "systeam", "monitoring", "healthchecks"},
+		Description:       "A Pulumi package for SysChecks: uptime checks, on-call schedules, escalation policies, notification channels and status pages as code.",
+		Keywords:          []string{"pulumi", "syschecks", "systeam", "monitoring", "uptime", "on-call", "incident-management", "status-page", "category/monitoring"},
 		License:           "Apache-2.0",
 		Homepage:          "https://syschecks.com",
+		Repository:        "https://github.com/systeampl/pulumi-systeam",
+		LogoURL:           "https://syschecks.com/favicon.svg",
 		GitHubOrg:         "systeampl",
 		PluginDownloadURL: "github://api.github.com/systeampl/pulumi-systeam",
 		Config:            map[string]*tfbridge.SchemaInfo{},

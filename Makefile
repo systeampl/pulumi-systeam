@@ -10,7 +10,7 @@ build: generate_sdk
 	go build -ldflags "$(LDFLAGS)" -o bin/$(PROVIDER) ./provider/cmd/pulumi-resource-systeam/
 
 generate_schema:
-	go build -o bin/$(TFGEN) ./provider/cmd/pulumi-tfgen-systeam/
+	go build -ldflags "$(LDFLAGS)" -o bin/$(TFGEN) ./provider/cmd/pulumi-tfgen-systeam/
 	bin/$(TFGEN) schema --out provider/cmd/pulumi-resource-systeam/
 
 generate_sdk: generate_schema
