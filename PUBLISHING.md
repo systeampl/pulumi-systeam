@@ -1,7 +1,7 @@
 # Publishing the Syschecks Pulumi provider
 
 This document describes how `pulumi-systeam` (the Pulumi provider for
-**Syschecks** / SysTeam Monitoring) is built, versioned and released. The whole
+**SysChecks**) is built, versioned and released. The whole
 release is automated in [`.github/workflows/release.yml`](.github/workflows/release.yml)
 and driven by a git tag.
 
@@ -50,8 +50,10 @@ via ldflags (`provider/pkg/version.Version`) and stamped into the Python SDK's
 `setup.py` at build time.
 
 ```bash
-# 1. (if the Terraform provider changed) bump the require in go.mod, then:
-make generate_sdk        # regenerate schema.json + sdk/python
+# 1. (if the Terraform provider changed) bump the require in go.mod, then
+#    regenerate with the version you are about to tag. The committed schema.json
+#    carries that version; the Pulumi Registry and `pulumi package add` read it.
+make generate_sdk VERSION=0.5.3   # regenerate schema.json + sdk/python
 go build ./...           # sanity check
 
 # 2. commit, then tag and push — this triggers the release workflow:

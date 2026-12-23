@@ -331,3 +331,17 @@ func TestNotificationChannelDocsUseSecretConfigAndCleanIdentifiers(t *testing.T)
 		}
 	}
 }
+
+// The upstream Import section starts with an inline `terraform import` command. Without the doc
+// edit rule the bridge turned it and the rest of the sentence into one broken code block.
+func TestCheckImportDocIsCopyable(t *testing.T) {
+	_, sc := loadSchema(t)
+	desc := sc.Resources["systeam:index/check:Check"].Description
+	want := "$ pulumi import systeam:index/check:Check example <check_id>\n```"
+	if !strings.Contains(desc, want) {
+		t.Fatalf("Check description lacks a clean import command block %q", want)
+	}
+	if !strings.Contains(desc, "Import cannot recover header") {
+		t.Fatalf("Check description lost the import caveat")
+	}
+}
